@@ -1,4 +1,4 @@
-# Generado por scripts/build_reference_links.py; entradas históricas conservadas sin seen vigente.
+# Generado por scripts/build_reference_links.py. No editar a mano: volver a correr.
 arxiv:1910.06403:
   arxiv_abs: https://arxiv.org/abs/1910.06403
   checked_at: '2026-10-31'
@@ -474,23 +474,6 @@ arxiv:2610.14224:
   title: 'Harness^2: Recursive Agent Harnessing for an Open World'
   title_match: 1.0
   year: 2026
-doi:10.1002/jae.2508:
-  arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.1002/jae.2508
-  id: 10.1002/jae.2508
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 0.0
-  pdf_url: null
-  pdf_verified: false
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Wild+Bootstrap+Inference+for+Wildly+Different+Cluster+Sizes&doi=10.1002%2Fjae.2508
-  seen: []
-  title: Wild Bootstrap Inference for Wildly Different Cluster Sizes
-  title_match: 1.0
-  year: 2016
 doi:10.1002/widm.1484:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -617,23 +600,6 @@ doi:10.1016/j.econedurev.2018.05.004:
   title: 'The short-term effects of school consolidation on student achievement: Evidence of disruption?'
   title_match: 1.0
   year: 2018
-doi:10.1016/j.econedurev.2018.12.005:
-  arxiv_abs: null
-  checked_at: '2026-10-31'
-  doi_url: https://doi.org/10.1016/j.econedurev.2018.12.005
-  id: 10.1016/j.econedurev.2018.12.005
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 0.0
-  pdf_url: null
-  pdf_verified: false
-  scholar_url: https://scholar.google.com/scholar_lookup?title=The+effects+of+closing+urban+schools+on+students%E2%80%99+academic+and+behavioral+outcomes%3A+Evidence+from+Philadelphia&doi=10.1016%2Fj.econedurev.2018.12.005
-  seen: []
-  title: 'The effects of closing urban schools on students’ academic and behavioral outcomes: Evidence from Philadelphia'
-  title_match: 1.0
-  year: 2019
 doi:10.1016/j.econedurev.2020.101980:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -651,23 +617,6 @@ doi:10.1016/j.econedurev.2020.101980:
   - 2026-11-04-cierre-escolar-educacion-superior-causal-ml-en.md
   - 2026-11-04-cierre-escolar-educacion-superior-causal-ml.md
   title: Does closing schools close doors? The effect of high school closings on achievement and attainment
-  title_match: 1.0
-  year: 2020
-doi:10.1016/j.econedurev.2020.102020:
-  arxiv_abs: null
-  checked_at: '2026-10-31'
-  doi_url: https://doi.org/10.1016/j.econedurev.2020.102020
-  id: 10.1016/j.econedurev.2020.102020
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 0.0
-  pdf_url: null
-  pdf_verified: false
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Are+students+in+receiving+schools+hurt+by+the+closing+of+low-Performing+schools%3F+Effects+of+school+closures+on+receiving+schools+in+Sweden+2000%E2%80%932016&doi=10.1016%2Fj.econedurev.2020.102020
-  seen: []
-  title: Are students in receiving schools hurt by the closing of low-Performing schools? Effects of school closures on receiving schools in Sweden 2000–2016
   title_match: 1.0
   year: 2020
 doi:10.1016/j.econedurev.2023.102368:
@@ -708,40 +657,6 @@ doi:10.1016/j.jeconom.2020.06.003:
   - tesis-post4-anexo-metodologico-en.md
   - tesis-post4-anexo-metodologico.md
   title: Doubly robust difference-in-differences estimators
-  title_match: 1.0
-  year: 2020
-doi:10.1016/j.jeconom.2020.09.006:
-  arxiv_abs: null
-  checked_at: '2026-10-31'
-  doi_url: https://doi.org/10.1016/j.jeconom.2020.09.006
-  id: 10.1016/j.jeconom.2020.09.006
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 0.0
-  pdf_url: null
-  pdf_verified: false
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Estimating+dynamic+treatment+effects+in+event+studies+with+heterogeneous+treatment+effects&doi=10.1016%2Fj.jeconom.2020.09.006
-  seen: []
-  title: Estimating dynamic treatment effects in event studies with heterogeneous treatment effects
-  title_match: 1.0
-  year: 2020
-doi:10.1016/j.jeconom.2020.12.001:
-  arxiv_abs: null
-  checked_at: '2026-10-31'
-  doi_url: https://doi.org/10.1016/j.jeconom.2020.12.001
-  id: 10.1016/j.jeconom.2020.12.001
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 1.0
-  pdf_url: http://arxiv.org/pdf/1803.09015
-  pdf_verified: true
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Difference-in-Differences+with+multiple+time+periods&doi=10.1016%2Fj.jeconom.2020.12.001
-  seen: []
-  title: Difference-in-Differences with multiple time periods
   title_match: 1.0
   year: 2020
 doi:10.1016/j.jeconom.2023.03.008:
@@ -849,23 +764,6 @@ doi:10.1016/j.labeco.2020.101910:
   title: Effects of school closures on displaced students and future cohorts
   title_match: 1.0
   year: 2020
-doi:10.1017/cbo9781139025751:
-  arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.1017/CBO9781139025751
-  id: 10.1017/CBO9781139025751
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 0.0
-  pdf_url: null
-  pdf_verified: false
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Causal+Inference+for+Statistics%2C+Social%2C+and+Biomedical+Sciences&doi=10.1017%2FCBO9781139025751
-  seen: []
-  title: Causal Inference for Statistics, Social, and Biomedical Sciences
-  title_match: 1.0
-  year: 2015
 doi:10.1017/pan.2023.20:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -882,6 +780,8 @@ doi:10.1017/pan.2023.20:
   seen:
   - 2026-10-31-jueces-locales-cpu-laya-vega-arc-en.md
   - 2026-10-31-jueces-locales-cpu-laya-vega-arc.md
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu-en.md
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu.md
   title: 'Less Annotating, More Classifying: Addressing the Data Scarcity Issue of Supervised Machine Learning with Deep Transfer Learning and BERT-NLI'
   title_match: 1.0
   year: 2023
@@ -999,23 +899,6 @@ doi:10.1093/biomet/26.4.404:
   title: THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL
   title_match: 1.0
   year: 1934
-doi:10.1093/biomet/asaa076:
-  arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.1093/biomet/asaa076
-  id: 10.1093/biomet/asaa076
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 1.0
-  pdf_url: https://arxiv.org/pdf/1712.04912
-  pdf_verified: true
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Quasi-oracle+estimation+of+heterogeneous+treatment+effects&doi=10.1093%2Fbiomet%2Fasaa076
-  seen: []
-  title: Quasi-oracle estimation of heterogeneous treatment effects
-  title_match: 1.0
-  year: 2020
 doi:10.1093/cje/bet075:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1035,11 +918,11 @@ doi:10.1093/cje/bet075:
   title: Does high public debt consistently stifle economic growth? A critique of Reinhart and Rogoff
   title_match: 1.0
   year: 2013
-doi:10.1093/restud/rdad018:
+doi:10.1109/tit.1970.1054406:
   arxiv_abs: null
-  checked_at: '2026-10-31'
-  doi_url: https://doi.org/10.1093/restud/rdad018
-  id: 10.1093/restud/rdad018
+  checked_at: '2026-11-30'
+  doi_url: https://doi.org/10.1109/TIT.1970.1054406
+  id: 10.1109/TIT.1970.1054406
   kind: doi
   metadata_found: true
   metadata_source: openalex
@@ -1047,11 +930,13 @@ doi:10.1093/restud/rdad018:
   pdf_title_match: 0.0
   pdf_url: null
   pdf_verified: false
-  scholar_url: https://scholar.google.com/scholar_lookup?title=A+More+Credible+Approach+to+Parallel+Trends&doi=10.1093%2Frestud%2Frdad018
-  seen: []
-  title: A More Credible Approach to Parallel Trends
+  scholar_url: https://scholar.google.com/scholar_lookup?title=On+optimum+recognition+error+and+reject+tradeoff&doi=10.1109%2FTIT.1970.1054406
+  seen:
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu-en.md
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu.md
+  title: On optimum recognition error and reject tradeoff
   title_match: 1.0
-  year: 2023
+  year: 1970
 doi:10.1111/1467-8284.00096:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1109,23 +994,6 @@ doi:10.1111/caje.12661:
   title: Reworking wild bootstrap‐based inference for clustered errors
   title_match: 0.86
   year: 2023
-doi:10.1111/ectj.12097:
-  arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.1111/ectj.12097
-  id: 10.1111/ectj.12097
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 0.0
-  pdf_url: null
-  pdf_verified: false
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Double%2Fdebiased+machine+learning+for+treatment+and+structural+parameters&doi=10.1111%2Fectj.12097
-  seen: []
-  title: Double/debiased machine learning for treatment and structural parameters
-  title_match: 1.0
-  year: 2017
 doi:10.1111/j.1365-2966.2007.00428.x:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1164,25 +1032,6 @@ doi:10.1111/joes.12139:
   title: 'THE MEANING OF FAILED REPLICATIONS: A REVIEW AND PROPOSAL'
   title_match: 1.0
   year: 2015
-doi:10.1111/rssb.12348:
-  arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.1111/rssb.12348
-  id: 10.1111/rssb.12348
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected:
-  - title_match: 0.0
-    url: https://rss.onlinelibrary.wiley.com/doi/pdfdirect/10.1111/rssb.12348
-  pdf_title_match: 0.0
-  pdf_url: null
-  pdf_verified: false
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Making+Sense+of+Sensitivity%3A+Extending+Omitted+Variable+Bias&doi=10.1111%2Frssb.12348
-  seen: []
-  title: 'Making Sense of Sensitivity: Extending Omitted Variable Bias'
-  title_match: 1.0
-  year: 2019
 doi:10.11144/javeriana.upsy13-2.qscc:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1263,59 +1112,25 @@ doi:10.1145/3586183.3606763:
   title: 'Generative Agents: Interactive Simulacra of Human Behavior'
   title_match: 1.0
   year: 2023
-doi:10.1162/rest.90.3.414:
+doi:10.1177/0272989x06295361:
   arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.1162/rest.90.3.414
-  id: 10.1162/rest.90.3.414
+  checked_at: '2026-11-30'
+  doi_url: https://doi.org/10.1177/0272989X06295361
+  id: 10.1177/0272989X06295361
   kind: doi
   metadata_found: true
   metadata_source: openalex
   pdf_rejected: []
-  pdf_title_match: 1.0
-  pdf_url: http://www.nber.org/papers/t0344.pdf
-  pdf_verified: true
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Bootstrap-Based+Improvements+for+Inference+with+Clustered+Errors&doi=10.1162%2Frest.90.3.414
-  seen: []
-  title: Bootstrap-Based Improvements for Inference with Clustered Errors
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Decision+Curve+Analysis%3A+A+Novel+Method+for+Evaluating+Prediction+Models&doi=10.1177%2F0272989X06295361
+  seen:
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu-en.md
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu.md
+  title: 'Decision Curve Analysis: A Novel Method for Evaluating Prediction Models'
   title_match: 1.0
-  year: 2008
-doi:10.1201/9781003484080:
-  arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.1201/9781003484080
-  id: 10.1201/9781003484080
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 1.0
-  pdf_url: https://api.taylorfrancis.com/content/books/mono/download?identifierName=doi&identifierValue=10.1201/9781003484080&type=googlepdf
-  pdf_verified: true
-  scholar_url: https://scholar.google.com/scholar_lookup?title=A+First+Course+in+Causal+Inference&doi=10.1201%2F9781003484080
-  seen: []
-  title: A First Course in Causal Inference
-  title_match: 1.0
-  year: 2024
-doi:10.1214/18-aos1709:
-  arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.1214/18-AOS1709
-  id: 10.1214/18-AOS1709
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected:
-  - title_match: 0.0
-    url: https://projecteuclid.org/journals/annals-of-statistics/volume-47/issue-2/Generalized-random-forests/10.1214/18-AOS1709.pdf
-  pdf_title_match: 1.0
-  pdf_url: https://arxiv.org/pdf/1610.01271
-  pdf_verified: true
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Generalized+random+forests&doi=10.1214%2F18-AOS1709
-  seen: []
-  title: Generalized random forests
-  title_match: 1.0
-  year: 2019
+  year: 2006
 doi:10.1257/0002828054825529:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1394,23 +1209,6 @@ doi:10.1504/ijisd.2011.043070:
   title: 'Technology as system: towards an autopoietic theory of technology'
   title_match: 1.0
   year: 2011
-doi:10.1515/9781400829828:
-  arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.1515/9781400829828
-  id: 10.1515/9781400829828
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 0.0
-  pdf_url: null
-  pdf_verified: false
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Mostly+Harmless+Econometrics&doi=10.1515%2F9781400829828
-  seen: []
-  title: Mostly Harmless Econometrics
-  title_match: 1.0
-  year: 2008
 doi:10.1515/zfsoz-2017-1014:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1453,23 +1251,6 @@ doi:10.1561/1500000019:
   title: 'The Probabilistic Relevance Framework: BM25 and Beyond'
   title_match: 1.0
   year: 2009
-doi:10.1596/978-1-4648-0888-3:
-  arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.1596/978-1-4648-0888-3
-  id: 10.1596/978-1-4648-0888-3
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 0.0
-  pdf_url: null
-  pdf_verified: false
-  scholar_url: https://scholar.google.com/scholar_lookup?title=La+evaluaci%C3%B3n+de+impacto+en+la+pr%C3%A1ctica%2C+Segunda+edici%C3%B3n&doi=10.1596%2F978-1-4648-0888-3
-  seen: []
-  title: La evaluación de impacto en la práctica, Segunda edición
-  title_match: 0.8
-  year: 2017
 doi:10.1787/03dfe007-en:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1489,6 +1270,63 @@ doi:10.1787/03dfe007-en:
   title: Housing Taxation in OECD Countries
   title_match: 1.0
   year: 2022
+doi:10.18653/v1/2020.acl-main.442:
+  arxiv_abs: null
+  checked_at: '2026-11-30'
+  doi_url: https://doi.org/10.18653/v1/2020.acl-main.442
+  id: 10.18653/v1/2020.acl-main.442
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 1.0
+  pdf_url: https://www.aclweb.org/anthology/2020.acl-main.442.pdf
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Beyond+Accuracy%3A+Behavioral+Testing+of+NLP+Models+with+CheckList&doi=10.18653%2Fv1%2F2020.acl-main.442
+  seen:
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu-en.md
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu.md
+  title: 'Beyond Accuracy: Behavioral Testing of NLP Models with CheckList'
+  title_match: 1.0
+  year: 2020
+doi:10.18653/v1/2021.naacl-main.385:
+  arxiv_abs: null
+  checked_at: '2026-11-30'
+  doi_url: https://doi.org/10.18653/v1/2021.naacl-main.385
+  id: 10.18653/v1/2021.naacl-main.385
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 1.0
+  pdf_url: https://aclanthology.org/2021.naacl-main.385.pdf
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=What+Will+it+Take+to+Fix+Benchmarking+in+Natural+Language+Understanding%3F&doi=10.18653%2Fv1%2F2021.naacl-main.385
+  seen:
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu-en.md
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu.md
+  title: What Will it Take to Fix Benchmarking in Natural Language Understanding?
+  title_match: 1.0
+  year: 2021
+doi:10.18653/v1/2024.emnlp-industry.91:
+  arxiv_abs: null
+  checked_at: '2026-11-30'
+  doi_url: https://doi.org/10.18653/v1/2024.emnlp-industry.91
+  id: 10.18653/v1/2024.emnlp-industry.91
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 1.0
+  pdf_url: https://aclanthology.org/2024.emnlp-industry.91.pdf
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Let+Me+Speak+Freely%3F+A+Study+On+The+Impact+Of+Format+Restrictions+On+Large+Language+Model+Performance.&doi=10.18653%2Fv1%2F2024.emnlp-industry.91
+  seen:
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu-en.md
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu.md
+  title: Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Language Model Performance.
+  title_match: 1.0
+  year: 2024
 doi:10.21240/merz/2024.4.20:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1603,40 +1441,6 @@ doi:10.26300/ax4m-3z14:
   title: 'The Long Shadow of School Closures: Impacts on Students'' Educational and Labor Market Outcomes'
   title_match: 1.0
   year: 2023
-doi:10.3386/w24678:
-  arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.3386/w24678
-  id: 10.3386/w24678
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 1.0
-  pdf_url: http://www.nber.org/papers/w24678.pdf
-  pdf_verified: true
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Generic+Machine+Learning+Inference+on+Heterogeneous+Treatment+Effects+in+Randomized+Experiments%2C+with+an+Application+to+Immunization+in+India&doi=10.3386%2Fw24678
-  seen: []
-  title: Generic Machine Learning Inference on Heterogeneous Treatment Effects in Randomized Experiments, with an Application to Immunization in India
-  title_match: 1.0
-  year: 2018
-doi:10.3386/w34936:
-  arxiv_abs: null
-  checked_at: '2026-10-31'
-  doi_url: https://doi.org/10.3386/w34936
-  id: 10.3386/w34936
-  kind: doi
-  metadata_found: true
-  metadata_source: openalex
-  pdf_rejected: []
-  pdf_title_match: 1.0
-  pdf_url: https://doi.org/10.3386/w34936
-  pdf_verified: true
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Who+Gets+What+in+Education%3A+Can+School+Matching+Improve+Student+Achievement%3F&doi=10.3386%2Fw34936
-  seen: []
-  title: 'Who Gets What in Education: Can School Matching Improve Student Achievement?'
-  title_match: 1.0
-  year: 2026
 doi:10.3389/fcomm.2025.1585321:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1738,6 +1542,44 @@ doi:10.4067/s0718-52862012000200005:
   title: 'School closures in Chile: Access to quality alternatives in a school choice system'
   title_match: 1.0
   year: 2012
+doi:10.48550/arxiv.1809.02922:
+  arxiv_abs: null
+  checked_at: '2026-11-30'
+  doi_url: https://doi.org/10.48550/arXiv.1809.02922
+  id: 10.48550/arXiv.1809.02922
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 1.0
+  pdf_url: https://arxiv.org/pdf/1809.02922
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Transforming+Question+Answering+Datasets+Into+Natural+Language+Inference+Datasets&doi=10.48550%2FarXiv.1809.02922
+  seen:
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu-en.md
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu.md
+  title: Transforming Question Answering Datasets Into Natural Language Inference Datasets
+  title_match: 1.0
+  year: 2018
+doi:10.48550/arxiv.2305.05176:
+  arxiv_abs: null
+  checked_at: '2026-11-30'
+  doi_url: https://doi.org/10.48550/arXiv.2305.05176
+  id: 10.48550/arXiv.2305.05176
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 1.0
+  pdf_url: https://arxiv.org/pdf/2305.05176
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=FrugalGPT%3A+How+to+Use+Large+Language+Models+While+Reducing+Cost+and+Improving+Performance&doi=10.48550%2FarXiv.2305.05176
+  seen:
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu-en.md
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu.md
+  title: 'FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance'
+  title_match: 1.0
+  year: 2024
 doi:10.48550/arxiv.2310.08560:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1757,21 +1599,23 @@ doi:10.48550/arxiv.2310.08560:
   title: 'MemGPT: Towards LLMs as Operating Systems'
   title_match: 1.0
   year: 2023
-doi:10.48550/arxiv.2403.02467:
+doi:10.48550/arxiv.2411.00640:
   arxiv_abs: null
-  checked_at: '2026-11-07'
-  doi_url: https://doi.org/10.48550/arXiv.2403.02467
-  id: 10.48550/arXiv.2403.02467
+  checked_at: '2026-11-30'
+  doi_url: https://doi.org/10.48550/arXiv.2411.00640
+  id: 10.48550/arXiv.2411.00640
   kind: doi
   metadata_found: true
   metadata_source: openalex
   pdf_rejected: []
   pdf_title_match: 1.0
-  pdf_url: https://arxiv.org/pdf/2403.02467
+  pdf_url: https://arxiv.org/pdf/2411.00640
   pdf_verified: true
-  scholar_url: https://scholar.google.com/scholar_lookup?title=Applied+Causal+Inference+Powered+by+ML+and+AI&doi=10.48550%2FarXiv.2403.02467
-  seen: []
-  title: Applied Causal Inference Powered by ML and AI
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Adding+Error+Bars+to+Evals%3A+A+Statistical+Approach+to+Language+Model+Evaluations&doi=10.48550%2FarXiv.2411.00640
+  seen:
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu-en.md
+  - 2026-11-30-jueces-decision-vs-respuestas-abiertas-cpu.md
+  title: 'Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations'
   title_match: 1.0
   year: 2024
 doi:10.5089/9798400288753.061:
