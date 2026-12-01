@@ -1,0 +1,161 @@
+direction: down
+
+style: {
+  fill: "#faf7f0"
+}
+
+classes: {
+  entry: {
+    style: {
+      fill: "#efe9dc"
+      stroke: "#b8c0cc"
+      stroke-width: 1
+      border-radius: 8
+      font-color: "#1b2a3d"
+      font-size: 16
+      bold: true
+    }
+  }
+  band: {
+    style: {
+      fill: "#f4efe4"
+      stroke: "#d8d0c2"
+      stroke-width: 1
+      border-radius: 12
+      font-color: "#526176"
+      font-size: 13
+      bold: true
+    }
+  }
+  gate: {
+    style: {
+      fill: "#fffdf8"
+      stroke: "#26354c"
+      stroke-width: 2
+      border-radius: 9
+      font-color: "#1b2a3d"
+      font-size: 16
+      bold: true
+    }
+  }
+  out_code: {
+    style: {
+      fill: "#eaf5ef"
+      stroke: "#24714f"
+      stroke-width: 2
+      border-radius: 9
+      font-color: "#163d2c"
+      font-size: 16
+      bold: true
+    }
+  }
+  out_nli: {
+    style: {
+      fill: "#faedf0"
+      stroke: "#a83b55"
+      stroke-width: 2
+      border-radius: 9
+      font-color: "#571a29"
+      font-size: 16
+      bold: true
+    }
+  }
+  out_slm: {
+    style: {
+      fill: "#e8f4f7"
+      stroke: "#176b7b"
+      stroke-width: 2
+      border-radius: 9
+      font-color: "#0f3f4a"
+      font-size: 16
+      bold: true
+    }
+  }
+  out_cloud: {
+    style: {
+      fill: "#f1eefb"
+      stroke: "#6755c4"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#33266d"
+      font-size: 16
+      bold: true
+    }
+  }
+}
+
+entrada: "START · Your review or screening task" {
+  class: entry
+  width: 390
+  height: 48
+}
+
+paso1: "FILTER 1 · EXACT RULES" {
+  class: band
+  q1: "Does an exact rule decide?\nDate, amount, ID, or file" {
+    class: gate
+    width: 356
+    height: 76
+  }
+  s1: "Plain code · 0 ms\nNo AI · zero random errors" {
+    class: out_code
+    width: 356
+    height: 76
+  }
+  q1 -> s1: "Yes" {
+    style: { stroke: "#24714f"; stroke-width: 2; font-color: "#24714f"; font-size: 15; bold: true }
+  }
+}
+
+paso2: "FILTER 2 · SPOONFUL 1" {
+  class: band
+  q2: "Thousands of direct claims?\nNo multi-condition rules" {
+    class: gate
+    width: 356
+    height: 76
+  }
+  s2: "NLI classifier · 52 ms\nUncompressed mDeBERTa · 88.7%" {
+    class: out_nli
+    width: 356
+    height: 76
+  }
+  q2 -> s2: "Yes" {
+    style: { stroke: "#a83b55"; stroke-width: 2; font-color: "#a83b55"; font-size: 15; bold: true }
+  }
+}
+
+paso3: "FILTER 3 · SPOONFULS 2 & 3" {
+  class: band
+  q3: "Short text or pre-human gate?\n< 150 words or before a human" {
+    class: gate
+    width: 356
+    height: 76
+  }
+  s3: "Local mini-LLM on CPU · 2–13 s\ngemma4 reason+verdict · phi4 ≥ 90%" {
+    class: out_slm
+    width: 356
+    height: 76
+  }
+  q3 -> s3: "Yes" {
+    style: { stroke: "#176b7b"; stroke-width: 2; font-color: "#176b7b"; font-size: 15; bold: true }
+  }
+}
+
+salida4: "Classic LLM or human review\nCausal claims, nuanced prose,\nor fast 2-page cloud tasks" {
+  class: out_cloud
+  width: 390
+  height: 98
+}
+
+entrada -> paso1: {
+  style: { stroke: "#526176"; stroke-width: 2 }
+}
+paso1 -> paso2: "No" {
+  style: { stroke: "#526176"; stroke-width: 2; stroke-dash: 4; font-color: "#526176"; font-size: 15; bold: true }
+}
+paso2 -> paso3: "No" {
+  style: { stroke: "#526176"; stroke-width: 2; stroke-dash: 4; font-color: "#526176"; font-size: 15; bold: true }
+}
+paso3 -> salida4: "No" {
+  style: { stroke: "#6755c4"; stroke-width: 2; font-color: "#6755c4"; font-size: 15; bold: true }
+}

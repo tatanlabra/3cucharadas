@@ -1,0 +1,161 @@
+direction: down
+
+style: {
+  fill: "#faf7f0"
+}
+
+classes: {
+  entry: {
+    style: {
+      fill: "#efe9dc"
+      stroke: "#b8c0cc"
+      stroke-width: 1
+      border-radius: 8
+      font-color: "#1b2a3d"
+      font-size: 16
+      bold: true
+    }
+  }
+  band: {
+    style: {
+      fill: "#f4efe4"
+      stroke: "#d8d0c2"
+      stroke-width: 1
+      border-radius: 12
+      font-color: "#526176"
+      font-size: 13
+      bold: true
+    }
+  }
+  gate: {
+    style: {
+      fill: "#fffdf8"
+      stroke: "#26354c"
+      stroke-width: 2
+      border-radius: 9
+      font-color: "#1b2a3d"
+      font-size: 16
+      bold: true
+    }
+  }
+  out_code: {
+    style: {
+      fill: "#eaf5ef"
+      stroke: "#24714f"
+      stroke-width: 2
+      border-radius: 9
+      font-color: "#163d2c"
+      font-size: 16
+      bold: true
+    }
+  }
+  out_nli: {
+    style: {
+      fill: "#faedf0"
+      stroke: "#a83b55"
+      stroke-width: 2
+      border-radius: 9
+      font-color: "#571a29"
+      font-size: 16
+      bold: true
+    }
+  }
+  out_slm: {
+    style: {
+      fill: "#e8f4f7"
+      stroke: "#176b7b"
+      stroke-width: 2
+      border-radius: 9
+      font-color: "#0f3f4a"
+      font-size: 16
+      bold: true
+    }
+  }
+  out_cloud: {
+    style: {
+      fill: "#f1eefb"
+      stroke: "#6755c4"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#33266d"
+      font-size: 16
+      bold: true
+    }
+  }
+}
+
+entrada: "ENTRADA · Tu tarea de revisión o filtro" {
+  class: entry
+  width: 390
+  height: 48
+}
+
+paso1: "FILTRO 1 · REGLAS EXACTAS" {
+  class: band
+  q1: "¿Basta una regla exacta?\nFecha, monto, ID o archivo" {
+    class: gate
+    width: 356
+    height: 76
+  }
+  s1: "Código o fórmula · 0 ms\nSin IA · cero error aleatorio" {
+    class: out_code
+    width: 356
+    height: 76
+  }
+  q1 -> s1: "Sí" {
+    style: { stroke: "#24714f"; stroke-width: 2; font-color: "#24714f"; font-size: 15; bold: true }
+  }
+}
+
+paso2: "FILTRO 2 · CUCHARADA 1" {
+  class: band
+  q2: "¿Miles de frases cortas directas?\nSin varias condiciones juntas" {
+    class: gate
+    width: 356
+    height: 76
+  }
+  s2: "Clasificador NLI · 52 ms\nmDeBERTa sin comprimir · 88,7 %" {
+    class: out_nli
+    width: 356
+    height: 76
+  }
+  q2 -> s2: "Sí" {
+    style: { stroke: "#a83b55"; stroke-width: 2; font-color: "#a83b55"; font-size: 15; bold: true }
+  }
+}
+
+paso3: "FILTRO 3 · CUCHARADAS 2 Y 3" {
+  class: band
+  q3: "¿Pasaje breve o pre-filtro humano?\n< 150 palabras o antes de persona" {
+    class: gate
+    width: 356
+    height: 76
+  }
+  s3: "Mini-LLM local en CPU · 2–13 s\ngemma4 razón+veredicto · phi4 ≥ 90 %" {
+    class: out_slm
+    width: 356
+    height: 76
+  }
+  q3 -> s3: "Sí" {
+    style: { stroke: "#176b7b"; stroke-width: 2; font-color: "#176b7b"; font-size: 15; bold: true }
+  }
+}
+
+salida4: "LLM clásico o revisión humana\nJuicio causal, prosa matizada o\n2 páginas rápidas ante la nube" {
+  class: out_cloud
+  width: 390
+  height: 98
+}
+
+entrada -> paso1: {
+  style: { stroke: "#526176"; stroke-width: 2 }
+}
+paso1 -> paso2: "No" {
+  style: { stroke: "#526176"; stroke-width: 2; stroke-dash: 4; font-color: "#526176"; font-size: 15; bold: true }
+}
+paso2 -> paso3: "No" {
+  style: { stroke: "#526176"; stroke-width: 2; stroke-dash: 4; font-color: "#526176"; font-size: 15; bold: true }
+}
+paso3 -> salida4: "No" {
+  style: { stroke: "#6755c4"; stroke-width: 2; font-color: "#6755c4"; font-size: 15; bold: true }
+}
