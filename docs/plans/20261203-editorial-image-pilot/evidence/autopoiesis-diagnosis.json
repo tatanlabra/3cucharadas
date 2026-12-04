@@ -1,0 +1,66 @@
+{
+  "subject": "multiagente-penta-agent-autopoiesis-parte-iv",
+  "sources": {
+    "baseline_original_jpg": {
+      "size": [
+        1376,
+        768
+      ],
+      "bytes": 519402,
+      "laplacian_var": 406.879,
+      "scale_factor_to_hero_w": 1.1628,
+      "scale_factor_to_hero_h": 1.1719
+    },
+    "baseline_upscaled_lossless_png": {
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 1529516,
+      "laplacian_var": 266.971
+    },
+    "baseline_hero_webp": {
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 99792,
+      "laplacian_var": 261.596,
+      "psnr_vs_lossless_upscale_db": 26.69
+    },
+    "baseline_teaser_webp_downscaled": {
+      "size": [
+        1280,
+        720
+      ],
+      "bytes": 80986,
+      "laplacian_var": 405.631
+    },
+    "baseline_hero_mobile_webp_downscaled": {
+      "size": [
+        800,
+        450
+      ],
+      "bytes": 37596,
+      "laplacian_var": 562.578
+    },
+    "candidate_openai_png": {
+      "size": [
+        1672,
+        941
+      ],
+      "bytes": 1875997,
+      "laplacian_var": 515.667
+    },
+    "candidate_openai_hero_webp": {
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 130772,
+      "laplacian_var": 487.816,
+      "psnr_vs_lossless_downscale_db": 37.95
+    }
+  },
+  "crops_dir": "/home/ende/.gemini/antigravity-cli/brain/b97086c5-9038-4d60-977b-d7cc9b5c2d50/scratch/diag_autopoiesis"
+}

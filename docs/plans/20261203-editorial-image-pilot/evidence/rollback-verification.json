@@ -1,0 +1,142 @@
+{
+  "base_commit": "9afd52f0593990678d95ac3bdbc08a0f6e9ed711",
+  "main_head": "9afd52f0593990678d95ac3bdbc08a0f6e9ed711",
+  "all_restorable_from_git": true,
+  "files": [
+    {
+      "path": "docs/plans/20261031-autopoiesis-parte-iv-hero/evidence/images/sources/multiagente-penta-agent-autopoiesis-parte-iv.jpg",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "e3e53869fdec8ac8351727ccd59ef17b3742c4b8ec27e5cdf79aa2ea78a3c4b2",
+      "git_base_sha256": "e3e53869fdec8ac8351727ccd59ef17b3742c4b8ec27e5cdf79aa2ea78a3c4b2",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447",
+      "git_base_sha256": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-mobile-800x450.webp",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "2c88f53d1fc76a161936a616713799235aebda5683e2db94a68d4b36d40b3be0",
+      "git_base_sha256": "2c88f53d1fc76a161936a616713799235aebda5683e2db94a68d4b36d40b3be0",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/og-1200x630.webp",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "5b8abba5239fd297753897a3c94965d5879e4149e9deba389bf90404c75d6f8a",
+      "git_base_sha256": "5b8abba5239fd297753897a3c94965d5879e4149e9deba389bf90404c75d6f8a",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/teaser-1280x720.webp",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "63a23df1060ff81203e10591999b2fc82201ae9fc0e8fdceb253d673d2491395",
+      "git_base_sha256": "63a23df1060ff81203e10591999b2fc82201ae9fc0e8fdceb253d673d2491395",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/teaser-mobile-640x360.webp",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "3aeb27fa902562e05885b95230bab0b697791b21509b927f23e86196f66ba31c",
+      "git_base_sha256": "3aeb27fa902562e05885b95230bab0b697791b21509b927f23e86196f66ba31c",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "docs/plans/20261025-thesis-post3-publication/evidence/images/sources/costos-cierre-escolar-trayectorias.png",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "49aba344af9887145510ad806119a465ae9c6659f059a42ebdc01031b2d0cbcd",
+      "git_base_sha256": "49aba344af9887145510ad806119a465ae9c6659f059a42ebdc01031b2d0cbcd",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00",
+      "git_base_sha256": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-mobile-800x450.webp",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "577530d5619cef8467ffff60ac0d492a18bd120f0c446acc0a1cf902a4053ffb",
+      "git_base_sha256": "577530d5619cef8467ffff60ac0d492a18bd120f0c446acc0a1cf902a4053ffb",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "assets/images/heroes-v2/costos-cierre-escolar-trayectorias/og-1200x630.webp",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "b98edbf52fbc405473997d4fe7f80efde6d404900896581bfe572b65fe0f3e39",
+      "git_base_sha256": "b98edbf52fbc405473997d4fe7f80efde6d404900896581bfe572b65fe0f3e39",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "assets/images/heroes-v2/costos-cierre-escolar-trayectorias/teaser-1280x720.webp",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "5786e6bd91b9a0703ec65e1c83ceb5931624c8e99210e6c9902817661252c10a",
+      "git_base_sha256": "5786e6bd91b9a0703ec65e1c83ceb5931624c8e99210e6c9902817661252c10a",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "assets/images/heroes-v2/costos-cierre-escolar-trayectorias/teaser-mobile-640x360.webp",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "c903eca3f6daf128d4ae4a658d673bacbd13474c0579dd03f796846ccb0dd284",
+      "git_base_sha256": "c903eca3f6daf128d4ae4a658d673bacbd13474c0579dd03f796846ccb0dd284",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "_data/visuales/multiagente-penta-agent-autopoiesis-parte-iv.yml",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "7eb67483f1e2437a1b45b080751b0cf4f92c158281600a96a5957a49ccbb0709",
+      "git_base_sha256": "7eb67483f1e2437a1b45b080751b0cf4f92c158281600a96a5957a49ccbb0709",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "_data/visuales/costos-cierre-escolar-trayectorias.yml",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "987ebd313949fc541d5ee608e24bc6176bfe57e84cc6b4c585703fb91f629865",
+      "git_base_sha256": "987ebd313949fc541d5ee608e24bc6176bfe57e84cc6b4c585703fb91f629865",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    },
+    {
+      "path": "scripts/build_editorial_image_variants.py",
+      "tracked": true,
+      "clean_vs_base_commit": true,
+      "disk_sha256": "bcf94b8ea3b862f50f06d771c46caa920f3c46e880532ab246cc417612af7744",
+      "git_base_sha256": "bcf94b8ea3b862f50f06d771c46caa920f3c46e880532ab246cc417612af7744",
+      "matches_baseline_json": true,
+      "restorable_from_git": true
+    }
+  ]
+}

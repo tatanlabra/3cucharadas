@@ -1,0 +1,80 @@
+{
+  "label": "pw-aa-calibration",
+  "mode": "aa",
+  "pairs": 5,
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "injectCandidateDelayMs": 0,
+  "missing_runs": 0,
+  "n_runs": 40,
+  "all_pass": true,
+  "groups": [
+    {
+      "page": "autopoiesis-iv",
+      "temperature": "cold",
+      "n_expected_each": 5,
+      "median_lcp_ms": {
+        "baseline": 932,
+        "candidate": 916
+      },
+      "regression_percent": -1.72,
+      "lcp_verdict": "pass",
+      "max_cls": {
+        "baseline": 0.0006686149691358024,
+        "candidate": 0.00019693962191358024
+      },
+      "cls_pass": true
+    },
+    {
+      "page": "autopoiesis-iv",
+      "temperature": "warm",
+      "n_expected_each": 5,
+      "median_lcp_ms": {
+        "baseline": 264,
+        "candidate": 272
+      },
+      "regression_percent": 3.03,
+      "lcp_verdict": "pass",
+      "max_cls": {
+        "baseline": 0.00019693962191358024,
+        "candidate": 0.00019693962191358024
+      },
+      "cls_pass": true
+    },
+    {
+      "page": "costos-cierre",
+      "temperature": "cold",
+      "n_expected_each": 5,
+      "median_lcp_ms": {
+        "baseline": 456,
+        "candidate": 480
+      },
+      "regression_percent": 5.26,
+      "lcp_verdict": "pass",
+      "max_cls": {
+        "baseline": 0.00019693962191358024,
+        "candidate": 0.0006686149691358024
+      },
+      "cls_pass": true
+    },
+    {
+      "page": "costos-cierre",
+      "temperature": "warm",
+      "n_expected_each": 5,
+      "median_lcp_ms": {
+        "baseline": 256,
+        "candidate": 236
+      },
+      "regression_percent": -7.81,
+      "lcp_verdict": "pass",
+      "max_cls": {
+        "baseline": 0.0006686149691358024,
+        "candidate": 0.0003556375385802469
+      },
+      "cls_pass": true
+    }
+  ]
+}

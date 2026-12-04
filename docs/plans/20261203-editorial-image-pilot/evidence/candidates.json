@@ -1,0 +1,251 @@
+{
+  "plan_id": "pb-20261203T203034296Z-8224b8d8",
+  "generation_attempts": 5,
+  "generation_limit": 8,
+  "candidates": [
+    {
+      "subject_ref": "multiagente-penta-agent-autopoiesis-parte-iv",
+      "provider": "OpenAI",
+      "tool": "ImageGen de OpenAI mediante Codex",
+      "interface": "Codex",
+      "model_observed": null,
+      "attempt": 1,
+      "source": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/autopoiesis-openai-01.png",
+      "format": "PNG",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 1875997,
+      "sha256": "13e49448a32ede58b887428e7ce9e09215d983c62b2fd6dc5a9773f1a1b4b6ed",
+      "reference_conditioned": true,
+      "native_resolution_sufficient": true,
+      "derivatives": [
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/autopoiesis-openai-01/hero-1600x900.webp",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "bytes": 130772,
+          "sha256": "bc97b6b34e149c01265c8a4e4be80899177924d9b8cee56469b64af0354aafcf"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/autopoiesis-openai-01/hero-mobile-800x450.webp",
+          "dimensions": [
+            800,
+            450
+          ],
+          "bytes": 44428,
+          "sha256": "0fd06781115af8b655f9982661867a40d726cb9e8f084a7c157c67c8a25a660b"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/autopoiesis-openai-01/og-1200x630.webp",
+          "dimensions": [
+            1200,
+            630
+          ],
+          "bytes": 93238,
+          "sha256": "6984b89980c6c0f72578d5d2dc934be8d2726bf7c83b9b47edc0f2deae037f41"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/autopoiesis-openai-01/teaser-1280x720.webp",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 104430,
+          "sha256": "d983775e18563d7d43552c45a2110f1d205554bde383c593f076323a8fc71fd1"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/autopoiesis-openai-01/teaser-mobile-640x360.webp",
+          "dimensions": [
+            640,
+            360
+          ],
+          "bytes": 34522,
+          "sha256": "c549cf7f581f507ac9ae26399a4c7ce5bf14cf30893d75aa07dfd89c98779a7a"
+        }
+      ],
+      "status": "eligible_for_human_review",
+      "receipt": "image_gen native tool response in Codex session"
+    },
+    {
+      "subject_ref": "multiagente-penta-agent-autopoiesis-parte-iv",
+      "provider": "Google",
+      "tool": "Image Generator de Google mediante Antigravity",
+      "interface": "Antigravity",
+      "model_observed": null,
+      "attempt": 1,
+      "source": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/autopoiesis-google-01.png",
+      "format": "PNG",
+      "dimensions": [
+        1376,
+        768
+      ],
+      "bytes": 1173519,
+      "sha256": "e2bdc7d7dd5c0f50f4736ef57b2fd414c626014079c485201ac4409b0d27682a",
+      "reference_conditioned": false,
+      "native_resolution_sufficient": false,
+      "derivatives": [],
+      "status": "comparison_only_native_resolution_below_hero_target",
+      "receipt": ".agents/runs/agy-20261203T205227Z-428962/result.md"
+    },
+    {
+      "subject_ref": "costos-cierre-escolar-trayectorias",
+      "provider": "OpenAI",
+      "tool": "ImageGen de OpenAI mediante Codex",
+      "interface": "Codex",
+      "model_observed": null,
+      "attempt": 1,
+      "source": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/costos-openai-01.png",
+      "format": "PNG",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 2421234,
+      "sha256": "053a6eb60a070a8bfed147b59f8c973336270abd72701988336346cf8d0a89ba",
+      "reference_conditioned": true,
+      "native_resolution_sufficient": true,
+      "derivatives": [
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/costos-openai-01/hero-1600x900.webp",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "bytes": 201816,
+          "sha256": "905d8bfef5690fe38de3fbcc41600accc70918a06603ef6a2f53a4479094ef23"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/costos-openai-01/hero-mobile-800x450.webp",
+          "dimensions": [
+            800,
+            450
+          ],
+          "bytes": 63340,
+          "sha256": "1ff77c3a0be233c48d67705101b88ab55d015d203e1043f1316e94f5627c05f2"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/costos-openai-01/og-1200x630.webp",
+          "dimensions": [
+            1200,
+            630
+          ],
+          "bytes": 137096,
+          "sha256": "3dc53bc7703c16e2a52c9224d87df56a34e2afefd82b2bae63c2026eb1cd6615"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/costos-openai-01/teaser-1280x720.webp",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 156706,
+          "sha256": "b443356348915f6638b5107150fbd20b16302af132522319ce3d9905cba096a2"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/costos-openai-01/teaser-mobile-640x360.webp",
+          "dimensions": [
+            640,
+            360
+          ],
+          "bytes": 49184,
+          "sha256": "69bcc7a7816aea47566b0c278d67d62a5660bc2b0dead82bd9d11b830c8f0fbe"
+        }
+      ],
+      "status": "eligible_for_human_review",
+      "receipt": "image_gen native tool response in Codex session"
+    },
+    {
+      "subject_ref": "costos-cierre-escolar-trayectorias",
+      "provider": "Google",
+      "tool": "Image Generator de Google mediante Antigravity",
+      "interface": "Antigravity",
+      "model_observed": null,
+      "attempt": 1,
+      "source": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/costos-google-01.png",
+      "format": "PNG",
+      "dimensions": [
+        1376,
+        768
+      ],
+      "bytes": 1043510,
+      "sha256": "acc26213fef6b159aa116280e9807f466d3164051f7c7fa52e7f062bf9205345",
+      "reference_conditioned": false,
+      "native_resolution_sufficient": false,
+      "derivatives": [],
+      "status": "comparison_only_native_resolution_below_hero_target",
+      "receipt": ".agents/runs/agy-20261203T205227Z-428962/result.md"
+    },
+    {
+      "subject_ref": "costos-cierre-escolar-trayectorias",
+      "provider": "OpenAI",
+      "tool": "ImageGen de OpenAI mediante Codex",
+      "interface": "Codex",
+      "model_observed": null,
+      "attempt": 2,
+      "source": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/costos-openai-02.png",
+      "format": "PNG",
+      "dimensions": [
+        1671,
+        941
+      ],
+      "bytes": 2202618,
+      "sha256": "1e8da44583a5290d54a028c3d10933f3b7580fb0c46bed7d589b0da9021399e6",
+      "reference_conditioned": true,
+      "native_resolution_sufficient": true,
+      "derivatives": [
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/costos-openai-02/hero-1600x900.webp",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "bytes": 180620,
+          "sha256": "ef05e66bd050d0c173bba2720d5ea6db8438b6d3b144f61c869d5d104d5e79ff"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/costos-openai-02/hero-mobile-800x450.webp",
+          "dimensions": [
+            800,
+            450
+          ],
+          "bytes": 61374,
+          "sha256": "acd87554f595d9e316567bea2b1f41d56d44e2962fc1c7678a0c42af00c41566"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/costos-openai-02/og-1200x630.webp",
+          "dimensions": [
+            1200,
+            630
+          ],
+          "bytes": 126732,
+          "sha256": "a646450f6e671f23da5aacc78ca226f003cd1ea52ba13a46912bc953f63465c7"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/costos-openai-02/teaser-1280x720.webp",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 143806,
+          "sha256": "8c568b845139dac9eb5bec07642ac16c0725532c7b6a2ccd37251c97b7fed47a"
+        },
+        {
+          "path": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/variants/costos-openai-02/teaser-mobile-640x360.webp",
+          "dimensions": [
+            640,
+            360
+          ],
+          "bytes": 46618,
+          "sha256": "abb3386bc173a0f3fc73dc939c144e1b1ff9225177a1553248eb9c47559195af"
+        }
+      ],
+      "status": "eligible_for_human_review",
+      "receipt": "image_gen native tool response in Codex session",
+      "change_from_attempt_1": "Removed the extra lower-left student silhouette; exactly three remain."
+    }
+  ]
+}

@@ -8,8 +8,8 @@ piezas:
   origen: ia-integrada
   ancho: 1600
   alto: 900
-  bytes: 99792
-  sha256: b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447
+  bytes: 130772
+  sha256: bc97b6b34e149c01265c8a4e4be80899177924d9b8cee56469b64af0354aafcf
   alt: &id001
     es: Esfera de red con tres nodos agentes dentro de un anillo orbital Harness2 que filtra un pulso regresivo
       ante un umbral de resistencia interna y realimenta la estructura con el flujo verificado.
@@ -17,14 +17,14 @@ piezas:
       internal resistance threshold while feeding the verified flow back into the structure.
   provenance:
     status: generated_this_revision
-    source_sha256: e3e53869fdec8ac8351727ccd59ef17b3742c4b8ec27e5cdf79aa2ea78a3c4b2
+    source_sha256: 13e49448a32ede58b887428e7ce9e09215d983c62b2fd6dc5a9773f1a1b4b6ed
     note: &id002
       es: Ilustración conceptual; no representa la arquitectura técnica ni resultados experimentales medidos.
       en: Conceptual illustration; it does not represent the technical architecture or measured experimental results.
     encoding: WebP quality=88; Lanczos; deterministic derivative
-    tool: ImageGen mediante Antigravity
-    provider: Google
-    interface: Antigravity
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
 - id: editorial-v2-hero-mobile
   rol: hero
   archivo: assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-mobile-800x450.webp
@@ -32,17 +32,17 @@ piezas:
   origen: ia-integrada
   ancho: 800
   alto: 450
-  bytes: 37596
-  sha256: 2c88f53d1fc76a161936a616713799235aebda5683e2db94a68d4b36d40b3be0
+  bytes: 44428
+  sha256: 0fd06781115af8b655f9982661867a40d726cb9e8f084a7c157c67c8a25a660b
   alt: *id001
   provenance:
     status: generated_this_revision
-    source_sha256: e3e53869fdec8ac8351727ccd59ef17b3742c4b8ec27e5cdf79aa2ea78a3c4b2
+    source_sha256: 13e49448a32ede58b887428e7ce9e09215d983c62b2fd6dc5a9773f1a1b4b6ed
     note: *id002
     encoding: WebP quality=88; Lanczos; deterministic derivative
-    tool: ImageGen mediante Antigravity
-    provider: Google
-    interface: Antigravity
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
 - id: editorial-v2-teaser
   rol: teaser
   archivo: assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/teaser-1280x720.webp
@@ -50,17 +50,17 @@ piezas:
   origen: ia-integrada
   ancho: 1280
   alto: 720
-  bytes: 80986
-  sha256: 63a23df1060ff81203e10591999b2fc82201ae9fc0e8fdceb253d673d2491395
+  bytes: 104430
+  sha256: d983775e18563d7d43552c45a2110f1d205554bde383c593f076323a8fc71fd1
   alt: *id001
   provenance:
     status: generated_this_revision
-    source_sha256: e3e53869fdec8ac8351727ccd59ef17b3742c4b8ec27e5cdf79aa2ea78a3c4b2
+    source_sha256: 13e49448a32ede58b887428e7ce9e09215d983c62b2fd6dc5a9773f1a1b4b6ed
     note: *id002
     encoding: WebP quality=88; Lanczos; deterministic derivative
-    tool: ImageGen mediante Antigravity
-    provider: Google
-    interface: Antigravity
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
 - id: editorial-v2-teaser-mobile
   rol: teaser
   archivo: assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/teaser-mobile-640x360.webp
@@ -68,17 +68,17 @@ piezas:
   origen: ia-integrada
   ancho: 640
   alto: 360
-  bytes: 29226
-  sha256: 3aeb27fa902562e05885b95230bab0b697791b21509b927f23e86196f66ba31c
+  bytes: 34522
+  sha256: c549cf7f581f507ac9ae26399a4c7ce5bf14cf30893d75aa07dfd89c98779a7a
   alt: *id001
   provenance:
     status: generated_this_revision
-    source_sha256: e3e53869fdec8ac8351727ccd59ef17b3742c4b8ec27e5cdf79aa2ea78a3c4b2
+    source_sha256: 13e49448a32ede58b887428e7ce9e09215d983c62b2fd6dc5a9773f1a1b4b6ed
     note: *id002
     encoding: WebP quality=88; Lanczos; deterministic derivative
-    tool: ImageGen mediante Antigravity
-    provider: Google
-    interface: Antigravity
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
 - id: editorial-v2-og
   rol: og
   archivo: assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/og-1200x630.webp
@@ -86,17 +86,17 @@ piezas:
   origen: ia-integrada
   ancho: 1200
   alto: 630
-  bytes: 72566
-  sha256: 5b8abba5239fd297753897a3c94965d5879e4149e9deba389bf90404c75d6f8a
+  bytes: 93238
+  sha256: 6984b89980c6c0f72578d5d2dc934be8d2726bf7c83b9b47edc0f2deae037f41
   alt: *id001
   provenance:
     status: generated_this_revision
-    source_sha256: e3e53869fdec8ac8351727ccd59ef17b3742c4b8ec27e5cdf79aa2ea78a3c4b2
+    source_sha256: 13e49448a32ede58b887428e7ce9e09215d983c62b2fd6dc5a9773f1a1b4b6ed
     note: *id002
     encoding: WebP quality=88; Lanczos; deterministic derivative
-    tool: ImageGen mediante Antigravity
-    provider: Google
-    interface: Antigravity
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
 - id: kitty-tmux-plan-board-video
   rol: figura
   archivo: assets/videos/kitty-tmux-plan-board-1280x800.webm
@@ -183,8 +183,10 @@ piezas:
   bytes: 68480
   sha256: d83190f1157aeaba34a36f55cfbab9675435e812f1625594cc30c06ebb6ba64b
   alt:
-    es: Derivado ráster WebP para sindicación en DEV.to del diagrama del circuito cerrado de autopoiesis local en Penta Agent con Harness2.
-    en: WebP raster derivative for DEV.to syndication of the closed local autopoiesis loop diagram in Penta Agent with Harness2.
+    es: Derivado ráster WebP para sindicación en DEV.to del diagrama del circuito cerrado de autopoiesis local en
+      Penta Agent con Harness2.
+    en: WebP raster derivative for DEV.to syndication of the closed local autopoiesis loop diagram in Penta Agent
+      with Harness2.
 - id: circuito-autopoiesis-h2-mobile-devto
   rol: diagrama
   archivo: assets/images/multiagente-penta-agent-autopoiesis/circuito-autopoiesis-h2-mobile-devto-368x1617.webp
@@ -195,8 +197,10 @@ piezas:
   bytes: 47718
   sha256: 498ea5830d3ae8dd0ae9f75ed1e8d023479d6201be89ee71e73b54d46bbe3806
   alt:
-    es: Derivado ráster WebP móvil para sindicación en DEV.to del diagrama del circuito cerrado de autopoiesis local en Penta Agent con Harness2.
-    en: Mobile WebP raster derivative for DEV.to syndication of the closed local autopoiesis loop diagram in Penta Agent with Harness2.
+    es: Derivado ráster WebP móvil para sindicación en DEV.to del diagrama del circuito cerrado de autopoiesis local
+      en Penta Agent con Harness2.
+    en: Mobile WebP raster derivative for DEV.to syndication of the closed local autopoiesis loop diagram in Penta
+      Agent with Harness2.
 posts:
 - _posts/2026-10-31-multiagente-penta-agent-autopoiesis-parte-iv.md
 - _posts/2026-10-31-multiagente-penta-agent-autopoiesis-parte-iv-en.md

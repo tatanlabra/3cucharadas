@@ -1,0 +1,91 @@
+{
+  "n_runs": 40,
+  "by_group": {
+    "autopoiesis-iv:cold:baseline": {
+      "n": 5,
+      "stalled_fcp_gt3s_or_none": 1,
+      "hero_responseEnd_median_ms": 219.1,
+      "domComplete_median_ms": 1733.6,
+      "non_stalled_lcp_ms": [
+        1028,
+        744,
+        2224,
+        1216
+      ]
+    },
+    "autopoiesis-iv:cold:candidate": {
+      "n": 5,
+      "stalled_fcp_gt3s_or_none": 4,
+      "hero_responseEnd_median_ms": 83.6,
+      "domComplete_median_ms": 1171.1,
+      "non_stalled_lcp_ms": [
+        712
+      ]
+    },
+    "autopoiesis-iv:warm:baseline": {
+      "n": 5,
+      "stalled_fcp_gt3s_or_none": 1,
+      "hero_responseEnd_median_ms": 80.8,
+      "domComplete_median_ms": 593.6,
+      "non_stalled_lcp_ms": [
+        184,
+        192,
+        668,
+        208
+      ]
+    },
+    "autopoiesis-iv:warm:candidate": {
+      "n": 5,
+      "stalled_fcp_gt3s_or_none": 4,
+      "hero_responseEnd_median_ms": 67.4,
+      "domComplete_median_ms": 642.1,
+      "non_stalled_lcp_ms": [
+        176
+      ]
+    },
+    "costos-cierre:cold:baseline": {
+      "n": 5,
+      "stalled_fcp_gt3s_or_none": 2,
+      "hero_responseEnd_median_ms": 153.7,
+      "domComplete_median_ms": 1069.6,
+      "non_stalled_lcp_ms": [
+        552,
+        1012,
+        660
+      ]
+    },
+    "costos-cierre:cold:candidate": {
+      "n": 5,
+      "stalled_fcp_gt3s_or_none": 2,
+      "hero_responseEnd_median_ms": 112.3,
+      "domComplete_median_ms": 885.4,
+      "non_stalled_lcp_ms": [
+        576,
+        548,
+        564
+      ]
+    },
+    "costos-cierre:warm:baseline": {
+      "n": 5,
+      "stalled_fcp_gt3s_or_none": 2,
+      "hero_responseEnd_median_ms": 86.6,
+      "domComplete_median_ms": 817.5,
+      "non_stalled_lcp_ms": [
+        316,
+        540,
+        488
+      ]
+    },
+    "costos-cierre:warm:candidate": {
+      "n": 5,
+      "stalled_fcp_gt3s_or_none": 2,
+      "hero_responseEnd_median_ms": 99.5,
+      "domComplete_median_ms": 617.8,
+      "non_stalled_lcp_ms": [
+        272,
+        324,
+        320
+      ]
+    }
+  }
+}

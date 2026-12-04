@@ -1,0 +1,48 @@
+{
+  "label": "falsify-delay-400ms",
+  "mode": "ab",
+  "pairs": 2,
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "injectCandidateDelayMs": 400,
+  "missing_runs": 0,
+  "n_runs": 8,
+  "all_pass": false,
+  "groups": [
+    {
+      "page": "costos-cierre",
+      "temperature": "cold",
+      "n_expected_each": 2,
+      "median_lcp_ms": {
+        "baseline": 524,
+        "candidate": 770
+      },
+      "regression_percent": 46.95,
+      "lcp_verdict": "fail",
+      "max_cls": {
+        "baseline": 0.00019693962191358024,
+        "candidate": 0.00019693962191358024
+      },
+      "cls_pass": true
+    },
+    {
+      "page": "costos-cierre",
+      "temperature": "warm",
+      "n_expected_each": 2,
+      "median_lcp_ms": {
+        "baseline": 244,
+        "candidate": 964
+      },
+      "regression_percent": 295.08,
+      "lcp_verdict": "fail",
+      "max_cls": {
+        "baseline": 0.0003556375385802469,
+        "candidate": 0.00019693962191358024
+      },
+      "cls_pass": true
+    }
+  ]
+}

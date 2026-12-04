@@ -1,0 +1,58 @@
+{
+  "label": "formal-desktop",
+  "pairs": 5,
+  "pages": {
+    "autopoiesis-iv": "/ia/productividad/desarrollo/multiagente-penta-agent-autopoiesis-parte-iv/",
+    "costos-cierre": "/datos/educacion/politica-publica/costos-cierre-escolar-trayectorias/"
+  },
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "media": "light, no-preference motion",
+  "window_ms": 5000,
+  "order": "AB then BA alternated by pair and page index; cold then warm within each build",
+  "host": {
+    "platform": "Linux-7.3.6-arch1-2-x86_64-with-glibc2.44",
+    "cpu_count": 8
+  },
+  "tool_versions": {
+    "agent_browser": "agent-browser 0.33.2",
+    "node": "v24.22.3"
+  },
+  "inputs": {
+    "baseline": {
+      "root": "/tmp/3c-pilot-baseline-site",
+      "pages": {
+        "autopoiesis-iv": "5ba5d65d947a6efe8baf7e6f1ffbf062307c664bb78e1418ccbb7754dd6f34b2",
+        "costos-cierre": "a50c2c04cf4fd437d46f6c75ec0a8a49bf6cdbedc7d8e1775d40ad1ce3b5dab3"
+      }
+    },
+    "candidate": {
+      "root": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-piloto/_site",
+      "pages": {
+        "autopoiesis-iv": "7e9251cf5f09634fa498bd32111211b093e54bf3e3ee5a02aa7eb3b21a7e8b0e",
+        "costos-cierre": "9347b4a8b1169e2c5f2e524edbfd437fcfae25b5f6463eb9f4efb5fb71ee3d51"
+      }
+    }
+  },
+  "server_headers": {
+    "baseline": {
+      "Accept-Ranges": "bytes",
+      "Cache-Control": "no-store",
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": "96704",
+      "Date": "Thu, 03 Dec 2026 21:21:30 GMT",
+      "Connection": "close"
+    },
+    "candidate": {
+      "Accept-Ranges": "bytes",
+      "Cache-Control": "no-store",
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": "96704",
+      "Date": "Thu, 03 Dec 2026 21:21:30 GMT",
+      "Connection": "close"
+    }
+  }
+}

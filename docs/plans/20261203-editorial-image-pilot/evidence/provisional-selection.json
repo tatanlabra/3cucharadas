@@ -1,0 +1,36 @@
+{
+  "multiagente-penta-agent-autopoiesis-parte-iv": {
+    "source": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/autopoiesis-openai-01.png",
+    "visual_id": "multiagente-penta-agent-autopoiesis-parte-iv",
+    "ai_generated": true,
+    "provenance_status": "generated_this_revision",
+    "tool": "ImageGen de OpenAI mediante Codex",
+    "provider": "OpenAI",
+    "interface": "Codex",
+    "alt": {
+      "es": "Esfera de red con tres nodos agentes dentro de un anillo orbital Harness2 que filtra un pulso regresivo ante un umbral de resistencia interna y realimenta la estructura con el flujo verificado.",
+      "en": "Network sphere with three agent nodes inside a Harness2 orbital ring that halts a regressive pulse at an internal resistance threshold while feeding the verified flow back into the structure."
+    },
+    "note": {
+      "es": "Ilustración conceptual; no representa la arquitectura técnica ni resultados experimentales medidos.",
+      "en": "Conceptual illustration; it does not represent the technical architecture or measured experimental results."
+    }
+  },
+  "costos-cierre-escolar-trayectorias": {
+    "source": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/costos-openai-02.png",
+    "visual_id": "costos-cierre-escolar-trayectorias",
+    "ai_generated": true,
+    "provenance_status": "generated_this_revision",
+    "tool": "ImageGen de OpenAI mediante Codex",
+    "provider": "OpenAI",
+    "interface": "Codex",
+    "alt": {
+      "es": "Estudiantes y pupitres recorren caminos ramificados desde una escuela cerrada hacia distintas escuelas, como metáfora de una transición educativa incierta.",
+      "en": "Students and desks follow branching paths from a closed school towards different schools, as a metaphor for an uncertain educational transition."
+    },
+    "note": {
+      "es": "Ilustración conceptual; no representa estudiantes, escuelas, destinos ni efectos observados.",
+      "en": "Conceptual illustration; it does not depict observed students, schools, destinations, or effects."
+    }
+  }
+}

@@ -1,0 +1,250 @@
+[
+  {
+    "pair": 1,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:51:31.418Z",
+    "loadavgStart": [
+      3.67,
+      5.8,
+      4.52
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 596,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 596,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1088.3,
+      "hero_response_end_ms": 89.9,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      4.58,
+      5.95,
+      4.57
+    ]
+  },
+  {
+    "pair": 1,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:51:34.536Z",
+    "loadavgStart": [
+      4.58,
+      5.95,
+      4.57
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 336,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 288,
+      "cls_session_window": 0.0003556375385802469,
+      "dom_complete_ms": 590.2,
+      "hero_response_end_ms": 130.5,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      4.85,
+      5.98,
+      4.59
+    ]
+  },
+  {
+    "pair": 1,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:51:37.934Z",
+    "loadavgStart": [
+      4.85,
+      5.98,
+      4.59
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 684,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 644,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1380.7,
+      "hero_response_end_ms": 464.3,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      4.85,
+      5.98,
+      4.59
+    ]
+  },
+  {
+    "pair": 1,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:51:41.036Z",
+    "loadavgStart": [
+      4.85,
+      5.98,
+      4.59
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 1364,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 548,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1344.1,
+      "hero_response_end_ms": 550.3,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      5.51,
+      6.1,
+      4.64
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:51:44.352Z",
+    "loadavgStart": [
+      5.51,
+      6.1,
+      4.64
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 856,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 432,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 852.4,
+      "hero_response_end_ms": 440,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      5.51,
+      6.1,
+      4.64
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:51:47.411Z",
+    "loadavgStart": [
+      5.51,
+      6.1,
+      4.64
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 564,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 208,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 528.4,
+      "hero_response_end_ms": 443.4,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      6.11,
+      6.22,
+      4.68
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:51:50.622Z",
+    "loadavgStart": [
+      6.11,
+      6.22,
+      4.68
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 452,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 452,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 812.3,
+      "hero_response_end_ms": 60.8,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      5.78,
+      6.14,
+      4.67
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:51:53.659Z",
+    "loadavgStart": [
+      5.78,
+      6.14,
+      4.67
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 152,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 152,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 381.9,
+      "hero_response_end_ms": 42.7,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      5.78,
+      6.14,
+      4.67
+    ]
+  }
+]

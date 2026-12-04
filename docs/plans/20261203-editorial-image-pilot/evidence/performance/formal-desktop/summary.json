@@ -1,0 +1,77 @@
+{
+  "label": "formal-desktop",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "pairs": 5,
+  "missing_runs": 5,
+  "n_runs": 40,
+  "groups": [
+    {
+      "page": "autopoiesis-iv",
+      "temperature": "cold",
+      "n_expected_each": 5,
+      "median_lcp_ms": {
+        "baseline": null,
+        "candidate": null
+      },
+      "regression_percent": null,
+      "lcp_verdict": "missing",
+      "max_cls": {
+        "baseline": null,
+        "candidate": null
+      },
+      "cls_pass": false
+    },
+    {
+      "page": "autopoiesis-iv",
+      "temperature": "warm",
+      "n_expected_each": 5,
+      "median_lcp_ms": {
+        "baseline": 536,
+        "candidate": 800
+      },
+      "regression_percent": 49.25,
+      "lcp_verdict": "fail",
+      "max_cls": {
+        "baseline": 0.0003556375385802469,
+        "candidate": 0.0003556375385802469
+      },
+      "cls_pass": true
+    },
+    {
+      "page": "costos-cierre",
+      "temperature": "cold",
+      "n_expected_each": 5,
+      "median_lcp_ms": {
+        "baseline": 896,
+        "candidate": null
+      },
+      "regression_percent": null,
+      "lcp_verdict": "missing",
+      "max_cls": {
+        "baseline": 0.0006686149691358024,
+        "candidate": null
+      },
+      "cls_pass": false
+    },
+    {
+      "page": "costos-cierre",
+      "temperature": "warm",
+      "n_expected_each": 5,
+      "median_lcp_ms": {
+        "baseline": 248,
+        "candidate": 460
+      },
+      "regression_percent": 85.48,
+      "lcp_verdict": "fail",
+      "max_cls": {
+        "baseline": 0.0006686149691358024,
+        "candidate": 0.0003556375385802469
+      },
+      "cls_pass": true
+    }
+  ]
+}

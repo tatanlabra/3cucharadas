@@ -1,0 +1,45 @@
+{
+  "label": "falsify-delay-400ms",
+  "mode": "ab",
+  "pairs": 2,
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "windowMs": 3000,
+  "injectCandidateDelayMs": 400,
+  "driver": "playwright-core chromium (host pinned)",
+  "playwrightCorePath": "/home/ende/Descargas/programaciones/penta-agent/tools/playwright-local-mcp/node_modules/playwright-core",
+  "host": {
+    "platform": "linux",
+    "cpuCount": 8
+  },
+  "pages": {
+    "costos-cierre": "/datos/educacion/politica-publica/costos-cierre-escolar-trayectorias/"
+  },
+  "roots": {
+    "baseline": "/tmp/3c-p2-baseline-site",
+    "candidate": "/tmp/3c-p2-baseline-site"
+  },
+  "headers": {
+    "baseline": {
+      "accept-ranges": "bytes",
+      "cache-control": "no-store",
+      "connection": "keep-alive",
+      "content-length": "36597",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Fri, 04 Dec 2026 00:51:31 GMT",
+      "keep-alive": "timeout=5"
+    },
+    "candidate": {
+      "accept-ranges": "bytes",
+      "cache-control": "no-store",
+      "connection": "keep-alive",
+      "content-length": "36597",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Fri, 04 Dec 2026 00:51:31 GMT",
+      "keep-alive": "timeout=5"
+    }
+  }
+}

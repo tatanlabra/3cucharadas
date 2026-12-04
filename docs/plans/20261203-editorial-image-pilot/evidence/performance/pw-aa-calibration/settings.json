@@ -1,0 +1,46 @@
+{
+  "label": "pw-aa-calibration",
+  "mode": "aa",
+  "pairs": 5,
+  "viewport": [
+    1440,
+    1000
+  ],
+  "dpr": 1,
+  "windowMs": 5000,
+  "injectCandidateDelayMs": 0,
+  "driver": "playwright-core chromium (host pinned)",
+  "playwrightCorePath": "/home/ende/Descargas/programaciones/penta-agent/tools/playwright-local-mcp/node_modules/playwright-core",
+  "host": {
+    "platform": "linux",
+    "cpuCount": 8
+  },
+  "pages": {
+    "autopoiesis-iv": "/ia/productividad/desarrollo/multiagente-penta-agent-autopoiesis-parte-iv/",
+    "costos-cierre": "/datos/educacion/politica-publica/costos-cierre-escolar-trayectorias/"
+  },
+  "roots": {
+    "baseline": "/tmp/3c-p2-baseline-site",
+    "candidate": "/tmp/3c-p2-baseline-site"
+  },
+  "headers": {
+    "baseline": {
+      "accept-ranges": "bytes",
+      "cache-control": "no-store",
+      "connection": "keep-alive",
+      "content-length": "36597",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Fri, 04 Dec 2026 00:52:35 GMT",
+      "keep-alive": "timeout=5"
+    },
+    "candidate": {
+      "accept-ranges": "bytes",
+      "cache-control": "no-store",
+      "connection": "keep-alive",
+      "content-length": "36597",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Fri, 04 Dec 2026 00:52:35 GMT",
+      "keep-alive": "timeout=5"
+    }
+  }
+}

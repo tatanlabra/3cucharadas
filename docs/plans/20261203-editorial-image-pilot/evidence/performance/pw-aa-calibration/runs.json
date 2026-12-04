@@ -1,0 +1,1242 @@
+[
+  {
+    "pair": 1,
+    "page": "autopoiesis-iv",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:52:35.993Z",
+    "loadavgStart": [
+      4.2,
+      5.71,
+      4.58
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 992,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 992,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1044.3,
+      "hero_response_end_ms": 44.2,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      3.94,
+      5.63,
+      4.57
+    ]
+  },
+  {
+    "pair": 1,
+    "page": "autopoiesis-iv",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:52:41.057Z",
+    "loadavgStart": [
+      3.94,
+      5.63,
+      4.57
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 244,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 204,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 478.4,
+      "hero_response_end_ms": 64,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      3.87,
+      5.59,
+      4.56
+    ]
+  },
+  {
+    "pair": 1,
+    "page": "autopoiesis-iv",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:52:46.286Z",
+    "loadavgStart": [
+      3.87,
+      5.59,
+      4.56
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 916,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 916,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1370,
+      "hero_response_end_ms": 46.4,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      4.04,
+      5.6,
+      4.56
+    ]
+  },
+  {
+    "pair": 1,
+    "page": "autopoiesis-iv",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:52:51.346Z",
+    "loadavgStart": [
+      4.04,
+      5.6,
+      4.56
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 436,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 436,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1027.4,
+      "hero_response_end_ms": 148.1,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      4.76,
+      5.72,
+      4.61
+    ]
+  },
+  {
+    "pair": 1,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:52:56.596Z",
+    "loadavgStart": [
+      4.76,
+      5.72,
+      4.61
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 380,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 344,
+      "cls_session_window": 0.0003556375385802469,
+      "dom_complete_ms": 651,
+      "hero_response_end_ms": 41.2,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      4.37,
+      5.62,
+      4.58
+    ]
+  },
+  {
+    "pair": 1,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:53:01.691Z",
+    "loadavgStart": [
+      4.37,
+      5.62,
+      4.58
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 580,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 580,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1089.6,
+      "hero_response_end_ms": 198,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      4.67,
+      5.66,
+      4.6
+    ]
+  },
+  {
+    "pair": 1,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:53:07.034Z",
+    "loadavgStart": [
+      4.67,
+      5.66,
+      4.6
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 336,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 336,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 593.1,
+      "hero_response_end_ms": 49.6,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      4.45,
+      5.6,
+      4.59
+    ]
+  },
+  {
+    "pair": 1,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:53:12.093Z",
+    "loadavgStart": [
+      4.45,
+      5.6,
+      4.59
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 160,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 160,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 359.7,
+      "hero_response_end_ms": 45.9,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      4.09,
+      5.51,
+      4.56
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "autopoiesis-iv",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:53:17.326Z",
+    "loadavgStart": [
+      4.09,
+      5.51,
+      4.56
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 672,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 672,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 966.8,
+      "hero_response_end_ms": 37.1,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      3.77,
+      5.42,
+      4.54
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "autopoiesis-iv",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:53:22.427Z",
+    "loadavgStart": [
+      3.77,
+      5.42,
+      4.54
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 172,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 172,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 413.4,
+      "hero_response_end_ms": 45.3,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      3.54,
+      5.34,
+      4.52
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "autopoiesis-iv",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:53:27.665Z",
+    "loadavgStart": [
+      3.5,
+      5.31,
+      4.51
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 780,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 780,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1182.6,
+      "hero_response_end_ms": 48.3,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      3.22,
+      5.22,
+      4.49
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "autopoiesis-iv",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:53:32.744Z",
+    "loadavgStart": [
+      3.22,
+      5.22,
+      4.49
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 196,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 196,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 410.4,
+      "hero_response_end_ms": 59.9,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      3.2,
+      5.18,
+      4.48
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:53:37.984Z",
+    "loadavgStart": [
+      3.2,
+      5.18,
+      4.48
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 376,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 376,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 881.5,
+      "hero_response_end_ms": 43.5,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      3.27,
+      5.16,
+      4.48
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:53:43.024Z",
+    "loadavgStart": [
+      3.27,
+      5.16,
+      4.48
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 256,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 256,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 676.2,
+      "hero_response_end_ms": 80.3,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      3.49,
+      5.17,
+      4.48
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:53:48.364Z",
+    "loadavgStart": [
+      3.49,
+      5.17,
+      4.48
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 1148,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 532,
+      "cls_session_window": 0.0006686149691358024,
+      "dom_complete_ms": 1140.9,
+      "hero_response_end_ms": 102,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      3.53,
+      5.15,
+      4.48
+    ]
+  },
+  {
+    "pair": 2,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:53:53.423Z",
+    "loadavgStart": [
+      3.53,
+      5.15,
+      4.48
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 192,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 192,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 495,
+      "hero_response_end_ms": 43.8,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      3.48,
+      5.12,
+      4.47
+    ]
+  },
+  {
+    "pair": 3,
+    "page": "autopoiesis-iv",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:53:58.628Z",
+    "loadavgStart": [
+      3.48,
+      5.12,
+      4.47
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 816,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 816,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1316.9,
+      "hero_response_end_ms": 45.9,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      4.57,
+      5.32,
+      4.54
+    ]
+  },
+  {
+    "pair": 3,
+    "page": "autopoiesis-iv",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:54:03.670Z",
+    "loadavgStart": [
+      4.57,
+      5.32,
+      4.54
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 264,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 264,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 567.6,
+      "hero_response_end_ms": 95.8,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      4.36,
+      5.26,
+      4.53
+    ]
+  },
+  {
+    "pair": 3,
+    "page": "autopoiesis-iv",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:54:09.038Z",
+    "loadavgStart": [
+      4.36,
+      5.26,
+      4.53
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 956,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 956,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1596.5,
+      "hero_response_end_ms": 69.4,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      4.17,
+      5.21,
+      4.51
+    ]
+  },
+  {
+    "pair": 3,
+    "page": "autopoiesis-iv",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:54:14.098Z",
+    "loadavgStart": [
+      4.17,
+      5.21,
+      4.51
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 272,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 272,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 713.6,
+      "hero_response_end_ms": 64.1,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      4.08,
+      5.17,
+      4.51
+    ]
+  },
+  {
+    "pair": 3,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:54:19.689Z",
+    "loadavgStart": [
+      4.08,
+      5.17,
+      4.51
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 704,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 704,
+      "cls_session_window": 0.0006686149691358024,
+      "dom_complete_ms": 1283.7,
+      "hero_response_end_ms": 128.1,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      3.91,
+      5.12,
+      4.49
+    ]
+  },
+  {
+    "pair": 3,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:54:24.758Z",
+    "loadavgStart": [
+      3.91,
+      5.12,
+      4.49
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 236,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 196,
+      "cls_session_window": 0.0003556375385802469,
+      "dom_complete_ms": 425.9,
+      "hero_response_end_ms": 45.4,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      3.84,
+      5.08,
+      4.48
+    ]
+  },
+  {
+    "pair": 3,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:54:30.058Z",
+    "loadavgStart": [
+      3.84,
+      5.08,
+      4.48
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 456,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 456,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 947.8,
+      "hero_response_end_ms": 92,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      3.69,
+      5.03,
+      4.47
+    ]
+  },
+  {
+    "pair": 3,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:54:35.107Z",
+    "loadavgStart": [
+      3.69,
+      5.03,
+      4.47
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 184,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 184,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 436.4,
+      "hero_response_end_ms": 48.3,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      3.8,
+      5.03,
+      4.47
+    ]
+  },
+  {
+    "pair": 4,
+    "page": "autopoiesis-iv",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:54:40.350Z",
+    "loadavgStart": [
+      3.8,
+      5.03,
+      4.47
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 844,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 844,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1265.1,
+      "hero_response_end_ms": 59.4,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      3.65,
+      4.98,
+      4.46
+    ]
+  },
+  {
+    "pair": 4,
+    "page": "autopoiesis-iv",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:54:45.411Z",
+    "loadavgStart": [
+      3.65,
+      4.98,
+      4.46
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 216,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 216,
+      "cls_session_window": 0.000195234375,
+      "dom_complete_ms": 587.6,
+      "hero_response_end_ms": 69.5,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      3.68,
+      4.96,
+      4.46
+    ]
+  },
+  {
+    "pair": 4,
+    "page": "autopoiesis-iv",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:54:50.830Z",
+    "loadavgStart": [
+      3.68,
+      4.96,
+      4.46
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 1472,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 1332,
+      "cls_session_window": 0.0006686149691358024,
+      "dom_complete_ms": 2120.6,
+      "hero_response_end_ms": 125.2,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      4.03,
+      5.01,
+      4.47
+    ]
+  },
+  {
+    "pair": 4,
+    "page": "autopoiesis-iv",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:54:55.938Z",
+    "loadavgStart": [
+      4.03,
+      5.01,
+      4.47
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 592,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 592,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1060.7,
+      "hero_response_end_ms": 216.1,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      4.1,
+      5.01,
+      4.48
+    ]
+  },
+  {
+    "pair": 4,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:55:01.270Z",
+    "loadavgStart": [
+      4.1,
+      5.01,
+      4.48
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 516,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 516,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1076.1,
+      "hero_response_end_ms": 50.5,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      4.58,
+      5.1,
+      4.51
+    ]
+  },
+  {
+    "pair": 4,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:55:06.327Z",
+    "loadavgStart": [
+      4.58,
+      5.1,
+      4.51
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 300,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 300,
+      "cls_session_window": 0.0003556375385802469,
+      "dom_complete_ms": 746.6,
+      "hero_response_end_ms": 75,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      4.61,
+      5.09,
+      4.51
+    ]
+  },
+  {
+    "pair": 4,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:55:11.591Z",
+    "loadavgStart": [
+      4.61,
+      5.09,
+      4.51
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 424,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 424,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 832,
+      "hero_response_end_ms": 56,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      4.64,
+      5.09,
+      4.51
+    ]
+  },
+  {
+    "pair": 4,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:55:16.636Z",
+    "loadavgStart": [
+      4.64,
+      5.09,
+      4.51
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 348,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 348,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 800.7,
+      "hero_response_end_ms": 81.9,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      5.31,
+      5.22,
+      4.56
+    ]
+  },
+  {
+    "pair": 5,
+    "page": "autopoiesis-iv",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:55:22.017Z",
+    "loadavgStart": [
+      5.31,
+      5.22,
+      4.56
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 932,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 932,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1572.3,
+      "hero_response_end_ms": 100.1,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      5.21,
+      5.2,
+      4.56
+    ]
+  },
+  {
+    "pair": 5,
+    "page": "autopoiesis-iv",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:55:27.107Z",
+    "loadavgStart": [
+      5.21,
+      5.2,
+      4.56
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 312,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 312,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 692,
+      "hero_response_end_ms": 94.3,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      5.59,
+      5.28,
+      4.59
+    ]
+  },
+  {
+    "pair": 5,
+    "page": "autopoiesis-iv",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:55:32.432Z",
+    "loadavgStart": [
+      5.59,
+      5.28,
+      4.59
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 1172,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 1092,
+      "cls_session_window": 0.000195234375,
+      "dom_complete_ms": 1895.1,
+      "hero_response_end_ms": 68.6,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      6.1,
+      5.39,
+      4.63
+    ]
+  },
+  {
+    "pair": 5,
+    "page": "autopoiesis-iv",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:55:37.499Z",
+    "loadavgStart": [
+      6.1,
+      5.39,
+      4.63
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 320,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp",
+      "fcp_ms": 320,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 769.4,
+      "hero_response_end_ms": 91.2,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-iv/hero-1600x900.webp": "b18040a40aa3f10310f08d6f7179ea36c191c10778b53e9915b1db987d38f447"
+    },
+    "loadavgEnd": [
+      6.23,
+      5.45,
+      4.65
+    ]
+  },
+  {
+    "pair": 5,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:55:42.808Z",
+    "loadavgStart": [
+      6.23,
+      5.45,
+      4.65
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 480,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 480,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1013.1,
+      "hero_response_end_ms": 52.5,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      6.85,
+      5.59,
+      4.7
+    ]
+  },
+  {
+    "pair": 5,
+    "page": "costos-cierre",
+    "side": "candidate",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:55:47.848Z",
+    "loadavgStart": [
+      6.85,
+      5.59,
+      4.7
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 180,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4062/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 180,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 458.6,
+      "hero_response_end_ms": 40.3,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      6.54,
+      5.55,
+      4.69
+    ]
+  },
+  {
+    "pair": 5,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "cold",
+    "startedAt": "2026-12-04T00:55:53.169Z",
+    "loadavgStart": [
+      6.54,
+      5.55,
+      4.69
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 660,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 660,
+      "cls_session_window": 0.00019693962191358024,
+      "dom_complete_ms": 1151.3,
+      "hero_response_end_ms": 105.6,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      7.14,
+      5.69,
+      4.74
+    ]
+  },
+  {
+    "pair": 5,
+    "page": "costos-cierre",
+    "side": "baseline",
+    "temperature": "warm",
+    "startedAt": "2026-12-04T00:55:58.281Z",
+    "loadavgStart": [
+      7.14,
+      5.69,
+      4.74
+    ],
+    "missing": false,
+    "metrics": {
+      "lcp_ms": 472,
+      "lcp_element": "img",
+      "lcp_url": "http://127.0.0.1:4061/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp",
+      "fcp_ms": 472,
+      "cls_session_window": 0.0006686149691358024,
+      "dom_complete_ms": 1046.8,
+      "hero_response_end_ms": 163.1,
+      "hero_resource_count": 1
+    },
+    "hero_sha256": {
+      "/assets/images/heroes-v2/costos-cierre-escolar-trayectorias/hero-1600x900.webp": "a4cf8489a24b2b059891b212874dbaf84e651e26aa78db68b9420061cf384e00"
+    },
+    "loadavgEnd": [
+      8.49,
+      5.99,
+      4.85
+    ]
+  }
+]
