@@ -29,7 +29,7 @@ piezas:
       en: Conceptual illustration; it does not represent the technical architecture
         or measured experimental results.
     encoding: WebP quality=82; Lanczos; deterministic derivative
-    tool: image-generator via Antigravity
+    tool: Image Generator de Google mediante Antigravity
     provider: Google
     interface: Antigravity
 - id: editorial-v2-hero-mobile
@@ -47,7 +47,7 @@ piezas:
     source_sha256: 77a3f573262e1e0f4fc68d5f7849cc7a675f3c8c973e9a2e9a452882f9d5ca42
     note: *id002
     encoding: WebP quality=80; Lanczos; deterministic derivative
-    tool: image-generator via Antigravity
+    tool: Image Generator de Google mediante Antigravity
     provider: Google
     interface: Antigravity
 - id: editorial-v2-teaser
@@ -65,7 +65,7 @@ piezas:
     source_sha256: 77a3f573262e1e0f4fc68d5f7849cc7a675f3c8c973e9a2e9a452882f9d5ca42
     note: *id002
     encoding: WebP quality=80; Lanczos; deterministic derivative
-    tool: image-generator via Antigravity
+    tool: Image Generator de Google mediante Antigravity
     provider: Google
     interface: Antigravity
 - id: editorial-v2-teaser-mobile
@@ -83,7 +83,7 @@ piezas:
     source_sha256: 77a3f573262e1e0f4fc68d5f7849cc7a675f3c8c973e9a2e9a452882f9d5ca42
     note: *id002
     encoding: WebP quality=78; Lanczos; deterministic derivative
-    tool: image-generator via Antigravity
+    tool: Image Generator de Google mediante Antigravity
     provider: Google
     interface: Antigravity
 - id: editorial-v2-og
@@ -101,7 +101,7 @@ piezas:
     source_sha256: 77a3f573262e1e0f4fc68d5f7849cc7a675f3c8c973e9a2e9a452882f9d5ca42
     note: *id002
     encoding: WebP quality=82; Lanczos; deterministic derivative
-    tool: image-generator via Antigravity
+    tool: Image Generator de Google mediante Antigravity
     provider: Google
     interface: Antigravity
 - id: fig-d2-colapso-panel

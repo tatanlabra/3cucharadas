@@ -20,8 +20,9 @@ piezas:
     status: generated_this_revision
     source_sha256: fa0c3df89dbd15e1085d88f9e2a61829150bfeeef836e6b215dc1eb78b04e0ed
     source_file: docs/plans/20261107-thesis-editorial-iii-iv/evidence/hero/source.png
-    tool: image_gen
-    interface: Codex built-in image generation
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
     note:
       es: Ilustración conceptual generada con ImageGen mediante Codex; no representa
         instituciones específicas ni un efecto causal demostrado.
@@ -47,8 +48,9 @@ piezas:
     status: generated_this_revision
     source_sha256: fa0c3df89dbd15e1085d88f9e2a61829150bfeeef836e6b215dc1eb78b04e0ed
     source_file: docs/plans/20261107-thesis-editorial-iii-iv/evidence/hero/source.png
-    tool: image_gen
-    interface: Codex built-in image generation
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
     note:
       es: Ilustración conceptual generada con ImageGen mediante Codex; no representa
         instituciones específicas ni un efecto causal demostrado.
@@ -74,8 +76,9 @@ piezas:
     status: generated_this_revision
     source_sha256: fa0c3df89dbd15e1085d88f9e2a61829150bfeeef836e6b215dc1eb78b04e0ed
     source_file: docs/plans/20261107-thesis-editorial-iii-iv/evidence/hero/source.png
-    tool: image_gen
-    interface: Codex built-in image generation
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
     note:
       es: Ilustración conceptual generada con ImageGen mediante Codex; no representa
         instituciones específicas ni un efecto causal demostrado.
@@ -101,8 +104,9 @@ piezas:
     status: generated_this_revision
     source_sha256: fa0c3df89dbd15e1085d88f9e2a61829150bfeeef836e6b215dc1eb78b04e0ed
     source_file: docs/plans/20261107-thesis-editorial-iii-iv/evidence/hero/source.png
-    tool: image_gen
-    interface: Codex built-in image generation
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
     note:
       es: Ilustración conceptual generada con ImageGen mediante Codex; no representa
         instituciones específicas ni un efecto causal demostrado.
@@ -128,8 +132,9 @@ piezas:
     status: generated_this_revision
     source_sha256: fa0c3df89dbd15e1085d88f9e2a61829150bfeeef836e6b215dc1eb78b04e0ed
     source_file: docs/plans/20261107-thesis-editorial-iii-iv/evidence/hero/source.png
-    tool: image_gen
-    interface: Codex built-in image generation
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
     note:
       es: Ilustración conceptual generada con ImageGen mediante Codex; no representa
         instituciones específicas ni un efecto causal demostrado.

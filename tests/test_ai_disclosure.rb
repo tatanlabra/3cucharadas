@@ -174,6 +174,34 @@ class HeroDisclosureCheckTest < Minitest::Test
     assert HeroDisclosureCheck.variant_errors(piece, @dir).any? { |e| e.include?('exceeds 250000') }
   end
 
+  def test_generated_this_revision_enforces_canonical_provenance_and_allows_documented_existing
+    base = {'archivo' => 'assets/images/heroes-v2/test/hero.webp', 'origen' => 'ia-integrada'}
+    valid_openai = base.merge('provenance' => {
+      'status' => 'generated_this_revision', 'source_sha256' => 'a' * 64,
+      'tool' => 'ImageGen de OpenAI mediante Codex', 'provider' => 'OpenAI', 'interface' => 'Codex'
+    })
+    valid_google = base.merge('provenance' => {
+      'status' => 'generated_this_revision', 'source_sha256' => 'b' * 64,
+      'tool' => 'Image Generator de Google mediante Antigravity', 'provider' => 'Google', 'interface' => 'Antigravity'
+    })
+    historical = base.merge('provenance' => {'status' => 'documented_existing', 'source_sha256' => 'c' * 64})
+    assert_empty HeroDisclosureCheck.provenance_errors(valid_openai)
+    assert_empty HeroDisclosureCheck.provenance_errors(valid_google)
+    assert_empty HeroDisclosureCheck.provenance_errors(historical)
+
+    missing_provider = valid_openai.merge('provenance' => valid_openai['provenance'].reject { |k, _| k == 'provider' })
+    assert HeroDisclosureCheck.provenance_errors(missing_provider).any? { |e| e.include?('provider mismatch') }
+
+    spoofed_google = valid_google.merge('provenance' => valid_google['provenance'].merge('provider' => 'OpenAI'))
+    assert HeroDisclosureCheck.provenance_errors(spoofed_google).any? { |e| e.include?('provider mismatch') }
+
+    alias_tool = valid_openai.merge('provenance' => valid_openai['provenance'].merge('tool' => 'image_gen'))
+    assert HeroDisclosureCheck.provenance_errors(alias_tool).any? { |e| e.include?('non-canonical tool') }
+
+    bad_sha = valid_openai.merge('provenance' => valid_openai['provenance'].merge('source_sha256' => 'not-a-sha'))
+    assert HeroDisclosureCheck.provenance_errors(bad_sha).any? { |e| e.include?('source_sha256') }
+  end
+
   def test_preload_disclosure_duplicate_title_and_date_mutations_reject
     mutations = {
       'preload differs' => @html.sub('imagesizes="100vw"', 'imagesizes="50vw"'),

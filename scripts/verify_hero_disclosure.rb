@@ -16,6 +16,35 @@ module HeroDisclosureCheck
     tag.to_s.scan(/([\w:-]+)\s*=\s*["']([^"']*)["']/).to_h.transform_values { |v| CGI.unescapeHTML(v) }
   end
 
+  CANONICAL_TOOL_PROVENANCE = {
+    'ImageGen de OpenAI mediante Codex' => %w[OpenAI Codex].freeze,
+    'Image Generator de Google mediante Antigravity' => %w[Google Antigravity].freeze
+  }.freeze
+
+  def provenance_errors(piece)
+    return [] unless piece['origen'] == 'ia-integrada'
+    provenance = piece['provenance']
+    return [] unless provenance.is_a?(Hash) && provenance['status'] == 'generated_this_revision'
+
+    path = piece['archivo'].to_s
+    errors = []
+    source_hash = provenance['source_sha256'].to_s
+    unless source_hash.match?(/\A[0-9a-f]{64}\z/)
+      errors << "variant provenance source_sha256 missing/invalid: #{path}"
+    end
+    tool = provenance['tool'].to_s
+    provider = provenance['provider'].to_s
+    interface = provenance['interface'].to_s
+    expected = CANONICAL_TOOL_PROVENANCE[tool]
+    if expected.nil?
+      errors << "variant provenance non-canonical tool #{tool.inspect}: #{path}"
+    else
+      errors << "variant provenance provider mismatch (#{provider.inspect} vs #{expected[0].inspect}): #{path}" unless provider == expected[0]
+      errors << "variant provenance interface mismatch (#{interface.inspect} vs #{expected[1].inspect}): #{path}" unless interface == expected[1]
+    end
+    errors
+  end
+
   # Public responsive derivatives have a fixed size/role/byte contract.
   def variant_errors(piece, root)
     path = piece['archivo'].to_s
@@ -39,6 +68,7 @@ module HeroDisclosureCheck
     errors << "variant must be publicable: #{path}" unless piece['estado'] == 'publicable'
     expected_hash = piece['sha256'].to_s
     errors << "variant SHA256 missing/mismatch: #{path}" unless expected_hash.match?(/\A[0-9a-f]{64}\z/) && Digest::SHA256.file(file).hexdigest == expected_hash
+    errors.concat(provenance_errors(piece))
     errors
   end
 
