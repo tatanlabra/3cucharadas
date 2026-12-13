@@ -40,6 +40,22 @@ local_residue_paths:
   - assets/dist/memoria_gobernada
   - assets/data/catastro_sii/local
 owned_large_files:
+  assets/images/fronteras-chile/chile-without-dpa-voronoi-es.svg:
+    owner: editorial-fronteras-chile
+    role: figura-cartografica-qgis-240dpi-tema-claro-es
+    retention: conservar-mientras-el-post-fronteras-chile-la-enlace
+  assets/images/fronteras-chile/chile-without-dpa-voronoi-en.svg:
+    owner: editorial-fronteras-chile
+    role: figura-cartografica-qgis-240dpi-tema-claro-en
+    retention: conservar-mientras-el-post-fronteras-chile-la-enlace
+  assets/images/fronteras-chile/chile-without-dpa-voronoi-es-dark.svg:
+    owner: editorial-fronteras-chile
+    role: figura-cartografica-qgis-240dpi-tema-oscuro-es
+    retention: conservar-mientras-el-post-fronteras-chile-la-enlace
+  assets/images/fronteras-chile/chile-without-dpa-voronoi-en-dark.svg:
+    owner: editorial-fronteras-chile
+    role: figura-cartografica-qgis-240dpi-tema-oscuro-en
+    retention: conservar-mientras-el-post-fronteras-chile-la-enlace
   difusion/paquetes/costos-cierre-escolar-trayectorias/linkedin/assets/hero.png:
     owner: editorial-tesis-post3
     role: portada-derivada-del-hero-canonico-para-pdf-nativo

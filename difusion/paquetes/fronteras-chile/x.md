@@ -1,7 +1,7 @@
 # Hilo para X (ES · 5 entradas)
 
 ## 1/5
-El 10 de diciembre de 2026 se liberaron en BIDAT las 19 series oficiales del SIVUST: 18 indicadores en 7 dimensiones, IGVUST y 57 columnas de quintiles para 6.862 Unidades Vecinales con entregas mensuales en CSV. Abrí la base completa para probar cuánto cortan realmente las fronteras de comunas y regiones. Hilo 👇
+Con el corte de noviembre de 2026 en BIDAT, el SIVUST suma por primera vez sus 18 indicadores en 7 dimensiones y 57 columnas de quintiles (junto al IGVUST mensual desde 2025) para 6.862 Unidades Vecinales en CSV abierto. Abrí la base completa para probar cuánto cortan las fronteras de comunas y regiones. Hilo 👇
 
 Adjunto: `media/hero-1600x900.png`
 
