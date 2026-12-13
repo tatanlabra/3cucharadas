@@ -128,7 +128,7 @@ The closed canonical balance of all **34 judgements** (all backed by a verified 
 | J-034 | Thesis Figure 10 | Entries and share of subsidised private schools | 900 (67%) | Spreadsheet sheet tipo: row 56 is B+B-PV entries (901/1,365 = 66.01%) and row 58 total entries (1,450/2,160 = 67.13%) | Corrected reconstruction: 873/1,305 = 66.90% in B+B-PV and 1,413/2,082 = 67.87% total (0 open errors) | 2014 error |
 {: .table--compact .table--scroll}
 
-### 4.1 Subsequent review and closure of all 34 judgements (2026-12-13)
+### Subsequent review and closure of all 34 judgements (2026-12-13)
 
 To close the cases left open or with declared limits in the initial September pass and re-verify the remaining 26 judgements, a reproducible subsequent review was executed against the original spreadsheets, the XML charts embedded in the 2014 manuscript, the Stata outputs, and the rebuilt panels.
 

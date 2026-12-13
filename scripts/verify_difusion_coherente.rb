@@ -25,6 +25,10 @@ module DiffusionCoherence
   # their respective diffusion packages. The annex has its own ref, so a broad
   # ref lookup would silently miss it (or admit unrelated pages).
   THESIS_ANNEXES = {
+    "replica-tesis-establecimientos-educacionales" => {
+      ref: "tesis-post1-anexo-metodologico",
+      paths: { "es" => "_pages/tesis-post1-anexo-metodologico.md", "en" => "_pages/tesis-post1-anexo-metodologico-en.md" }
+    },
     "costos-cierre-escolar-trayectorias" => {
       ref: "tesis-post3-anexo-metodologico",
       paths: { "es" => "_pages/tesis-post3-anexo-metodologico.md", "en" => "_pages/tesis-post3-anexo-metodologico-en.md" }
