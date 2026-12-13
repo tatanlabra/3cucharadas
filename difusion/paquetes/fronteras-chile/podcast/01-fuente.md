@@ -2,7 +2,7 @@
 
 Artículo de origen: *Fronteras en 3 cucharadas: ¿cómo se ve Chile al borrar comunas y regiones?*
 Autor: Cristián Labra Olivares. Publicado en `3cucharadas.cl` (`/fronteras-chile/`), diciembre de 2026.
-Datos oficiales analizados: Sistema de Indicadores de Vulnerabilidad Socioterritorial (SIVUST), corte noviembre de 2026, publicado en abierto el 10 de diciembre de 2026 por la Subsecretaría de Evaluación Social del Ministerio de Desarrollo Social y Familia (MDSF) a través del portal BIDAT.
+Datos oficiales analizados: Sistema de Indicadores de Vulnerabilidad Socioterritorial (SIVUST), corte noviembre de 2026, publicado de acceso libre el 10 de diciembre de 2026 por la Subsecretaría de Evaluación Social del Ministerio de Desarrollo Social y Familia (MDSF) a través del portal BIDAT (https://bidat.gob.cl/).
 
 ## 1. Tesis central y por qué importa este lanzamiento
 

@@ -1,8 +1,8 @@
 # LinkedIn (ES · publicación nativa)
 
-El 10 de diciembre de 2026 el Ministerio de Desarrollo Social y Familia liberó en abierto, a través de BIDAT, las 19 series oficiales del Sistema de Indicadores de Vulnerabilidad Socioterritorial (SIVUST, corte noviembre de 2026): 18 indicadores en 7 dimensiones más el IGVUST y 57 columnas de quintiles para 6.862 Unidades Vecinales (16.126.873 personas en el Registro Social de Hogares).
+El 10 de diciembre de 2026 el Ministerio de Desarrollo Social y Familia publicó de acceso libre en BIDAT (https://bidat.gob.cl/) las 19 series oficiales del Sistema de Indicadores de Vulnerabilidad Socioterritorial (SIVUST, corte noviembre de 2026): 18 indicadores en 7 dimensiones más el IGVUST y 57 columnas de quintiles para 6.862 Unidades Vecinales (16.126.873 personas en el Registro Social de Hogares).
 
-A diferencia de referentes como el IoD inglés (cada 4 a 6 años) o el SEIFA australiano (cada 5 años con el censo), Chile cuenta ahora con entregas mensuales subcomunales abiertas en CSV y Excel.
+A diferencia de referentes como el IoD inglés (cada 4 a 6 años) o el SEIFA australiano (cada 5 años con el censo), Chile suma entregas mensuales del IGVUST desde 2025 y ahora incorpora el primer corte con sus 18 indicadores y quintiles en CSV y Excel.
 
 Al abrir los 18 indicadores y probar qué ocurre cuando se borran las comunas y regiones del mapa (con Voronoi ciego, 100 mapas contiguos aleatorios y regionalización SKATER), aparecen cuatro hechos concretos:
 
@@ -15,5 +15,8 @@ Todo el análisis es estrictamente descriptivo (no estima causalidad ni propone 
 
 Artículo completo, figuras interactivas y CSV descargables:
 https://3cucharadas.cl/fronteras-chile/?utm_source=linkedin&utm_medium=social&utm_campaign=fronteras-chile
+
+Portal oficial BIDAT (descarga directa del SIVUST):
+https://bidat.gob.cl/
 
 Nota: adjuntar el carrusel PDF nativo `carrusel-linkedin.pdf` (9 láminas 4:5) o las láminas PNG de las Figuras 3 y 5.

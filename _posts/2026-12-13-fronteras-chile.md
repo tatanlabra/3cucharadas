@@ -8,8 +8,8 @@ date: 2026-12-13 10:00:00 -0300
 last_modified_at: 2026-12-13 10:15:00 -0300
 categories: [datos, politica-publica, territorio]
 tags: [chile, datos-publicos, sivust, igvust, bidat, division-territorial, maup, voronoi, censo-2024]
-description: "Difundo las 19 series oficiales del SIVUST (disponibles en abierto en BIDAT), examino hasta dónde comunas y regiones cortan los clústeres de vulnerabilidad y propongo usos concretos en 7 dimensiones para política pública, investigación e inversión."
-excerpt: "Con las 19 series del SIVUST publicadas en abierto en BIDAT, Chile suma una fuente poco común de datos subcomunales mensuales. Al abrir sus 6.862 unidades vecinales, aparecen quiebres tanto en los límites como dentro de cada comuna, junto con usos concretos en 7 dimensiones."
+description: "Difundo las 19 series oficiales del SIVUST (disponibles públicamente en BIDAT), examino hasta dónde comunas y regiones cortan los clústeres de vulnerabilidad y propongo usos concretos en 7 dimensiones para política pública, investigación e inversión."
+excerpt: "Con las 19 series del SIVUST disponibles públicamente en BIDAT, Chile suma una fuente poco común de datos subcomunales mensuales. Al abrir sus 6.862 unidades vecinales, aparecen quiebres tanto en los límites como dentro de cada comuna, junto con usos concretos en 7 dimensiones."
 author: clabra
 author_profile: true
 comments: true

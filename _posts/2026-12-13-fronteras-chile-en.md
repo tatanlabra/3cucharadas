@@ -8,8 +8,8 @@ date: 2026-12-13 10:00:00 -0300
 last_modified_at: 2026-12-13 10:15:00 -0300
 categories: [datos, politica-publica, territorio]
 tags: [chile, open-data, sivust, igvust, bidat, administrative-boundaries, maup, voronoi, census-2024]
-description: "Sharing Chile's 19 official SIVUST series (available openly via BIDAT), testing how far communes and regions cut vulnerability clusters, and outlining concrete 7D uses for public policy, research, and local investment."
-excerpt: "With SIVUST's 19 series openly released via BIDAT, Chile adds a rare monthly small-area data resource. Opening its 6,862 Neighborhood Units shows breaks both at borders and inside communes alongside concrete 7D policy uses."
+description: "Sharing Chile's 19 official SIVUST series (publicly available on BIDAT), testing how far communes and regions cut vulnerability clusters, and outlining concrete 7D uses for public policy, research, and local investment."
+excerpt: "With SIVUST's 19 series publicly available on BIDAT, Chile adds a rare monthly small-area data resource. Opening its 6,862 Neighborhood Units shows breaks both at borders and inside communes alongside concrete 7D policy uses."
 author: clabra
 author_profile: true
 comments: true
