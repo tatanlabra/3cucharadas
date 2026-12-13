@@ -1,0 +1,24 @@
+ref: fronteras-chile
+post_origen: _posts/2026-12-13-fronteras-chile.md
+canonical: https://3cucharadas.cl/fronteras-chile/
+fecha_preparacion: "2026-12-13"
+estado: paquete_preparado_paso_manual_pendiente
+motor: notebooklm
+formato: deep_dive
+longitud_interfaz: media
+idioma: "es (A conductor es-ES, B experta es-CL; acentos sujetos a verificación por escucha humana)"
+objetivo_segundos: 1200
+ventana_segundos: [600, 1800]
+cuaderno_url: null
+modelo_observado: null
+master_local: null
+master_sha256: null
+reencode_web: null
+reencode_sha256: null
+duracion_medida_s: null
+escucha_humana_aprobada: false
+notas: >
+  Paquete editorial preparado sin generar audio (NotebookLM personal requiere carga manual en
+  https://notebook.google.com/). Guardar el máster descargado fuera del repo en
+  ${XDG_STATE_HOME:-$HOME/.local/state}/3cucharadas/renders/fronteras-chile/ y re-encodear a .mp4
+  mono 64k (no .m4a) tras escucha humana aprobada.

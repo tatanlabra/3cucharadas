@@ -1,0 +1,43 @@
+{
+  "ref": "fronteras-chile",
+  "estado": "preparacion_local",
+  "tipo": "datos_y_politica_publica",
+  "canonical": "https://3cucharadas.cl/fronteras-chile/",
+  "canonical_en": "https://3cucharadas.cl/en/fronteras-chile/",
+  "source_sha256": "049ffde8e0439f476938b5b87977d17bf762a26a31fa0862c65c5be0f4149bac",
+  "git_head": "0b79eabc83f3976d167d2c09edd3c438cb02c1d5",
+  "fecha": "2026-12-13",
+  "envios_nuevos": 0,
+  "destinos_excluidos_por_autor": [
+    "devto",
+    "show_hn"
+  ],
+  "canales": {
+    "linkedin": "propuesta_local",
+    "x": "propuesta_local",
+    "bluesky": "propuesta_local",
+    "mastodon": "propuesta_local",
+    "medium": "propuesta_local",
+    "reddit_dataisbeautiful": "bloqueado_pendiente_reglas_subreddit",
+    "podcast_notebooklm": "paquete_preparado_paso_manual_pendiente"
+  },
+  "linkedin_carrusel": "validado_local_sin_publicar",
+  "linkedin_pdf_sha256": "e5140cff300e0a2ab12e96e619f8b343b559d70abde5344344514d72597804d2",
+  "cadencia_propuesta": {
+    "D0": [
+      "blog_live",
+      "linkedin_nativo_y_carrusel"
+    ],
+    "D1": [
+      "reddit_dataisbeautiful_tras_leer_reglas"
+    ],
+    "D2": [
+      "bluesky_es_en",
+      "mastodon_es_en",
+      "x_hilo_es"
+    ],
+    "D10": [
+      "medium_en_con_canonico"
+    ]
+  }
+}

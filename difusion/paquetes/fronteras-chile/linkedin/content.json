@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "title": "Fronteras en 3 cucharadas",
+  "lang": "es",
+  "series": "TERRITORIO · SIVUST",
+  "source": "_posts/2026-12-13-fronteras-chile.md",
+  "url": "https://3cucharadas.cl/fronteras-chile/?utm_source=linkedin&utm_medium=social&utm_campaign=fronteras-chile",
+  "slides": [
+    {
+      "id": "01",
+      "kind": "cover",
+      "kicker": "DATOS PÚBLICOS · SIVUST",
+      "title": "Chile al borrar comunas y regiones",
+      "body": "El 10 de diciembre de 2026 se liberaron en BIDAT 19 series mensuales para 6.862 Unidades Vecinales.",
+      "takeaway": "Las fronteras marcan quiebres reales, pero casi la mitad vive dentro de cada comuna.",
+      "source_claims": [
+        "FC-01"
+      ],
+      "note": "Cristián Labra Olivares · 3 Cucharadas"
+    },
+    {
+      "id": "02",
+      "kind": "diagram",
+      "kicker": "POR QUÉ IMPORTA ESTA BASE",
+      "title": "Un insumo mensual a escala barrial",
+      "body": "Frente a referentes cada 4 o 5 años (IoD, SEIFA), Chile publica entregas mensuales abiertas en CSV para 16.126.873 personas del RSH.",
+      "steps": [
+        "6.862 Unidades Vecinales",
+        "18 indicadores en 7 dimensiones",
+        "57 columnas de quintiles"
+      ],
+      "branches": [
+        "¿Qué corta la frontera?",
+        "¿Qué se esconde dentro?"
+      ],
+      "takeaway": "Abrir las 18 piezas evita confundir promedios comunales con realidades opuestas.",
+      "source_claims": [
+        "FC-01",
+        "FC-02"
+      ],
+      "note": "SIVUST oficial nov. 2026 vía BIDAT; análisis estrictamente descriptivo."
+    },
+    {
+      "id": "03",
+      "kind": "method",
+      "kicker": "CUCHARADA 1 · ANATOMÍA",
+      "title": "Dos variables comunales mueven 28,7 %",
+      "body": "FCM (9,0 %) y AVPP (4,6 %) se miden por comuna y se repiten iguales en cada UV: el 100 % de su variación ocurre en el borde.",
+      "cards": [
+        {
+          "label": "IGVUST-18 completo",
+          "text": "Incluye los 16 indicadores de UV más FCM y AVPP comunales."
+        },
+        {
+          "label": "IGVUST-UV16 nativo",
+          "text": "Aísla solo las 16 carencias medidas a escala de UV."
+        }
+      ],
+      "takeaway": "FCM y AVPP pesan 13,6 % nominal, pero explican 28,7 % de la varianza del IGVUST.",
+      "source_claims": [
+        "FC-02",
+        "FC-03"
+      ],
+      "note": "Descomposición exacta de Shorrocks sobre 6.862 UV válidas."
+    },
+    {
+      "id": "04",
+      "kind": "chart",
+      "kicker": "CUCHARADA 1 · SALTO EN BORDES",
+      "title": "El salto escalar cae 82,7\u00a0%",
+      "body": "Salto escalar controlado al cruzar comuna sobre 18.717 bordes contiguos (escala 0–100).",
+      "rows": [
+        {
+          "label": "IGVUST-18",
+          "value": 0.74,
+          "lo": 0.50,
+          "hi": 0.97
+        },
+        {
+          "label": "UV-16 escalar",
+          "value": 0.13,
+          "lo": -0.07,
+          "hi": 0.32
+        }
+      ],
+      "domain": [
+        -0.2,
+        1.2
+      ],
+      "ticks": [
+        -0.2,
+        0.0,
+        0.4,
+        0.8,
+        1.2
+      ],
+      "interval": "IC 95 %",
+      "takeaway": "Pero el salto multivariado UV-16 sigue siendo real: +0,64 puntos (0,37 a 0,92).",
+      "source_claims": [
+        "FC-03",
+        "FC-04"
+      ],
+      "note": "Controlado por distancia, urbanidad, log población RSH y macrozona."
+    },
+    {
+      "id": "05",
+      "kind": "method",
+      "kicker": "CUCHARADA 1 Y 2 · TASA BASE",
+      "title": "Comunas vencen al azar, pero no lo explican todo",
+      "body": "Solo 20,0 % de los bordes contiguos cruza comuna. Por eso coexisten quiebres fronterizos reales y brechas internas mayores.",
+      "cards": [
+        {
+          "label": "2,62x (18D) · 1,86x (UV-16)",
+          "text": "Los bordes comunales concentran quiebres por sobre el azar."
+        },
+        {
+          "label": "62,7 % en UV-16",
+          "text": "La mayoría de los mayores quiebres ocurre dentro de cada comuna."
+        }
+      ],
+      "takeaway": "Sin FCM ni AVPP, la varianza comunal cae 26,0 puntos (67,8 % a 41,8 %).",
+      "source_claims": [
+        "FC-05",
+        "FC-06"
+      ],
+      "note": "Wombling p90 (1.872 bordes) y 100 mapas contiguos aleatorios."
+    },
+    {
+      "id": "06",
+      "kind": "method",
+      "kicker": "CUCHARADA 2 · CALLE A CALLE",
+      "title": "Cruzar una calle y cambiar de quintil",
+      "body": "Bajo una regla fija nacional (≥ 1.500 hab. RSH por lado, centroides ≤ 3,5 km), el borde municipal coincide con fracturas urbanas.",
+      "cards": [
+        {
+          "label": "La Florida a La Pintana",
+          "text": "0,85 km: +13,6 pts IGVUST-18 y +10,8 UV-16 (5.481 puestos, Q5 a Q1)."
+        },
+        {
+          "label": "La Serena a Coquimbo",
+          "text": "2,36 km: +10,2 pts IGVUST-18 y +9,3 UV-16 (4.680 puestos, Q5 a Q1)."
+        }
+      ],
+      "takeaway": "En ambos pares, SKATER-18D, SKATER-UV16 y Laguerre-Voronoi trazan el mismo corte.",
+      "source_claims": [
+        "FC-08"
+      ],
+      "note": "Casos extremos bajo regla fija; no representan todas las fronteras."
+    },
+    {
+      "id": "07",
+      "kind": "limits",
+      "kicker": "CUCHARADA 2 · REGIONES Y LÍMITES",
+      "title": "La lupa cambia la foto del índice",
+      "body": "Tres límites estructurales medidos antes de usar un ranking agregado.",
+      "items": [
+        "Las 16 regiones quedan en percentil 55 en UV-16 frente al azar contiguo.",
+        "Cambiar de escala mueve 27,0 pts el AFE en comunas (35,0 en hexágonos 50 km).",
+        "Análisis descriptivo sobre RSH: no prueba causalidad ni propone redibujar comunas."
+      ],
+      "takeaway": "Laguerre-Voronoi logra 46,2 % en UV-16, pero fragmenta 36,7 % de sus zonas.",
+      "source_claims": [
+        "FC-06",
+        "FC-07"
+      ],
+      "note": "100 mapas aleatorios de tamaño equivalente y deriva AFE por escala."
+    },
+    {
+      "id": "08",
+      "kind": "actions",
+      "kicker": "CUCHARADA 3 · USOS EN 7 DIMENSIONES",
+      "title": "Qué hacer hoy con los datos de BIDAT",
+      "body": "El mayor retorno está en usar las 7 dimensiones por Unidad Vecinal, no en reformar límites.",
+      "items": [
+        "Evaluar políticas y focalización cruzando 6.862 UV con Censo 2024 y SII.",
+        "Coordinar convenios intercomunales y carteras FNDR por corredores.",
+        "Ubicar cuidados, salud y transporte según brechas específicas por barrio."
+      ],
+      "takeaway": "Separar delito urbano de aislamiento rural evita aplicar la misma receta.",
+      "source_claims": [
+        "FC-09"
+      ],
+      "note": "Guía de inicio rápido en 15 minutos incluida en el artículo."
+    },
+    {
+      "id": "09",
+      "kind": "cta",
+      "kicker": "DATOS ABIERTOS EN BIDAT",
+      "title": "Mapas, gráficos interactivos y CSV",
+      "body": "Lee las 3 cucharadas, explora el gráfico de 18 indicadores, los mapas QGIS 4.4 y baja los CSV (puedes partir por Diego de Almagro).",
+      "takeaway": "3cucharadas.cl",
+      "source_claims": [
+        "FC-01",
+        "FC-09"
+      ],
+      "note": "SIVUST oficial nov. 2026 vía BIDAT · réplica Python y R."
+    }
+  ]
+}

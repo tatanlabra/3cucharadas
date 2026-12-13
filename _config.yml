@@ -225,6 +225,7 @@ exclude:
   - package-lock.json
   - tsconfig.catastro.json
   - vite.catastro.config.ts
+  - vite.fronteras-charts.config.ts
   - vitest.catastro.config.ts
   - assets/src
   # PMTiles de revisión local: se sirven en preview, pero su origen público es R2.

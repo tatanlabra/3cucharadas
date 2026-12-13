@@ -64,7 +64,27 @@ module JekyllToDevto
     "/assets/images/multiagente-penta-agent-autopoiesis/circuito-autopoiesis-h2.svg" =>
       "/assets/images/multiagente-penta-agent-autopoiesis/circuito-autopoiesis-h2-devto-1001x954.webp",
     "/assets/images/multiagente-penta-agent-autopoiesis/circuito-autopoiesis-h2-mobile.svg" =>
-      "/assets/images/multiagente-penta-agent-autopoiesis/circuito-autopoiesis-h2-mobile-devto-368x1617.webp"
+      "/assets/images/multiagente-penta-agent-autopoiesis/circuito-autopoiesis-h2-mobile-devto-368x1617.webp",
+    "/assets/images/fronteras-chile/sivust19-blackbox-weights-en.svg" =>
+      "/assets/images/fronteras-chile/sivust19-blackbox-weights-en-devto-1280x691.webp",
+    "/assets/images/fronteras-chile/sivust19-blackbox-weights-en-dark.svg" =>
+      "/assets/images/fronteras-chile/sivust19-blackbox-weights-en-dark-devto-1280x691.webp",
+    "/assets/images/fronteras-chile/sivust19-border-permeability-en.svg" =>
+      "/assets/images/fronteras-chile/sivust19-border-permeability-en-devto-1280x764.webp",
+    "/assets/images/fronteras-chile/sivust19-border-permeability-en-dark.svg" =>
+      "/assets/images/fronteras-chile/sivust19-border-permeability-en-dark-devto-1280x764.webp",
+    "/assets/images/fronteras-chile/chile-without-dpa-voronoi-en.svg" =>
+      "/assets/images/fronteras-chile/chile-without-dpa-voronoi-en-devto-1280x860.webp",
+    "/assets/images/fronteras-chile/chile-without-dpa-voronoi-en-dark.svg" =>
+      "/assets/images/fronteras-chile/chile-without-dpa-voronoi-en-dark-devto-1280x860.webp",
+    "/assets/images/fronteras-chile/sivust19-maup-efa-drift-en.svg" =>
+      "/assets/images/fronteras-chile/sivust19-maup-efa-drift-en-devto-1280x691.webp",
+    "/assets/images/fronteras-chile/sivust19-maup-efa-drift-en-dark.svg" =>
+      "/assets/images/fronteras-chile/sivust19-maup-efa-drift-en-dark-devto-1280x691.webp",
+    "/assets/images/fronteras-chile/sivust19-uv-border-cases-en.svg" =>
+      "/assets/images/fronteras-chile/sivust19-uv-border-cases-en-devto-1280x860.webp",
+    "/assets/images/fronteras-chile/sivust19-uv-border-cases-en-dark.svg" =>
+      "/assets/images/fronteras-chile/sivust19-uv-border-cases-en-dark-devto-1280x860.webp"
   }.freeze
 
   # Tags documentados por Forem y tags de bloque que DEV.to ya admite. La lista

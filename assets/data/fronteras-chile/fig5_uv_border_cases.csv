@@ -1,0 +1,23 @@
+case_key,commune_low,uv_low,pob_rsh_low,quintile_nac_low,rank_nac_low,commune_high,uv_high,pob_rsh_high,quintile_nac_high,rank_nac_high,centroid_dist_km,shared_border_m,skater18d_separates,skater_uv16_separates,laguerre_voronoi_separates,metric_key,metric_label_es,value_low_0_100,value_high_0_100,delta_high_minus_low
+santiago,La Florida,131105551,5081,5,5978,La Pintana,131125582,24574,1,497,0.847,260.1,True,True,True,igvust_18,IGVUST-18 (completo),24.877,38.498,13.622
+santiago,La Florida,131105551,5081,5,5978,La Pintana,131125582,24574,1,497,0.847,260.1,True,True,True,igvust_uv16,UV-16 (sin FCM ni AVPP),23.43,34.226,10.797
+santiago,La Florida,131105551,5081,5,5978,La Pintana,131125582,24574,1,497,0.847,260.1,True,True,True,ing_fcm,FCM (comunal),37.13,75.887,38.757
+santiago,La Florida,131105551,5081,5,5978,La Pintana,131125582,24574,1,497,0.847,260.1,True,True,True,sal_avpp,AVPP (comunal),28.008,45.337,17.329
+santiago,La Florida,131105551,5081,5,5978,La Pintana,131125582,24574,1,497,0.847,260.1,True,True,True,dim_seguridad,Seguridad,16.067,92.656,76.589
+santiago,La Florida,131105551,5081,5,5978,La Pintana,131125582,24574,1,497,0.847,260.1,True,True,True,dim_ingresos,Ingresos,57.294,78.704,21.41
+santiago,La Florida,131105551,5081,5,5978,La Pintana,131125582,24574,1,497,0.847,260.1,True,True,True,dim_trabajo,Trabajo y Pensiones,25.228,34.096,8.868
+santiago,La Florida,131105551,5081,5,5978,La Pintana,131125582,24574,1,497,0.847,260.1,True,True,True,dim_salud,Salud y Dependencia,18.03,25.069,7.04
+santiago,La Florida,131105551,5081,5,5978,La Pintana,131125582,24574,1,497,0.847,260.1,True,True,True,dim_vivienda,Vivienda,6.69,7.7,1.01
+santiago,La Florida,131105551,5081,5,5978,La Pintana,131125582,24574,1,497,0.847,260.1,True,True,True,dim_educacion,Educación,16.88,18.582,1.702
+santiago,La Florida,131105551,5081,5,5978,La Pintana,131125582,24574,1,497,0.847,260.1,True,True,True,dim_acceso,Accesibilidad,1.113,1.958,0.846
+coquimbo,La Serena,4101535,9445,5,6006,Coquimbo,4102449,50997,1,1326,2.362,283.9,True,True,True,igvust_18,IGVUST-18 (completo),24.765,34.941,10.176
+coquimbo,La Serena,4101535,9445,5,6006,Coquimbo,4102449,50997,1,1326,2.362,283.9,True,True,True,igvust_uv16,UV-16 (sin FCM ni AVPP),24.492,33.82,9.328
+coquimbo,La Serena,4101535,9445,5,6006,Coquimbo,4102449,50997,1,1326,2.362,283.9,True,True,True,ing_fcm,FCM (comunal),24.079,47.15,23.071
+coquimbo,La Serena,4101535,9445,5,6006,Coquimbo,4102449,50997,1,1326,2.362,283.9,True,True,True,sal_avpp,AVPP (comunal),31.292,31.993,0.7
+coquimbo,La Serena,4101535,9445,5,6006,Coquimbo,4102449,50997,1,1326,2.362,283.9,True,True,True,dim_seguridad,Seguridad,36.148,100.0,63.852
+coquimbo,La Serena,4101535,9445,5,6006,Coquimbo,4102449,50997,1,1326,2.362,283.9,True,True,True,dim_ingresos,Ingresos,41.168,59.676,18.508
+coquimbo,La Serena,4101535,9445,5,6006,Coquimbo,4102449,50997,1,1326,2.362,283.9,True,True,True,dim_trabajo,Trabajo y Pensiones,27.873,33.579,5.706
+coquimbo,La Serena,4101535,9445,5,6006,Coquimbo,4102449,50997,1,1326,2.362,283.9,True,True,True,dim_salud,Salud y Dependencia,19.62,21.275,1.655
+coquimbo,La Serena,4101535,9445,5,6006,Coquimbo,4102449,50997,1,1326,2.362,283.9,True,True,True,dim_vivienda,Vivienda,4.47,7.758,3.288
+coquimbo,La Serena,4101535,9445,5,6006,Coquimbo,4102449,50997,1,1326,2.362,283.9,True,True,True,dim_educacion,Educación,22.162,20.792,-1.371
+coquimbo,La Serena,4101535,9445,5,6006,Coquimbo,4102449,50997,1,1326,2.362,283.9,True,True,True,dim_acceso,Accesibilidad,2.114,2.53,0.416

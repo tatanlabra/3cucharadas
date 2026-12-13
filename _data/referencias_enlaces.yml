@@ -1,4 +1,3 @@
-# Generado por scripts/build_reference_links.py. No editar a mano: volver a correr.
 arxiv:1910.06403:
   arxiv_abs: https://arxiv.org/abs/1910.06403
   checked_at: '2026-10-31'
@@ -783,6 +782,25 @@ doi:10.1016/j.labeco.2020.101910:
   title: Effects of school closures on displaced students and future cohorts
   title_match: 1.0
   year: 2020
+doi:10.1016/j.worlddev.2014.12.013:
+  arxiv_abs: null
+  checked_at: '2026-11-15'
+  doi_url: https://doi.org/10.1016/j.worlddev.2014.12.013
+  id: 10.1016/j.worlddev.2014.12.013
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Cities%2C+Territories%2C+and+Inclusive+Growth%3A+Unraveling+Urban%E2%80%93Rural+Linkages+in+Chile%2C+Colombia%2C+and+Mexico&doi=10.1016%2Fj.worlddev.2014.12.013
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: 'Cities, Territories, and Inclusive Growth: Unraveling Urban–Rural Linkages in Chile, Colombia, and Mexico'
+  title_match: 1.0
+  year: 2015
 doi:10.1017/pan.2023.20:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -804,6 +822,25 @@ doi:10.1017/pan.2023.20:
   title: 'Less Annotating, More Classifying: Addressing the Data Scarcity Issue of Supervised Machine Learning with Deep Transfer Learning and BERT-NLI'
   title_match: 1.0
   year: 2023
+doi:10.1056/nejmp1802313:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.1056/NEJMp1802313
+  id: 10.1056/NEJMp1802313
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Making+Neighborhood-Disadvantage+Metrics+Accessible+%E2%80%94+The+Neighborhood+Atlas&doi=10.1056%2FNEJMp1802313
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: Making Neighborhood-Disadvantage Metrics Accessible — The Neighborhood Atlas
+  title_match: 1.0
+  year: 2018
 doi:10.1068/a231025:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -842,6 +879,44 @@ doi:10.1068/a250383:
   title: A Framework for the Areal Interpolation of Socioeconomic Data
   title_match: 1.0
   year: 1993
+doi:10.1068/a37168:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.1068/a37168
+  id: 10.1068/a37168
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Measuring+Multiple+Deprivation+at+the+Small-Area+Level&doi=10.1068%2Fa37168
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: Measuring Multiple Deprivation at the Small-Area Level
+  title_match: 1.0
+  year: 2006
+doi:10.1080/00420980220099113:
+  arxiv_abs: null
+  checked_at: '2026-11-15'
+  doi_url: https://doi.org/10.1080/00420980220099113
+  id: 10.1080/00420980220099113
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Excess+Commuting+and+the+Modifiable+Areal+Unit+Problem&doi=10.1080%2F00420980220099113
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: Excess Commuting and the Modifiable Areal Unit Problem
+  title_match: 1.0
+  year: 2002
 doi:10.1080/01621459.1983.10477920:
   arxiv_abs: null
   checked_at: '2026-11-07'
@@ -880,6 +955,65 @@ doi:10.1080/02680939.2021.1966102:
   title: 'Effects of spatial competition on public educational efficiency: an analysis for the Chilean Metropolitan Region'
   title_match: 1.0
   year: 2021
+doi:10.1080/13658810600665111:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.1080/13658810600665111
+  id: 10.1080/13658810600665111
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.91
+  pdf_url: http://urlib.net/sid.inpe.br/ePrint@80/2006/08.02.19.20
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Efficient+regionalization+techniques+for+socio%E2%80%90economic+geographical+units+using+minimum+spanning+trees&doi=10.1080%2F13658810600665111
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: Efficient regionalization techniques for socio‐economic geographical units using minimum spanning trees
+  title_match: 0.91
+  year: 2006
+doi:10.1080/13658810701587891:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.1080/13658810701587891
+  id: 10.1080/13658810701587891
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Generalized+network+Voronoi+diagrams%3A+Concepts%2C+computational+methods%2C+and+applications&doi=10.1080%2F13658810701587891
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: 'Generalized network Voronoi diagrams: Concepts, computational methods, and applications'
+  title_match: 1.0
+  year: 2008
+doi:10.1080/17421772.2017.1273541:
+  arxiv_abs: null
+  checked_at: '2026-11-15'
+  doi_url: https://doi.org/10.1080/17421772.2017.1273541
+  id: 10.1080/17421772.2017.1273541
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected:
+  - title_match: 0.0
+    url: https://www.tandfonline.com/doi/pdf/10.1080/17421772.2017.1273541?needAccess=true
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=An+evolutionary+approach+to+the+delimitation+of+labour+market+areas%3A+an+empirical+application+for+Chile&doi=10.1080%2F17421772.2017.1273541
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: 'An evolutionary approach to the delimitation of labour market areas: an empirical application for Chile'
+  title_match: 1.0
+  year: 2017
 doi:10.1086/260169:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -899,6 +1033,27 @@ doi:10.1086/260169:
   title: 'Hedonic Prices and Implicit Markets: Product Differentiation in Pure Competition'
   title_match: 1.0
   year: 1974
+doi:10.1088/1742-5468/2008/10/p10008:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.1088/1742-5468/2008/10/p10008
+  id: 10.1088/1742-5468/2008/10/p10008
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected:
+  - title_match: 0.0
+    url: https://iopscience.iop.org/article/10.1088/1742-5468/2008/10/P10008/pdf
+  pdf_title_match: 1.0
+  pdf_url: https://pure.unamur.be/ws/files/1384844/fast.pdf
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Fast+unfolding+of+communities+in+large+networks&doi=10.1088%2F1742-5468%2F2008%2F10%2Fp10008
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: Fast unfolding of communities in large networks
+  title_match: 1.0
+  year: 2008
 doi:10.1093/biomet/26.4.404:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -937,6 +1092,25 @@ doi:10.1093/cje/bet075:
   title: Does high public debt consistently stifle economic growth? A critique of Reinhart and Rogoff
   title_match: 1.0
   year: 2013
+doi:10.1093/pan/mpu014:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.1093/pan/mpu014
+  id: 10.1093/pan/mpu014
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 1.0
+  pdf_url: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2A59F3077F49AD2B908B531F6E458430/S1047198700011645a.pdf/div-class-title-geographic-boundaries-as-regression-discontinuities-div.pdf
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Geographic+Boundaries+as+Regression+Discontinuities&doi=10.1093%2Fpan%2Fmpu014
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: Geographic Boundaries as Regression Discontinuities
+  title_match: 1.0
+  year: 2015
 doi:10.1109/tit.1970.1054406:
   arxiv_abs: null
   checked_at: '2026-11-30'
@@ -1032,6 +1206,48 @@ doi:10.1111/j.1365-2966.2007.00428.x:
   title: 'Viewpoint: Replication in economics'
   title_match: 1.0
   year: 2007
+doi:10.1111/j.1467-9787.2011.00743.x:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.1111/j.1467-9787.2011.00743.x
+  id: 10.1111/j.1467-9787.2011.00743.x
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected:
+  - title_match: 0.0
+    url: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1467-9787.2011.00743.x
+  - title_match: 0.0
+    url: http://hdl.handle.net/10784/28060
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=The+Max-p-Regions+Problem&doi=10.1111%2Fj.1467-9787.2011.00743.x
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: The Max-p-Regions Problem
+  title_match: 1.0
+  year: 2011
+doi:10.1111/j.2517-6161.1995.tb02031.x:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
+  id: 10.1111/j.2517-6161.1995.tb02031.x
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Controlling+the+False+Discovery+Rate%3A+A+Practical+and+Powerful+Approach+to+Multiple+Testing&doi=10.1111%2Fj.2517-6161.1995.tb02031.x
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: 'Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing'
+  title_match: 1.0
+  year: 1995
 doi:10.1111/joes.12139:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1070,6 +1286,65 @@ doi:10.11144/javeriana.upsy13-2.qscc:
   title: ¿Qué sucede en las comunidades cuando se cierra la escuela rural? Un Análisis Psicosocial de la Política de Cierre de las Escuelas Rurales en Chile
   title_match: 0.87
   year: 2014
+doi:10.1126/science.114.2961.315:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.1126/science.114.2961.315
+  id: 10.1126/science.114.2961.315
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Differential+Systematics&doi=10.1126%2Fscience.114.2961.315
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: Differential Systematics
+  title_match: 1.0
+  year: 1951
+doi:10.1137/0216006:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.1137/0216006
+  id: 10.1137/0216006
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Power+Diagrams%3A+Properties%2C+Algorithms+and+Applications&doi=10.1137%2F0216006
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: 'Power Diagrams: Properties, Algorithms and Applications'
+  title_match: 1.0
+  year: 1987
+doi:10.1137/141000993:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.1137/141000993
+  id: 10.1137/141000993
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected:
+  - title_match: 0.0
+    url: https://durham-repository.worktribe.com/preview/1424428/17222.pdf
+  pdf_title_match: 1.0
+  pdf_url: https://arxiv.org/pdf/1409.2786
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Centroidal+Power+Diagrams%2C+Lloyd%27s+Algorithm%2C+and+Applications+to+Optimal+Location+Problems&doi=10.1137%2F141000993
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: Centroidal Power Diagrams, Lloyd's Algorithm, and Applications to Optimal Location Problems
+  title_match: 1.0
+  year: 2015
 doi:10.1145/1571941.1572114:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1209,6 +1484,25 @@ doi:10.1257/jel.20171350:
   title: Transparency, Reproducibility, and the Credibility of Economics Research
   title_match: 1.0
   year: 2018
+doi:10.1257/jel.37.3.1120:
+  arxiv_abs: null
+  checked_at: '2026-11-15'
+  doi_url: https://doi.org/10.1257/jel.37.3.1120
+  id: 10.1257/jel.37.3.1120
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=An+Essay+on+Fiscal+Federalism&doi=10.1257%2Fjel.37.3.1120
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: An Essay on Fiscal Federalism
+  title_match: 1.0
+  year: 1999
 doi:10.1504/ijisd.2011.043070:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1384,6 +1678,44 @@ doi:10.2139/ssrn.4808834:
   title: 'Impact of Planned School Closures on Academic Performance: Evidence from Chile'
   title_match: 1.0
   year: 2024
+doi:10.2202/1547-7355.1792:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.2202/1547-7355.1792
+  id: 10.2202/1547-7355.1792
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=A+Social+Vulnerability+Index+for+Disaster+Management&doi=10.2202%2F1547-7355.1792
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: A Social Vulnerability Index for Disaster Management
+  title_match: 1.0
+  year: 2011
+doi:10.2307/1912537:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.2307/1912537
+  id: 10.2307/1912537
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Inequality+Decomposition+by+Factor+Components&doi=10.2307%2F1912537
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: Inequality Decomposition by Factor Components
+  title_match: 1.0
+  year: 1982
 doi:10.2307/1913511:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1479,6 +1811,25 @@ doi:10.3389/fcomm.2025.1585321:
   title: 'From intelligence to autopoiesis: rethinking artificial intelligence through systems theory'
   title_match: 1.0
   year: 2025
+doi:10.36399/gla.pubs.215898:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.36399/gla.pubs.215898
+  id: 10.36399/gla.pubs.215898
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 1.0
+  pdf_url: https://eprints.gla.ac.uk/215898/1/215898.pdf
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Developing+a+Small-Area+Deprivation+Measure+for+Brazil&doi=10.36399%2Fgla.pubs.215898
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: Developing a Small-Area Deprivation Measure for Brazil
+  title_match: 1.0
+  year: 2020
 doi:10.38178/cep.vi151.62:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1561,6 +1912,25 @@ doi:10.4067/s0718-52862012000200005:
   title: 'School closures in Chile: Access to quality alternatives in a school choice system'
   title_match: 1.0
   year: 2012
+doi:10.4135/9780857020130.n7:
+  arxiv_abs: null
+  checked_at: '2026-12-13'
+  doi_url: https://doi.org/10.4135/9780857020130.n7
+  id: 10.4135/9780857020130.n7
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=The+Modifiable+Areal+Unit+Problem+%28MAUP%29&doi=10.4135%2F9780857020130.n7
+  seen:
+  - 2026-12-13-fronteras-chile-en.md
+  - 2026-12-13-fronteras-chile.md
+  title: The Modifiable Areal Unit Problem (MAUP)
+  title_match: 1.0
+  year: 2009
 doi:10.48550/arxiv.1809.02922:
   arxiv_abs: null
   checked_at: '2026-11-30'

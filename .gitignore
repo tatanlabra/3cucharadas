@@ -29,6 +29,7 @@ codekit-config.json
 /assets/dist/catastro_sii/
 /assets/dist/memoria_gobernada/
 /assets/dist/thesis_post2_map/
+/assets/dist/fronteras_charts/
 
 # PMTiles locales para revisión cartográfica. Se obtienen desde stata01 y nunca se
 # añaden por accidente al repositorio ni al despliegue GitLab Pages.

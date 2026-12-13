@@ -53,10 +53,65 @@ $site-monospace: "FiraCode Nerd Font", "Fira Code", "Fira Mono", Menlo, Monaco, 
 /* Variable del sitio (el tema no la declara): fuente de los bloques de código. */
 $code-font-family: $site-monospace;
 
-// Avalúos II: figures follow the same theme as the article.
+// Avalúos II & Fronteras Chile: figures follow the same theme as the article.
 .page__content .avaluos-ii-monetary-dark { display: none; }
 html[data-theme="academic-night"] .page__content .avaluos-ii-monetary-light { display: none; }
 html[data-theme="academic-night"] .page__content .avaluos-ii-monetary-dark { display: block; }
+
+.page__content figure.fronteras-figure {
+  margin: 1.5rem 0 1.75rem;
+}
+.page__content figure.fronteras-figure a.image-popup {
+  display: block;
+  cursor: zoom-in;
+}
+.page__content figure.fronteras-figure .figure-data {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+}
+.page__content figure.fronteras-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid #d6dfea;
+}
+.page__content figure.fronteras-figure img.fronteras-figure-dark {
+  display: none;
+}
+html[data-theme="academic-night"] .page__content figure.fronteras-figure img {
+  border-color: #384152;
+}
+html[data-theme="academic-night"] .page__content figure.fronteras-figure img.fronteras-figure-light {
+  display: none;
+}
+html[data-theme="academic-night"] .page__content figure.fronteras-figure img.fronteras-figure-dark {
+  display: block;
+}
+.page__content details.fronteras-audit {
+  margin: 1.15rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  background: #f5f0e3;
+  border: 1px solid #cbd3d9;
+  border-radius: 0.5rem;
+}
+.page__content details.fronteras-audit > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #1b2a41;
+}
+.page__content details.fronteras-audit[open] > summary {
+  margin-bottom: 0.65rem;
+}
+html[data-theme="academic-night"] .page__content details.fronteras-audit {
+  background: #1b2232;
+  border-color: #3a4559;
+  color: #e5eaf1;
+}
+html[data-theme="academic-night"] .page__content details.fronteras-audit > summary {
+  color: #8dc8ff;
+}
 html[data-theme="academic-night"] .avaluos-ii-editorial .page__content table tbody td,
 html[data-theme="academic-night"] .avaluos-ii-editorial .page__content table tbody th {
   color: #e5eaf1;
@@ -2332,7 +2387,6 @@ html[data-theme="academic-night"] {
   background: var(--fc-bubble-bg);
   color: var(--fc-teal);
 }
-
 
 .page__content .fc-bubble {
   display: none;
@@ -5217,8 +5271,8 @@ html {
 }
 
 .lightbox {
-  max-inline-size: min(96vw, 1600px);
-  max-block-size: 94vh;
+  max-inline-size: min(96vw, 1560px);
+  max-block-size: 96vh;
   padding: 0;
   border: 0;
   background: transparent;
@@ -5226,27 +5280,36 @@ html {
 }
 
 .lightbox::backdrop {
-  background: rgba(9, 11, 24, 0.88);
+  background: rgba(9, 11, 24, 0.92);
 }
 
 .lightbox__figure {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .lightbox__img {
   display: block;
-  max-inline-size: min(96vw, 1600px);
-  max-block-size: 86vh;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: min(92vw, 1480px);
+  max-block-size: 82vh;
+  object-fit: contain;
   margin-inline: auto;
-  border-radius: 0.4rem;
-  background: #fff;
+  border-radius: 0.45rem;
+  background: transparent;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
   cursor: zoom-out;
 }
 
 .lightbox__caption {
-  margin-top: 0.6rem;
+  margin: 0.65rem auto 0;
+  max-inline-size: min(88vw, 960px);
   color: #f4f6ff;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
   text-align: center;
 }
 
@@ -5260,16 +5323,46 @@ html {
   block-size: 2.75rem;
   border: 1px solid rgba(244, 246, 255, 0.45);
   border-radius: 999px;
-  background: rgba(9, 11, 24, 0.6);
+  background: rgba(9, 11, 24, 0.72);
   color: #f4f6ff;
   font-size: 1.6rem;
   line-height: 1;
   cursor: pointer;
 }
 
-.lightbox__close { inset-block-start: 1rem; inset-inline-end: 1rem; }
-.lightbox__prev { inset-block-start: 50%; inset-inline-start: 1rem; transform: translateY(-50%); }
-.lightbox__next { inset-block-start: 50%; inset-inline-end: 1rem; transform: translateY(-50%); }
+.lightbox__close { inset-block-start: 0.9rem; inset-inline-end: 0.9rem; }
+.lightbox__prev { inset-block-start: 50%; inset-inline-start: 0.9rem; transform: translateY(-50%); }
+.lightbox__next { inset-block-start: 50%; inset-inline-end: 0.9rem; transform: translateY(-50%); }
+
+@media (max-width: 767px) {
+  .lightbox__img {
+    max-inline-size: 96vw;
+    max-block-size: 74vh;
+  }
+  .lightbox__prev,
+  .lightbox__next {
+    inset-block-start: auto;
+    inset-block-end: 1.25rem;
+    transform: none;
+  }
+  .lightbox__prev { inset-inline-start: calc(50% - 3.6rem); }
+  .lightbox__next { inset-inline-end: calc(50% - 3.6rem); }
+}
+
+@media (max-height: 500px) {
+  .lightbox__img {
+    max-inline-size: min(88vw, 1280px);
+    max-block-size: 78vh;
+  }
+  .lightbox__caption {
+    margin-top: 0.35rem;
+    font-size: 0.74rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
 
 .lightbox :is(.lightbox__close, .lightbox__prev, .lightbox__next):hover {
   background: #f4f6ff;

@@ -1,0 +1,366 @@
+slug: fronteras-chile
+ref: fronteras-chile
+posts:
+- _posts/2026-12-13-fronteras-chile.md
+- _posts/2026-12-13-fronteras-chile-en.md
+piezas:
+- id: editorial-v2-hero
+  rol: hero
+  archivo: assets/images/heroes-v2/fronteras-chile/hero-1600x900.webp
+  estado: publicable
+  origen: humano
+  ancho: 1600
+  alto: 900
+  bytes: 182428
+  sha256: f1d3683ccb7e4f4bec6055cb55b1b4728e4a4ab303e9af653c50a3bdfc818482
+  alt: &id001
+    es: 'Relieve tridimensional determinista del núcleo urbano del Gran Santiago renderizado en Blender 5.3.1 Cycles sobre
+      datos oficiales SIVUST noviembre 2026: 1.063 Unidades Vecinales extruidas según su vulnerabilidad IGVUST bajo muros
+      translúcidos cian que trazan los límites comunales vigentes de la DPA.'
+    en: 'Deterministic 3D relief of Greater Santiago urban core rendered in Blender 5.3.1 Cycles from official SIVUST November
+      2026 data: 1,063 Neighborhood Units extruded by IGVUST vulnerability beneath translucent cyan walls tracing current
+      municipal DPA borders.'
+  provenance:
+    status: generated_this_revision
+    source_sha256: c73056ba1682e06c669cf987b2bc69648a3319a6079a81d7bd2bc5e2e95de822
+    note: &id002
+      es: Render 3D determinista en Blender 5.3.1 (Cycles CPU, master 2240x1260 supersampleado) sobre geometrías UV y datos
+        oficiales SIVUST noviembre 2026; sin píxeles generados por IA.
+      en: Deterministic 3D render in Blender 5.3.1 (Cycles CPU, 2240x1260 supersampled master) over real UV geometries and
+        official SIVUST November 2026 data; zero AI-generated pixels.
+    encoding: WebP quality=95; Lanczos downscale from 2240x1260 Blender 5.3.1 Cycles master
+    tool: Blender 5.3.1 Cycles (render_hero_blender_variants.py)
+    provider: Local
+    interface: Blender CLI
+- id: editorial-v2-hero-mobile
+  rol: hero
+  archivo: assets/images/heroes-v2/fronteras-chile/hero-mobile-800x450.webp
+  estado: publicable
+  origen: humano
+  ancho: 800
+  alto: 450
+  bytes: 71436
+  sha256: 26d8fd7d4f4ef72fb7f530583be3093948da0718b65e57c178614ff6172648cd
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: c73056ba1682e06c669cf987b2bc69648a3319a6079a81d7bd2bc5e2e95de822
+    note: *id002
+    encoding: WebP quality=95; Lanczos downscale from 2240x1260 Blender 5.3.1 Cycles master
+    tool: Blender 5.3.1 Cycles (render_hero_blender_variants.py)
+    provider: Local
+    interface: Blender CLI
+- id: editorial-v2-teaser
+  rol: teaser
+  archivo: assets/images/heroes-v2/fronteras-chile/teaser-1280x720.webp
+  estado: publicable
+  origen: humano
+  ancho: 1280
+  alto: 720
+  bytes: 152306
+  sha256: a19ed3f7b2be07c0a9d88320f09f254f38403aa1acf69361edaddb912fcc5a8f
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: c73056ba1682e06c669cf987b2bc69648a3319a6079a81d7bd2bc5e2e95de822
+    note: *id002
+    encoding: WebP quality=95; Lanczos downscale from 2240x1260 Blender 5.3.1 Cycles master
+    tool: Blender 5.3.1 Cycles (render_hero_blender_variants.py)
+    provider: Local
+    interface: Blender CLI
+- id: editorial-v2-teaser-mobile
+  rol: teaser
+  archivo: assets/images/heroes-v2/fronteras-chile/teaser-mobile-640x360.webp
+  estado: publicable
+  origen: humano
+  ancho: 640
+  alto: 360
+  bytes: 58010
+  sha256: dda2627b32c30c8665841d21b6ceab674e0a360e8210ba3fabbf8ad23b00ca88
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: c73056ba1682e06c669cf987b2bc69648a3319a6079a81d7bd2bc5e2e95de822
+    note: *id002
+    encoding: WebP quality=95; Lanczos downscale from 2240x1260 Blender 5.3.1 Cycles master
+    tool: Blender 5.3.1 Cycles (render_hero_blender_variants.py)
+    provider: Local
+    interface: Blender CLI
+- id: editorial-v2-og
+  rol: og
+  archivo: assets/images/heroes-v2/fronteras-chile/og-1200x630.webp
+  estado: publicable
+  origen: humano
+  ancho: 1200
+  alto: 630
+  bytes: 135604
+  sha256: 42e927abe04f0ab82fe9ae2521481502b585f6366ea098bfdc73a113611c7cb9
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: c73056ba1682e06c669cf987b2bc69648a3319a6079a81d7bd2bc5e2e95de822
+    note: *id002
+    encoding: WebP quality=95; Lanczos downscale from 2240x1260 Blender 5.3.1 Cycles master
+    tool: Blender 5.3.1 Cycles (render_hero_blender_variants.py)
+    provider: Local
+    interface: Blender CLI
+- id: sivust19-blackbox-weights-es
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-blackbox-weights-es.svg
+  estado: publicable
+  origen: datos
+  bytes: 82090
+  sha256: 3cea618abfc6cea7a3e0bcdcdc28a7578457d9e33ec627a2ca4a50af71648601
+- id: sivust19-blackbox-weights-es-dark
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-blackbox-weights-es-dark.svg
+  estado: publicable
+  origen: datos
+  bytes: 82090
+  sha256: a6a8b799dc51f067bd8f1e8185603e3872b51c08d5482013a861ddef99e38d5b
+- id: sivust19-blackbox-weights-en
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-blackbox-weights-en.svg
+  estado: publicable
+  origen: datos
+  bytes: 82718
+  sha256: c8fadc93b35f492f056334ea859b2c4b07a68af018d44ef3291589dabe4be80d
+- id: sivust19-blackbox-weights-en-dark
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-blackbox-weights-en-dark.svg
+  estado: publicable
+  origen: datos
+  bytes: 82718
+  sha256: d4fa104a20b4369ac163bcf54659e33ca67f031dfe9bc982d67ea9b4966c9c64
+- id: sivust19-border-permeability-es
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-border-permeability-es.svg
+  estado: publicable
+  origen: datos
+  bytes: 71859
+  sha256: 5b8362767ee5f083f4157c102d34ec6ae88a8b1ba6215c5ca5f3a0d32ced202a
+- id: sivust19-border-permeability-es-dark
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-border-permeability-es-dark.svg
+  estado: publicable
+  origen: datos
+  bytes: 71859
+  sha256: 5bc6fbc0c9806d0d3bde81c7529a873d252e8e7e2635a379b1a15313d0a241fa
+- id: sivust19-border-permeability-en
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-border-permeability-en.svg
+  estado: publicable
+  origen: datos
+  bytes: 70882
+  sha256: 192f73730c6e82bcdc7d54d5ae891b6097e3f30095a04b477f858c9f1c89a849
+- id: sivust19-border-permeability-en-dark
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-border-permeability-en-dark.svg
+  estado: publicable
+  origen: datos
+  bytes: 70882
+  sha256: 08009ea74e2a3c8753425cac7d6cce1ba5bd711a3a3e88cb03afed9c30feb87c
+- id: chile-without-dpa-voronoi-es
+  rol: figura
+  archivo: assets/images/fronteras-chile/chile-without-dpa-voronoi-es.svg
+  estado: publicable
+  origen: datos
+  bytes: 2225583
+  sha256: 3a184aa813dc71292f79b68783ff7c6ac90fbc0f391a0321168cdc6c945bb003
+- id: chile-without-dpa-voronoi-es-dark
+  rol: figura
+  archivo: assets/images/fronteras-chile/chile-without-dpa-voronoi-es-dark.svg
+  estado: publicable
+  origen: datos
+  bytes: 2192711
+  sha256: 627d5571605a373413a60add7738db9c0dbfed99365281b0290bd1f6269aa91e
+- id: chile-without-dpa-voronoi-en
+  rol: figura
+  archivo: assets/images/fronteras-chile/chile-without-dpa-voronoi-en.svg
+  estado: publicable
+  origen: datos
+  bytes: 2212481
+  sha256: d0ca0ab66cd417a2f3d2ab14ea2d156c9bdf35c00262afaf0dcead5137a2c559
+- id: chile-without-dpa-voronoi-en-dark
+  rol: figura
+  archivo: assets/images/fronteras-chile/chile-without-dpa-voronoi-en-dark.svg
+  estado: publicable
+  origen: datos
+  bytes: 2178289
+  sha256: 795a1c0db2bfc527f8261a5ad4365bfc5ce8e4f84f80f0a5fb308791f665a020
+- id: sivust19-maup-efa-drift-es
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-maup-efa-drift-es.svg
+  estado: publicable
+  origen: datos
+  bytes: 89389
+  sha256: 9d7334548b0ab327d33b834bc00e7f4752fdd9be3a21a29211e750152df9eebd
+- id: sivust19-maup-efa-drift-es-dark
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-maup-efa-drift-es-dark.svg
+  estado: publicable
+  origen: datos
+  bytes: 89389
+  sha256: 46e9aa3f424769ab53bbe55831a94ac67bccf9d061beec6b40efc4679dc07b11
+- id: sivust19-maup-efa-drift-en
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-maup-efa-drift-en.svg
+  estado: publicable
+  origen: datos
+  bytes: 88409
+  sha256: 105ab8120a1280af8276aea36f02492438ace1f7e88ff697d140a2d20763ee9e
+- id: sivust19-maup-efa-drift-en-dark
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-maup-efa-drift-en-dark.svg
+  estado: publicable
+  origen: datos
+  bytes: 88409
+  sha256: 66e30b3048b91332bfb98ad48ec31081320112998fe02108ccb94608b751c247
+- id: sivust19-uv-border-cases-es
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-uv-border-cases-es.svg
+  estado: publicable
+  origen: datos
+  bytes: 347953
+  sha256: fb729783da4154b4d0217150eb4fecaee7a6bc1b89674de4771696d5aaf872be
+- id: sivust19-uv-border-cases-es-dark
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-uv-border-cases-es-dark.svg
+  estado: publicable
+  origen: datos
+  bytes: 347953
+  sha256: 44caf717146231887f2a4e0c2e5652e881590d8d51f6276d120c94fa5cbacab1
+- id: sivust19-uv-border-cases-en
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-uv-border-cases-en.svg
+  estado: publicable
+  origen: datos
+  bytes: 349843
+  sha256: ba05d1077a8d3d1403bd8865e3f705686ee2346c5cd67e4fe575423c7d3fa439
+- id: sivust19-uv-border-cases-en-dark
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-uv-border-cases-en-dark.svg
+  estado: publicable
+  origen: datos
+  bytes: 349843
+  sha256: 1b4cedca35f6a1562f545904fd55eddd1fa94434717b9ce2b16e6406452fa979
+- id: sivust19-blackbox-weights-en-devto-1280x691
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-blackbox-weights-en-devto-1280x691.webp
+  estado: publicable
+  origen: datos
+  ancho: 1280
+  alto: 691
+  bytes: 71656
+  sha256: b472c34492742c34ac6913ac503bb6be6072a2c5ad68665213bb411d25ce7111
+  alt:
+    es: Derivado ráster WebP para DEV.to de la Figura 1 (pesos del IGVUST y 7 dimensiones SIVUST, tema claro).
+    en: WebP raster derivative for DEV.to of Figure 1 (IGVUST weights and 7 SIVUST dimensions, light theme).
+- id: sivust19-blackbox-weights-en-dark-devto-1280x691
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-blackbox-weights-en-dark-devto-1280x691.webp
+  estado: publicable
+  origen: datos
+  ancho: 1280
+  alto: 691
+  bytes: 65412
+  sha256: 46406dc7877b84ba5f04d9805c7a9fb2f8f1fd68e9ca133382a34454eed511e0
+  alt:
+    es: Derivado ráster WebP para DEV.to de la Figura 1 (pesos del IGVUST y 7 dimensiones SIVUST, tema oscuro).
+    en: WebP raster derivative for DEV.to of Figure 1 (IGVUST weights and 7 SIVUST dimensions, dark theme).
+- id: sivust19-border-permeability-en-devto-1280x764
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-border-permeability-en-devto-1280x764.webp
+  estado: publicable
+  origen: datos
+  ancho: 1280
+  alto: 764
+  bytes: 72738
+  sha256: 4302bf5bba426f5d4274d87b1512d8b1214f65b6001ab65cd38d8ca62277a962
+  alt:
+    es: Derivado ráster WebP para DEV.to de la Figura 2 (permeabilidad de fronteras comunales en 18 indicadores SIVUST, tema claro).
+    en: WebP raster derivative for DEV.to of Figure 2 (municipal border permeability across 18 SIVUST indicators, light theme).
+- id: sivust19-border-permeability-en-dark-devto-1280x764
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-border-permeability-en-dark-devto-1280x764.webp
+  estado: publicable
+  origen: datos
+  ancho: 1280
+  alto: 764
+  bytes: 64974
+  sha256: 81cf293c217e2bdb8542f8dc4a073a1a138f03d90cb0f5ceb869caf86f3f219f
+  alt:
+    es: Derivado ráster WebP para DEV.to de la Figura 2 (permeabilidad de fronteras comunales en 18 indicadores SIVUST, tema oscuro).
+    en: WebP raster derivative for DEV.to of Figure 2 (municipal border permeability across 18 SIVUST indicators, dark theme).
+- id: chile-without-dpa-voronoi-en-devto-1280x860
+  rol: figura
+  archivo: assets/images/fronteras-chile/chile-without-dpa-voronoi-en-devto-1280x860.webp
+  estado: publicable
+  origen: datos
+  ancho: 1280
+  alto: 860
+  bytes: 185062
+  sha256: 4b9c4644d1a0ea4f3b730d52b4cbe2bbcf3ef4d913ee586bbbc4b10f71331e69
+  alt:
+    es: Derivado ráster WebP para DEV.to de la Figura 3 (recortes territoriales Gran Santiago y Gran Concepción sin DPA, tema claro).
+    en: WebP raster derivative for DEV.to of Figure 3 (Greater Santiago and Greater Concepción regionalization vs. DPA, light theme).
+- id: chile-without-dpa-voronoi-en-dark-devto-1280x860
+  rol: figura
+  archivo: assets/images/fronteras-chile/chile-without-dpa-voronoi-en-dark-devto-1280x860.webp
+  estado: publicable
+  origen: datos
+  ancho: 1280
+  alto: 860
+  bytes: 202056
+  sha256: def6ecde640d5f05812167c86882b3d688b7a321051fd6b2863c00e1bcbf327b
+  alt:
+    es: Derivado ráster WebP para DEV.to de la Figura 3 (recortes territoriales Gran Santiago y Gran Concepción sin DPA, tema oscuro).
+    en: WebP raster derivative for DEV.to of Figure 3 (Greater Santiago and Greater Concepción regionalization vs. DPA, dark theme).
+- id: sivust19-maup-efa-drift-en-devto-1280x691
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-maup-efa-drift-en-devto-1280x691.webp
+  estado: publicable
+  origen: datos
+  ancho: 1280
+  alto: 691
+  bytes: 89410
+  sha256: d475b9e09b7602a77d14efd89d6675b22ca6cd351a3345d8150c37339f2b4245
+  alt:
+    es: Derivado ráster WebP para DEV.to de la Figura 4 (efecto escala MAUP entre UV y comuna, tema claro).
+    en: WebP raster derivative for DEV.to of Figure 4 (MAUP scale effect between Neighborhood Units and communes, light theme).
+- id: sivust19-maup-efa-drift-en-dark-devto-1280x691
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-maup-efa-drift-en-dark-devto-1280x691.webp
+  estado: publicable
+  origen: datos
+  ancho: 1280
+  alto: 691
+  bytes: 85686
+  sha256: c55ece842386de5c9cec5f654d4d445c9e11394caf1b26682c6a1024b7c1648b
+  alt:
+    es: Derivado ráster WebP para DEV.to de la Figura 4 (efecto escala MAUP entre UV y comuna, tema oscuro).
+    en: WebP raster derivative for DEV.to of Figure 4 (MAUP scale effect between Neighborhood Units and communes, dark theme).
+- id: sivust19-uv-border-cases-en-devto-1280x860
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-uv-border-cases-en-devto-1280x860.webp
+  estado: publicable
+  origen: datos
+  ancho: 1280
+  alto: 860
+  bytes: 104922
+  sha256: 107711cdff8791702b0bcafdd8c4c2cdcffd806e9cb27d10192f3b1371c66927
+  alt:
+    es: Derivado ráster WebP para DEV.to de la Figura 5 (casos de quiebre entre UV contiguas La Florida–La Pintana y La Serena–Coquimbo, tema claro).
+    en: WebP raster derivative for DEV.to of Figure 5 (contiguous Neighborhood Unit border jumps La Florida–La Pintana and La Serena–Coquimbo, light theme).
+- id: sivust19-uv-border-cases-en-dark-devto-1280x860
+  rol: figura
+  archivo: assets/images/fronteras-chile/sivust19-uv-border-cases-en-dark-devto-1280x860.webp
+  estado: publicable
+  origen: datos
+  ancho: 1280
+  alto: 860
+  bytes: 102248
+  sha256: f716e4415309b676b32a897aafbe3094ebf8e748cc496534ce5b036c7753dfc5
+  alt:
+    es: Derivado ráster WebP para DEV.to de la Figura 5 (casos de quiebre entre UV contiguas La Florida–La Pintana y La Serena–Coquimbo, tema oscuro).
+    en: WebP raster derivative for DEV.to of Figure 5 (contiguous Neighborhood Unit border jumps La Florida–La Pintana and La Serena–Coquimbo, dark theme).

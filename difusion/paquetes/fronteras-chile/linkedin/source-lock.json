@@ -1,0 +1,17 @@
+{
+  "frozen_at": "2026-12-13T13:45:35.326405+00:00",
+  "source": "_posts/2026-12-13-fronteras-chile.md",
+  "source_sha256": "049ffde8e0439f476938b5b87977d17bf762a26a31fa0862c65c5be0f4149bac",
+  "content_sha256": "4dfa2ba4b1d37547553ec2c7315003e86bf21b3879d0ad0ac794a38815940e33",
+  "decisions": [
+    "9 láminas nativas 4:5 (1080x1350 CSS px / 810x1012,5 pt)",
+    "Motor predeterminado HTML/CSS + Chromium nativo (render_linkedin_native.py)",
+    "Anclas <!-- CLAIM: FC-01..FC-09 --> en post canónico ES sin alterar prosa visible",
+    "Lámina 04 chart usa saltos controlados con IC 95 % verbatim del post (0,74; 0,13; 0,64)",
+    "UTM definitivo utm_campaign=fronteras-chile"
+  ],
+  "assets": {
+    "assets/images/heroes-v2/fronteras-chile/hero-1600x900.webp": "f1d3683ccb7e4f4bec6055cb55b1b4728e4a4ab303e9af653c50a3bdfc818482",
+    "assets/images/3cucharadas-logo-128.webp": "ea661da4291d588da7449c2a097771b34c7ab611d1123a66255392a8ab6c021e"
+  }
+}

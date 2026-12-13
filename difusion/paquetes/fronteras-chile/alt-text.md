@@ -1,0 +1,17 @@
+# Textos alternativos accesibles (`alt-text.md`)
+
+## `media/hero-1600x900.png`
+- **ES:** Relieve tridimensional determinista del núcleo urbano del Gran Santiago renderizado en Blender 5.3.1 Cycles sobre fondo azul noche: Unidades Vecinales extruidas según su vulnerabilidad IGVUST oficial de noviembre 2026 bajo muros translúcidos celestes que trazan los límites comunales vigentes de la División Político-Administrativa (DPA).
+- **EN:** Deterministic 3D relief of Greater Santiago's urban core rendered in Blender 5.3.1 Cycles on a midnight-blue canvas: Neighborhood Units extruded by official November 2026 IGVUST vulnerability beneath translucent cyan walls tracing current municipal borders.
+
+## `media/fig3-qgis-recortes-es.png` / `media/fig3-qgis-recortes-en.png`
+- **ES:** Mosaico cartográfico QGIS de 2 por 3 paneles sobre el núcleo urbano del Gran Santiago (arriba) y el corredor Gran Concepción–Chillán (abajo). Panel 1 muestra el IGVUST oficial (0 a 100) en tonos secuenciales de azul sobre las 345 comunas activas; Paneles 2 y 3 muestran Laguerre-Voronoi RSH y SKATER-18D en colores categóricos con los límites comunales DPA en punteado y el límite regional Ñuble–Biobío en rojo.
+- **EN:** QGIS 2-by-3 cartographic mosaic of Greater Santiago's urban core (top) and the Gran Concepción–Chillán corridor (bottom). Panel 1 maps official IGVUST (0 to 100) in sequential blue across 345 active communes; Panels 2 and 3 display Laguerre-Voronoi RSH and SKATER-18D in distinct categorical zone colors with dotted municipal borders and the red Ñuble–Biobío regional line overlaid.
+
+## `media/fig4-maup-afe-es.png` / `media/fig4-maup-afe-en.png`
+- **ES:** Gráfico de dos paneles sobre el efecto escala y zonificación MAUP en 6.862 Unidades Vecinales: a la izquierda, varianza explicada a 346 zonas con 18 frente a 16 indicadores comparada con 100 particiones contiguas aleatorias de tamaño equivalente; a la derecha, deriva acumulada de los pesos factoriales AFE al agregar desde UV hacia 345 comunas (27,0 puntos) y 140 hexágonos de 50 kilómetros (35,0 puntos).
+- **EN:** Two-panel MAUP chart across 6,862 Neighborhood Units: on the left, 346-zone variance explained comparing 18 vs. 16 UV-native indicators against 100 size-matched random contiguous zonings; on the right, cumulative EFA weight drift when aggregating from UVs to 345 communes (27.0 points) and 140 50-kilometer hexagons (35.0 points).
+
+## `media/fig5-quiebres-uv-es.png` / `media/fig5-quiebres-uv-en.png`
+- **ES:** Dos ejemplos de quiebre brusco entre Unidades Vecinales contiguas de comunas distintas: arriba, Gran Santiago entre La Florida (UV 131105551, Q5) y La Pintana (UV 131125582, Q1) a 0,85 kilómetros con salto de +13,6 puntos en IGVUST-18 y +10,8 en UV-16; abajo, La Serena (UV 4101535, Q5) y Coquimbo (UV 4102449, Q1) a 2,36 kilómetros con salto de +10,2 puntos en IGVUST-18 y +9,3 en UV-16. Cartografía local con borde compartido resaltado a la izquierda y desglose comparativo en las 7 dimensiones SIVUST a la derecha.
+- **EN:** Two sharp breaks across contiguous cross-commune Neighborhood Units: top, Greater Santiago comparing La Florida (UV 131105551, Q5) and La Pintana (UV 131125582, Q1) 0.85 kilometers apart (+13.6 points in IGVUST-18, +10.8 in UV-16); bottom, La Serena (UV 4101535, Q5) and Coquimbo (UV 4102449, Q1) 2.36 kilometers apart (+10.2 in IGVUST-18, +9.3 in UV-16). Local maps highlighting the shared border on the left and 7-dimension dumbbell breakdowns on the right.
