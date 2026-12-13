@@ -480,3 +480,14 @@
     url_publicada: https://bsky.app/profile/labra.bsky.social/post/3n3lbfoi3qe24
     url_publicada_en: https://bsky.app/profile/labra.bsky.social/post/3n3lbfqf4p62t
     resultado_30d:
+- slug: fronteras-chile
+  ref_interno: fronteras-chile
+  url_canonica: https://3cucharadas.cl/en/fronteras-chile/
+  titulo_usado: 'Borders in 3 Spoonfuls: What Does Chile Look Like Without Communes
+    and Regions?'
+  publicaciones:
+  - plataforma: devto
+    fecha: '2026-12-13'
+    devto_article_id: 5255251
+    url_publicada: https://dev.to/tatanlabra/borders-in-3-spoonfuls-what-does-chile-look-like-without-communes-and-regions-1p0n-temp-slug-8522370
+    estado: borrador
