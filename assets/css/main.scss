@@ -2167,21 +2167,21 @@ html[data-theme="academic-night"] .tabla-desliza {
   background: none;
 }
 
-/* Guía compacta de las cuatro entregas, compartida por artículos y anexos. */
-.post3-evidence .thesis-series-nav {
+/* Guía compacta de las cinco entregas, compartida por artículos y anexos I–V. */
+.page__content .thesis-series-nav {
   inline-size: min(100%, var(--measure));
-  margin-block: 2rem;
+  margin-block: 1.5rem 1.25rem;
   padding-block: 0.75rem;
   border-block: 1px solid var(--c3-viz-grid, #cbd3d9);
 }
 
-.post3-evidence .thesis-series-nav__title {
+.page__content .thesis-series-nav__title {
   margin: 0 0 0.4rem;
   font-weight: 700;
   color: var(--text, inherit);
 }
 
-.post3-evidence .thesis-series-nav ol {
+.page__content .thesis-series-nav ol {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1rem;
@@ -2190,19 +2190,83 @@ html[data-theme="academic-night"] .tabla-desliza {
   list-style: none;
 }
 
-.post3-evidence .thesis-series-nav a {
+.page__content .thesis-series-nav a {
   display: inline-block;
   padding: 0.2rem 0;
   text-underline-offset: 0.18em;
 }
 
-.post3-evidence .thesis-series-nav a[aria-current] {
+.page__content .thesis-series-nav a[aria-current] {
   font-weight: 700;
   text-decoration-thickness: 2px;
 }
 
-/* Relato y anexos III–IV: párrafos justificados con partición por idioma;
-   las listas conservan alineación natural. */
+/* Recuadro inicial de conclusiones sobre .notice--info nativo de Minimal Mistakes
+   (sin <aside>, compatible con todos los gates y con paridad claro / academic-night). */
+.page__content .thesis-takeaway {
+  inline-size: min(100%, var(--measure));
+  margin: 1.25rem 0 1.75rem;
+  padding: 1rem 1.2rem;
+}
+
+.page__content .thesis-takeaway p,
+.page__content .thesis-takeaway li,
+.thesis-extension-post.post3-evidence .page__content .thesis-takeaway p,
+.thesis-extension-post.post3-evidence .page__content .thesis-takeaway li {
+  text-align: start;
+  hyphens: none;
+}
+
+.page__content .thesis-takeaway__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-info);
+}
+
+.page__content .thesis-takeaway__lead p {
+  margin: 0 0 0.65rem;
+}
+
+.page__content .thesis-takeaway__map {
+  margin: 0.35rem 0 0.75rem;
+  padding-inline-start: 1.2rem;
+}
+
+.page__content .thesis-takeaway__map li {
+  margin-block: 0.25rem;
+}
+
+.page__content .thesis-takeaway__meta {
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--callout-line);
+  font-size: 0.92em;
+}
+
+.page__content .thesis-takeaway__status {
+  margin: 0 0 0.35rem;
+}
+
+.page__content .thesis-takeaway__badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  margin-inline-end: 0.3rem;
+  border: 1px solid var(--callout-line);
+  border-radius: 0.25rem;
+  font-weight: 700;
+  font-size: 0.92em;
+}
+
+.page__content .thesis-takeaway__links {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Relato y anexos I–V: párrafos justificados con partición por idioma;
+   las listas y recuadros de síntesis/glosario conservan alineación natural. */
 .thesis-extension-post.post3-evidence .page__content p {
   text-align: justify;
   hyphens: auto;
@@ -2211,6 +2275,110 @@ html[data-theme="academic-night"] .tabla-desliza {
 .thesis-extension-post.post3-evidence .page__content li {
   text-align: start;
   hyphens: none;
+}
+
+/* Cápsulas clickeables de definiciones y ejemplos (patrón SIVUST globalizado,
+   paridad claro / academic-night y limpio en impresión). */
+:root {
+  --fc-teal: #176b7b;
+  --fc-bubble-bg: #f1f7f8;
+  --fc-bubble-border: rgba(38, 53, 76, 0.16);
+  --fc-bubble-ink: #26354c;
+  --fc-bubble-muted: #526176;
+}
+
+html[data-theme="academic-night"] {
+  --fc-teal: #64d8e9;
+  --fc-bubble-bg: #1b242c;
+  --fc-bubble-border: rgba(242, 245, 248, 0.16);
+  --fc-bubble-ink: #f2f5f8;
+  --fc-bubble-muted: #b5beca;
+}
+
+.page__content .fc-gloss {
+  display: inline;
+}
+
+.page__content .fc-term {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 1.5px dotted var(--fc-teal);
+  padding: 0 0.06rem;
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  display: inline;
+  line-height: inherit;
+  border-radius: 2px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.page__content .fc-term::after {
+  content: " ⓘ";
+  font-size: 0.72em;
+  font-weight: 600;
+  color: var(--fc-teal);
+  vertical-align: super;
+  opacity: 0.92;
+}
+
+.page__content .fc-term:hover,
+.page__content .fc-term:focus-visible,
+.page__content .fc-gloss.is-open .fc-term {
+  background: var(--fc-bubble-bg);
+  color: var(--fc-teal);
+}
+
+.page__content .fc-term:focus-visible {
+  outline: 2px solid var(--fc-teal);
+  outline-offset: 2px;
+}
+
+.page__content .fc-bubble {
+  display: none;
+}
+
+.page__content .fc-gloss.is-open .fc-bubble {
+  display: block;
+  margin: 0.5rem 0 0.7rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  background: var(--fc-bubble-bg);
+  border: 1px solid var(--fc-bubble-border);
+  border-left: 3.5px solid var(--fc-teal);
+  color: var(--fc-bubble-ink);
+  font-size: 0.89rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: start;
+  hyphens: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+}
+
+.page__content .fc-gloss-hint,
+.thesis-extension-post.post3-evidence .page__content p.fc-gloss-hint {
+  margin: -0.75rem 0 1.25rem;
+  font-size: 0.85rem;
+  color: var(--fc-bubble-muted);
+  text-align: start;
+  hyphens: none;
+}
+
+@media print {
+  .page__content .fc-term {
+    border-bottom: 0;
+    font-weight: inherit;
+  }
+
+  .page__content .fc-term::after,
+  .page__content .fc-bubble,
+  .page__content .fc-gloss-hint {
+    display: none !important;
+  }
 }
 
 /* Figuras III–IV: usar toda la columna disponible; la medida de lectura de

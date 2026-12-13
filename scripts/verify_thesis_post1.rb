@@ -16,9 +16,13 @@ class ThesisPost1Verifier
     "es" => "_posts/2026-08-29-replica-tesis-establecimientos-educacionales.md",
     "en" => "_posts/2026-08-29-replica-tesis-establecimientos-educacionales-en.md"
   }.freeze
+  ANNEX_FILES = {
+    "es" => "_pages/tesis-post1-anexo-metodologico.md",
+    "en" => "_pages/tesis-post1-anexo-metodologico-en.md"
+  }.freeze
   UPGRADES_ARTIFACT = "assets/data/tesis-post4/trilogy_econometric_upgrades_v1.json"
   CAROUSEL_DATA = "_data/thesis_recreation_face_to_face.yml"
-  MAIN_WORD_RANGE = (3_500..6_500).freeze
+  MAIN_WORD_RANGE = (2_600..5_600).freeze
   PUBLIC_METADATA_KEYS = %w[title subtitle description excerpt tags categories].freeze
   PRIVATE_PATH_PATTERN = %r{/(?:home|mnt|opt|run|tmp)/}i
 
@@ -44,12 +48,17 @@ class ThesisPost1Verifier
     validate_artifacts!
   end
 
-  def verify(fixture: nil)
-    documents = FILES.transform_values { |relative| read_document(@root.join(relative)) }
+  def verify(fixture: nil, lang_filter: nil)
+    target_langs = lang_filter ? [lang_filter] : FILES.keys
+    documents = target_langs.to_h { |l| [l, read_document(@root.join(FILES.fetch(l)))] }
+    annexes = target_langs.to_h do |l|
+      p = @root.join(ANNEX_FILES.fetch(l))
+      [l, p.file? ? read_document(p) : nil]
+    end
     inject_fixture!(documents, fixture) if fixture
-    verify_identity(documents)
-    documents.each { |lang, document| verify_document(lang, document) }
-    verify_pair(documents)
+    verify_identity(documents) if target_langs.sort == %w[en es]
+    documents.each { |lang, document| verify_document(lang, document, annexes[lang]) }
+    verify_pair(documents) if target_langs.sort == %w[en es]
     true
   end
 
@@ -122,15 +131,16 @@ class ThesisPost1Verifier
     end
   end
 
-  def verify_document(lang, document)
+  def verify_document(lang, document, annex = nil)
     front = document.front_matter
     body = document.body
+    combined_body = annex ? "#{body}\n#{annex.body}" : body
 
     verify_front_matter(lang, front)
-    verify_didactic_structure(lang, body)
-    verify_core_numbers(lang, body)
+    verify_didactic_structure(lang, body, annex)
+    verify_core_numbers(lang, combined_body)
     verify_references(lang, body)
-    verify_forbidden_content(lang, body, front)
+    verify_forbidden_content(lang, combined_body, front)
     verify_visible_length(lang, body)
   end
 
@@ -155,7 +165,7 @@ class ThesisPost1Verifier
     end
   end
 
-  def verify_didactic_structure(lang, body)
+  def verify_didactic_structure(lang, body, annex = nil)
     headings = if lang == "es"
                  [
                    /^## Cucharada 1:/,
@@ -177,8 +187,14 @@ class ThesisPost1Verifier
       assert_match!(body, pattern, "estructura de 3 cucharadas + cierre incompleta #{lang}: #{pattern.inspect}")
     end
 
-    callout_notes = body.scan(/<aside class="notice--info" markdown="1">/).length
-    raise ThesisPost1Error, "notas metodológicas destacadas (<aside class=\"notice--info\">) insuficientes #{lang}: #{callout_notes}" if callout_notes < 2
+    if annex
+      assert_match!(body, /\{%\s*include\s+thesis-series-nav\.html\s+current=1\s*%\}/, "thesis-series-nav.html current=1 ausente #{lang}")
+      assert_match!(body, /\{%\s*include\s+thesis-takeaway\.html/, "thesis-takeaway.html ausente #{lang}")
+      assert_match!(annex.body, /\{%\s*include\s+thesis-series-nav\.html\s+current=1\s*%\}/, "thesis-series-nav.html ausente en anexo I #{lang}")
+    else
+      callout_notes = body.scan(/<aside class="notice--info" markdown="1">/).length
+      raise ThesisPost1Error, "notas metodológicas destacadas (<aside class=\"notice--info\">) insuficientes #{lang}: #{callout_notes}" if callout_notes < 2
+    end
 
     assert_match!(body, /\{%\s*include\s+evidence-carousel\.html\s*%\}/, "include evidence-carousel.html ausente #{lang}")
 
@@ -304,9 +320,9 @@ class ThesisPost1Verifier
     en_tables = en_body.scan("{: .table--compact .table--scroll}").length
     raise ThesisPost1Error, "paridad de tablas ES/EN divergente (#{es_tables} vs #{en_tables})" unless es_tables == en_tables
 
-    es_notes = es_body.scan(/<aside class="notice--info" markdown="1">/).length
-    en_notes = en_body.scan(/<aside class="notice--info" markdown="1">/).length
-    raise ThesisPost1Error, "paridad de notas metodológicas ES/EN divergente (#{es_notes} vs #{en_notes})" unless es_notes == en_notes
+    es_ta = es_body.scan(/\{%\s*include\s+thesis-takeaway\.html/).length
+    en_ta = en_body.scan(/\{%\s*include\s+thesis-takeaway\.html/).length
+    raise ThesisPost1Error, "paridad de thesis-takeaway.html ES/EN divergente (#{es_ta} vs #{en_ta})" unless es_ta == en_ta
   end
 
   def inject_fixture!(documents, fixture)
@@ -356,13 +372,15 @@ end
 if $PROGRAM_NAME == __FILE__
   root = File.expand_path("..", __dir__)
   fixture = nil
+  lang_filter = nil
   ARGV.each_with_index do |arg, idx|
     fixture = ARGV[idx + 1] if arg == "--fixture"
+    lang_filter = ARGV[idx + 1] if arg == "--lang"
   end
 
   begin
     verifier = ThesisPost1Verifier.new(root:)
-    verifier.verify(fixture:)
+    verifier.verify(fixture:, lang_filter:)
     puts "THESIS_POST1_VERIFICATION_OK"
   rescue ThesisPost1Error => e
     warn "THESIS_POST1_VERIFICATION_FAILED: #{e.message}"

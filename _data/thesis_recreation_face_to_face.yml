@@ -89,14 +89,14 @@ assets:
     path: /assets/images/replica-tesis-establecimientos/face-to-face/s05-table-08-rounding-rerun-es.webp
     file: s05-table-08-rounding-rerun-es.webp
     width: 1280
-    height: 1079
-    sha256: 0b265ba49c8eaa42682f2693c62f4c6e2fb2fdbf4b026231365d5cad0bc618a0
+    height: 984
+    sha256: 960f0f2d55f7dfb609346abf32c8264eee71bb8dc81736e484f2d44dcde3019d
   s05-en:
     path: /assets/images/replica-tesis-establecimientos/face-to-face/s05-table-08-rounding-rerun-en.webp
     file: s05-table-08-rounding-rerun-en.webp
     width: 1280
-    height: 1101
-    sha256: d1ac12356aafc5605a9c73f6f90c7e88b5e8bcc2fa8267b2a6182d737a4a3b57
+    height: 984
+    sha256: 2bf8b9655c1d911e78a31d2375d4b9b3778b6d76943315b2d8d15b466bf20373
   s06-original:
     path: /assets/images/replica-tesis-establecimientos/face-to-face/s06-figure04-original.png
     file: s06-figure04-original.png
@@ -107,14 +107,14 @@ assets:
     path: /assets/images/replica-tesis-establecimientos/face-to-face/s06-figure-04-net-mobility-rerun-es.webp
     file: s06-figure-04-net-mobility-rerun-es.webp
     width: 1280
-    height: 718
-    sha256: 501a778c4739a381115cf4f1086ade4cfdc09bad7f2719b8dd7e894c97483809
+    height: 720
+    sha256: 240c4561e2d4e37e14a1582225d79e66ccee3a53fcf581591a09e84ec5af6dba
   s06-en:
     path: /assets/images/replica-tesis-establecimientos/face-to-face/s06-figure-04-net-mobility-rerun-en.webp
     file: s06-figure-04-net-mobility-rerun-en.webp
     width: 1280
-    height: 716
-    sha256: 16b9d4c004996bc16873d7cdb0c8ddb604dba485c4148796809f115b9f6e7e62
+    height: 720
+    sha256: 4e8d1e101911e6dbb29936fd18d3cc46833de4e809b5a95e129219a3359f041a
 
 locales:
   es:
@@ -168,7 +168,7 @@ locales:
         verdict: Me equivoqué en 2014
         tone: past-error
         metric: La escala publicada del IHH y su umbral eran incorrectos
-        evidence: Recalculado en escala 0–10.000, el umbral de 2.500 y la pendiente quedan visibles sobre 336 comunas.
+        evidence: Recalculado en escala 0–10.000, el umbral de 2.500 y la pendiente quedan visibles sobre 336 comunas graficadas (la regresión completa con las 337 comunas, incluido el extremo atípico sobre 5 %, arroja p = 0,084).
         limit: La pendiente es asociacional; no demuestra que la concentración cause movilidad.
         original_label: Tesis publicada (2014)
         recreated_label: Reconstrucción con escala corregida
@@ -193,11 +193,11 @@ locales:
       - id: table-08-rounding
         case: TABLE-08 · J-020
         title: Cuadro 8 · doce magnitudes
-        verdict: Parece que recorté ocho valores sin redondearlos
-        tone: tentative
-        metric: 12/12 compatibles; 4/12 redondean igual
-        evidence: Las doce magnitudes están cerca, pero, en ocho, el último dígito queda por debajo del que daría el redondeo convencional.
-        limit: Recortar sin redondear es la explicación que mejor calza con la evidencia, pero no observé la ejecución original de 2014.
+        verdict: Truncamiento a tres decimales confirmado (12/12)
+        tone: past-error
+        metric: 12/12 términos y EE delta exactos bajo truncamiento
+        evidence: Los doce términos y errores estándar (incluidas las varianzas por método delta) coinciden con la salida municipal de 2014 y Stata 17 (dif. máx. 0,00004); ocho fueron truncados a tres decimales en 2014.
+        limit: Los valores completos sin truncar quedan fijados en la reconstrucción; el modelo sigue siendo asociacional.
         original_label: Tesis publicada (2014)
         recreated_label: Reejecución Stata 17 y regla de redondeo
         original_alt: Facsímil completo del Cuadro 8 con efectos fijos, varianzas, N y grupos.
@@ -207,11 +207,11 @@ locales:
       - id: figure-04-net-mobility
         case: FIGURE-04 · J-028
         title: Figura 4 · movilidad neta
-        verdict: Recreación exacta
-        tone: match
-        metric: 80/80 puntos de entradas menos salidas
-        evidence: La planilla de cálculo original y la serie incrustada en el manuscrito coinciden punto por punto para las cuatro series.
-        limit: La coincidencia numérica no prueba que el ciclo macroeconómico cause los movimientos descritos en la prosa.
+        verdict: Serie exacta; prosa parcialmente sostenida
+        tone: past-error
+        metric: 80/80 puntos; PIB rezagado r=+0,706; absorción r=−0,018
+        evidence: La planilla y el gráfico coinciden 80/80; se confirman sensibilidad del particular pagado al PIB rezagado (p=0,0005) y sendas opuestas en 1998/2003/2006, pero no se encontró evidencia de absorción municipal con esta medida (p=0,94; IC 95 % −0,46 a +0,43 y saldo municipal negativo en 18/20 años).
+        limit: Patrón correlacional sobre 20 años; no prueba causalidad macroeconómica.
         original_label: Tesis publicada (2014)
         recreated_label: Serie regenerada
         original_alt: Facsímil de la Figura 4 con movilidad neta anual por dependencia.
@@ -270,7 +270,7 @@ locales:
         verdict: I was wrong in 2014
         tone: past-error
         metric: The published HHI scale and threshold were wrong
-        evidence: Recomputed on the 0–10,000 scale, the 2,500 threshold and slope are visible across 336 municipalities.
+        evidence: Recomputed on the 0–10,000 scale, the 2,500 threshold and slope are visible across 336 plotted municipalities (the full bivariate regression on all 337 municipalities, including the >5% outlier, yields p = 0.084).
         limit: The slope is associational; it does not show that concentration causes mobility.
         original_label: Published thesis (2014)
         recreated_label: Reconstruction with corrected scale
@@ -295,11 +295,11 @@ locales:
       - id: table-08-rounding
         case: TABLE-08 · J-020
         title: Table 8 · twelve magnitudes
-        verdict: I appear to have truncated eight values
-        tone: tentative
-        metric: 12/12 practically compatible; 4/12 round identically
-        evidence: All twelve magnitudes are close, but eight fall on the lower digit than conventional rounding would produce.
-        limit: Truncation is the best current hypothesis, not an observed historical execution.
+        verdict: Three-decimal truncation confirmed (12/12)
+        tone: past-error
+        metric: 12/12 terms and delta-method SE exact under truncation
+        evidence: All twelve terms and standard errors (including delta-method variance SEs) match the 2014 municipal output and Stata 17 (max diff 0.00004); eight were truncated at three decimals in 2014.
+        limit: Untruncated values are fixed in the reconstruction; the model remains associational.
         original_label: Published thesis (2014)
         recreated_label: Stata 17 rerun and rounding rule
         original_alt: Full facsimile of Table 8 with fixed effects, variances, N, and groups.
@@ -309,11 +309,11 @@ locales:
       - id: figure-04-net-mobility
         case: FIGURE-04 · J-028
         title: Figure 4 · net mobility
-        verdict: Exact reconstruction
-        tone: match
-        metric: 80/80 entry-minus-exit points
-        evidence: The producer workbook and the vector embedded in the manuscript match point by point for all four series.
-        limit: Numeric agreement does not show that the macroeconomic cycle caused the movements described in the prose.
+        verdict: Exact series; partially supported prose
+        tone: past-error
+        metric: 80/80 points; lagged GDP r=+0.706; absorption r=−0.018
+        evidence: The workbook and chart match 80/80; fee-paying private sensitivity to lagged GDP (p=0.0005) and opposite 1998/2003/2006 paths hold, but no evidence of municipal absorption was found under this measure (p=0.94; 95% CI −0.46 to +0.43 and negative municipal net balance in 18/20 years).
+        limit: Correlational pattern over 20 years; does not establish macroeconomic causality.
         original_label: Published thesis (2014)
         recreated_label: Regenerated series
         original_alt: Facsimile of Figure 4 with annual net mobility by school sector.
