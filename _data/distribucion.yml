@@ -501,3 +501,15 @@
     devto_article_id: 5255251
     url_publicada: https://dev.to/tatanlabra/borders-in-3-spoonfuls-what-does-chile-look-like-without-communes-and-regions-31o0
     estado: publicado
+  - plataforma: linkedin
+    fecha: '2026-12-13'
+    url_publicada: https://www.linkedin.com/posts/cristianlabra_ficha-de-informaci%C3%B3n-sivust-diego-de-ugcPost-7537972326823419904-1Q5I/
+    estado: publicado
+    nota: "Verificado con registrar_publicacion.py: página pública 200 y autor
+      en el slug; enlaza artículo."
+  - plataforma: reddit
+    fecha: '2026-12-13'
+    url_publicada_en: https://www.reddit.com/r/gis/comments/1yk4sws/
+    estado: publicado
+    nota: "Verificado con registrar_publicacion.py: r/gis; declarado por el
+      autor (Reddit bloquea la verificación automática)."
