@@ -35,3 +35,10 @@ en:
   # Sólo en inglés: recoge lo sindicado a dev.to.
   - label: "DEV"
     path: /feed-dev-en.xml
+  # Feeds temáticos sólo en inglés (extracto, sin cuerpo completo) para planetas y agregadores.
+  - label: "Geo"
+    path: /feed-geo.xml
+  - label: "Python"
+    path: /feed-python.xml
+  - label: "R"
+    path: /feed-r.xml

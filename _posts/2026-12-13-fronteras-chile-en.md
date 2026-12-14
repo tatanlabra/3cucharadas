@@ -43,6 +43,7 @@ header:
 distribution:
   social: true
   republish: [dev]
+  feeds: [geo, python, r]
 ---
 
 <style>

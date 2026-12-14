@@ -1,0 +1,25 @@
+---
+layout: null
+permalink: /feed-r.xml
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title | xml_escape }} - R</title>
+    <link>{{ '/en/' | absolute_url | xml_escape }}</link>
+    <description>English posts by Cristián Labra about R, reproducible spatial and statistical analysis, and public policy.</description>
+    <language>en</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    <atom:link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/rss+xml" />
+    {% for post in site.data.r_feed_posts %}
+      <item>
+        <title>{{ post.title | xml_escape }}</title>
+        <link>{{ post.url | xml_escape }}</link>
+        <guid isPermaLink="true">{{ post.url | xml_escape }}</guid>
+        <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+        <description>{% if post.summary != "" %}{{ post.summary | xml_escape }} {% endif %}Read the full article at {{ post.url | xml_escape }}</description>
+        {% for category in post.categories %}<category>{{ category | xml_escape }}</category>{% endfor %}
+      </item>
+    {% endfor %}
+  </channel>
+</rss>
