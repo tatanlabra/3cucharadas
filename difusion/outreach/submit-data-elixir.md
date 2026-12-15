@@ -13,10 +13,10 @@
 ```text
 Hi Lon,
 
-I wrote this analysis of Chile's November 2026 SIVUST data:
+I wrote this analysis of Chile's official November 2026 SIVUST open dataset (released on BIDAT: https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/bases-de-datos-noviembre-2026):
 https://3cucharadas.cl/en/fronteras-chile/
 
-It uses 19 published vulnerability series across 6,862 Neighborhood Units to ask what municipal averages hide. One finding: two indicators measured at commune level account for 28.7% of the index's variation across units. The article explains how removing them changes the border comparison, discusses the limits of the data, and provides downloadable figure data.
+It uses 19 published vulnerability series across 6,862 Neighborhood Units to ask what municipal averages hide. One finding: two indicators measured at commune level account for 28.7% of the index's variation across units. The article explains how removing them changes the border comparison, discusses the limits of the data, and provides downloadable figure data (alongside an earlier interactive map of gaps in Chile's SII property tax cadastre at https://3cucharadas.cl/catastro_sii_brecha/, Spanish UI).
 
 The article discloses AI assistance with text and code. I reviewed the methods and interpretation.
 

@@ -14,7 +14,7 @@ Hi everyone,
 
 When comparing adjacent small-area polygons across administrative borders, what diagnostics work best to separate genuine socioeconomic discontinuities from geometric artifacts (sharp differences in polygon area, rural/urban scale, or population size)?
 
-Context: I recently analyzed Chile's November 2026 open SIVUST dataset (19 vulnerability series across 6,862 Neighborhood Units, with municipal borders overlaid in QGIS 4.4 and figure data downloadable here):
+Context: I recently analyzed Chile's official open November 2026 SIVUST dataset (19 vulnerability series across 6,862 Neighborhood Units, published on BIDAT at https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/bases-de-datos-noviembre-2026, with municipal borders overlaid in QGIS 4.4 and figure data downloadable here):
 https://3cucharadas.cl/en/fronteras-chile/
 
 One thing that stood out is how sensitive border-jump comparisons are once you restrict adjacent pairs by minimum population size (e.g., RSH >= 250 or >= 1,000) and remove commune-level variables that inject artificial jumps along municipal boundaries.

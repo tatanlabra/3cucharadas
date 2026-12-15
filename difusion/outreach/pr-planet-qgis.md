@@ -4,8 +4,9 @@
 - **Canal:** Pull Request directo (exento de issue previo según `CONTRIBUTING.md`)
 - **Estado:** Preparado (espera despliegue de `/feed-geo.xml` en producción + redacción humana del PR)
 
-> **Política de IA en QGIS (QEP 408 / `README.md` y `CONTRIBUTING.md` de QGIS-Planet-Website):**
-> QGIS exige revisión humana estricta y declaración transparente (con prompt si se usara contenido literal) para cualquier asistencia de IA, y los mantenedores prefieren descripciones de PR escritas directamente por el autor. **Escribe tú mismo 2–3 líneas breves en inglés al abrir el PR** apoyándote en los hechos técnicos verificados abajo.
+> **RESTRICCIÓN CRÍTICA — QEP 430 (`CONTRIBUTING.md` literal de `QGIS-Planet-Website`):**
+> *"As stated in our project policy in QEP 430, AI/LLM generated text content are not allowed in all QGIS GitHub repositories. This includes issues and PR titles, descriptions, comments... Only the source code changes is allowed to be generated with the help of AI/LLM."*
+> **Escribe tú mismo el título y 2–3 líneas breves en inglés al abrir el PR** apoyándote en los hechos verificados abajo. Si pasan ~14 días sin respuesta, un recordatorio amable breve suele destrabar el merge (precedente real: PR `#90` mergeado el `2026-12-08`, PR `#88` en 15 días, PR `#86` en 4 días).
 
 ## 1. Requisitos técnicos y estado de verificación
 
