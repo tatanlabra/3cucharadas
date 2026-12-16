@@ -222,6 +222,7 @@ module JekyllToDevto
   def transform_unfenced(markdown, site_url:, canonical_url:, page:, youtube_id:, warnings:)
     markdown = transform_video_figures(markdown, site_url:, canonical_url:, youtube_id:)
     markdown = markdown.gsub(STYLE_OR_SCRIPT, "")
+    markdown = collapse_multiline_includes(markdown)
     markdown = flatten_picture_elements(markdown)
     markdown = strip_footnote_marks_in_details(markdown)
     markdown = dedent_html_div_blocks(markdown)
@@ -548,6 +549,9 @@ module JekyllToDevto
       include_name, include_arguments = arguments.to_s.split(/\s+/, 2)
       return transform_figure_include(include_arguments, site_url) if include_name == "figure"
       return transform_gallery_include(include_arguments, page, site_url, warnings) if include_name == "gallery"
+      return transform_takeaway_include(include_arguments, page) if %w[post-takeaway.html thesis-takeaway.html].include?(include_name)
+      return transform_gloss_term_include(include_arguments) if include_name == "gloss-term.html"
+      return "" if include_name == "gloss-hint.html"
 
       warnings << "include Jekyll eliminado: #{include_name}"
       return ""
@@ -558,6 +562,53 @@ module JekyllToDevto
 
     warnings << "tag Liquid Jekyll eliminado: #{name}"
     ""
+  end
+
+  def collapse_multiline_includes(text)
+    output = +""
+    cursor = 0
+
+    while (start = text.index("{%", cursor))
+      output << text[cursor...start]
+      finish = find_liquid_close(text, start + 2, "%}")
+      unless finish
+        output << text[start..]
+        return output
+      end
+
+      raw = text[start...(finish + 2)]
+      if raw.include?("\n") && raw.match?(/\A\{%[-]?\s*include\b/i)
+        output << raw.gsub(/\s*\n\s*/, " ")
+      else
+        output << raw
+      end
+      cursor = finish + 2
+    end
+
+    output << text[cursor..]
+    output
+  end
+
+  def transform_gloss_term_include(arguments)
+    attributes = parse_include_attributes(arguments)
+    attributes["term"].to_s
+  end
+
+  def transform_takeaway_include(arguments, page)
+    attributes = parse_include_attributes(arguments)
+    lang = (attributes["lang"] || page["lang"] || page[:lang] || "es").to_s.downcase
+    is_en = lang.start_with?("en")
+    title = attributes["title"] || (is_en ? "The takeaway before reading" : "Lo esencial antes de leer")
+    lines = ["> **#{title}**"]
+    lines << ">\n> #{attributes['lead']}" if attributes["lead"] && !attributes["lead"].empty?
+    %w[1 2 3].each do |idx|
+      val = attributes["c#{idx}"]
+      next unless val && !val.empty?
+
+      label = attributes["c#{idx}_label"] || (is_en ? "Spoonful #{idx}" : "Cucharada #{idx}")
+      lines << "> - **#{label}:** #{val}"
+    end
+    lines.join("\n")
   end
 
   def transform_figure_include(arguments, site_url)
