@@ -1,0 +1,15 @@
+panel,label_es,label_en,interval_type,estimate_pp,low_pp,high_pp
+within_school_sunab_refm2,Sun-Abraham intra-escuela g=-5 (base g=-2),Within-school Sun-Abraham g=-5 (base g=-2),crv1_ci95,-1.109,-2.152,-0.065
+within_school_sunab_refm2,Sun-Abraham intra-escuela g=-4 (base g=-2),Within-school Sun-Abraham g=-4 (base g=-2),crv1_ci95,-0.687,-1.765,0.391
+within_school_sunab_refm2,Sun-Abraham intra-escuela g=-3 (base g=-2),Within-school Sun-Abraham g=-3 (base g=-2),crv1_ci95,-0.726,-1.606,0.154
+within_school_sunab_refm2,Sun-Abraham intra-escuela g=-2 (base g=-2),Within-school Sun-Abraham g=-2 (base g=-2),reference_zero,0.0,0.0,0.0
+within_school_sunab_refm2,Sun-Abraham intra-escuela g=-1 (base g=-2),Within-school Sun-Abraham g=-1 (base g=-2),crv1_ci95,2.016,0.307,3.725
+within_school_sunab_refm2,Sun-Abraham intra-escuela g=0 (base g=-2),Within-school Sun-Abraham g=0 (base g=-2),crv1_ci95,1.42,-0.173,3.013
+ladder_and_sensitivity_2016_2025,"Pareo 8 vars · v2.1 (IC 98,75 %)",Exact matching · v2.1 (98.75% CI),bootstrap_ci9875,5.92,3.29,8.53
+ladder_and_sensitivity_2016_2025,FE escuela-cohorte (3 motores idénticos),School-cohort FE (3 engines identical),crv1_ci95,4.218,2.344,6.091
+ladder_and_sensitivity_2016_2025,FE controles locales · SUTVA,FE local controls · SUTVA,crv1_ci95,4.036,2.14,5.933
+ladder_and_sensitivity_2016_2025,FE menos rezago 1 año (condicional),FE minus 1-yr lag (conditional),crv1_ci95,3.319,1.43,5.208
+ladder_and_sensitivity_2016_2025,FE menos no-progresión previa (g−3),FE minus prior non-prog (g−3),crv1_ci95,2.014,-0.103,4.131
+ladder_and_sensitivity_2016_2025,DiD pareado entre generaciones (F2),Paired cross-cohort DiD (F2),bootstrap_ci95,0.4,-1.74,2.5
+ladder_and_sensitivity_2016_2025,Imputación extrema FE (rango puntos),FE extreme imputation (point range),fe_imputation_point_range,,2.124,6.523
+ladder_and_sensitivity_2016_2025,Cotas Manski sin ajuste (conjunto),Unadjusted Manski bounds (set),manski_identified_set,,4.853,8.616

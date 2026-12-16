@@ -61,9 +61,201 @@ type Manifest = {
   basemap: { available: boolean; url: string; style_url: string; attribution: string };
 };
 
-maplibregl.setWorkerUrl(maplibreWorkerUrl);
+export type MapThemePalette = {
+  background: string;
+  earth: string;
+  landcover: string;
+  landuse: string;
+  water: string;
+  roadsGlow: string;
+  roadsCore: string;
+  placesText: string;
+  placesHalo: string;
+  linkColor: string;
+  linkOpacity: number;
+  pointClosure: string;
+  pointReceiver: string;
+  pointEntry: string;
+  pointOfficialFill: string;
+  pointOfficialStroke: string;
+  pointStroke: string;
+  schoolLabelText: string;
+  schoolLabelHalo: string;
+  roadLabelText: string;
+  roadLabelHalo: string;
+  rasterBrightnessMin: number;
+  rasterBrightnessMax: number;
+  rasterSaturation: number;
+  rasterContrast: number;
+};
 
-const root = document.querySelector<HTMLElement>("[data-thesis-market-map]");
+export type PaintTargetMap = {
+  getLayer(id: string): unknown;
+  setPaintProperty(layerId: string, name: string, value: unknown): unknown;
+};
+
+const LIGHT_MAP_PALETTE: MapThemePalette = {
+  background: "#eef2f3",
+  earth: "#eef2f3",
+  landcover: "#d8e5d7",
+  landuse: "#e2e9df",
+  water: "#b8d9e7",
+  roadsGlow: "#aebfc7",
+  roadsCore: "#ffffff",
+  placesText: "#2a4352",
+  placesHalo: "#ffffff",
+  linkColor: "#176b7b",
+  linkOpacity: 0.78,
+  pointClosure: "#9b2343",
+  pointReceiver: "#176b7b",
+  pointEntry: "#b36b00",
+  pointOfficialFill: "rgba(255, 253, 250, 0.94)",
+  pointOfficialStroke: "#9b2343",
+  pointStroke: "#ffffff",
+  schoolLabelText: "#172033",
+  schoolLabelHalo: "#ffffff",
+  roadLabelText: "#43536b",
+  roadLabelHalo: "#ffffff",
+  rasterBrightnessMin: 0,
+  rasterBrightnessMax: 1,
+  rasterSaturation: 0,
+  rasterContrast: 0
+};
+
+const DARK_MAP_PALETTE: MapThemePalette = {
+  background: "#161926",
+  earth: "#1f2335",
+  landcover: "#24283b",
+  landuse: "#292e42",
+  water: "#131829",
+  roadsGlow: "#2f3549",
+  roadsCore: "#414868",
+  placesText: "#c0caf5",
+  placesHalo: "#161926",
+  linkColor: "#64d8e9",
+  linkOpacity: 0.86,
+  pointClosure: "#e06c88",
+  pointReceiver: "#64d8e9",
+  pointEntry: "#f5d061",
+  pointOfficialFill: "rgba(26, 33, 48, 0.94)",
+  pointOfficialStroke: "#e06c88",
+  pointStroke: "#121724",
+  schoolLabelText: "#f2f5f8",
+  schoolLabelHalo: "#121724",
+  roadLabelText: "#c0cad7",
+  roadLabelHalo: "#161926",
+  rasterBrightnessMin: 0.02,
+  rasterBrightnessMax: 0.58,
+  rasterSaturation: -0.35,
+  rasterContrast: 0.12
+};
+
+export function isDarkTheme(
+  doc: Pick<Document, "documentElement"> | null | undefined = typeof document !== "undefined" ? document : null
+): boolean {
+  const explicit = doc?.documentElement?.getAttribute("data-theme");
+  if (explicit === "academic-night") return true;
+  if (explicit === "light") return false;
+  if (doc && typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  return false;
+}
+
+export function getMapThemePalette(dark: boolean): MapThemePalette {
+  return dark ? { ...DARK_MAP_PALETTE } : { ...LIGHT_MAP_PALETTE };
+}
+
+export function buildSchoolPointColorExpression(palette: MapThemePalette): maplibregl.ExpressionSpecification {
+  return [
+    "case",
+    ["==", ["get", "coordinate_source_kind"], "official_mineduc_reference"],
+    palette.pointOfficialFill,
+    ["match", ["get", "role"], "closure", palette.pointClosure, "receiver", palette.pointReceiver, palette.pointEntry]
+  ];
+}
+
+export function buildSchoolPointStrokeExpression(palette: MapThemePalette): maplibregl.ExpressionSpecification {
+  return [
+    "case",
+    ["==", ["get", "coordinate_source_kind"], "official_mineduc_reference"],
+    palette.pointOfficialStroke,
+    palette.pointStroke
+  ];
+}
+
+export function makeOsmFallbackStyle(dark: boolean): maplibregl.StyleSpecification {
+  const palette = getMapThemePalette(dark);
+  return {
+    version: 8,
+    sources: {
+      "osm-raster": {
+        type: "raster",
+        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        attribution: "© OpenStreetMap contributors"
+      }
+    },
+    layers: [
+      { id: "background", type: "background", paint: { "background-color": palette.background } },
+      {
+        id: "osm-raster",
+        type: "raster",
+        source: "osm-raster",
+        paint: {
+          "raster-opacity": 1,
+          "raster-brightness-min": palette.rasterBrightnessMin,
+          "raster-brightness-max": palette.rasterBrightnessMax,
+          "raster-saturation": palette.rasterSaturation,
+          "raster-contrast": palette.rasterContrast
+        }
+      }
+    ]
+  };
+}
+
+export function applyMapTheme(map: PaintTargetMap, dark: boolean): MapThemePalette {
+  const palette = getMapThemePalette(dark);
+  const setPaint = (layerId: string, prop: string, val: unknown): void => {
+    if (map.getLayer(layerId)) {
+      map.setPaintProperty(layerId, prop, val);
+    }
+  };
+
+  setPaint("background", "background-color", palette.background);
+  setPaint("earth", "fill-color", palette.earth);
+  setPaint("landcover", "fill-color", palette.landcover);
+  setPaint("landuse", "fill-color", palette.landuse);
+  setPaint("water", "fill-color", palette.water);
+  setPaint("roads-glow", "line-color", palette.roadsGlow);
+  setPaint("roads-neon-core", "line-color", palette.roadsCore);
+  setPaint("places-cities", "text-color", palette.placesText);
+  setPaint("places-cities", "text-halo-color", palette.placesHalo);
+
+  setPaint("osm-raster", "raster-brightness-min", palette.rasterBrightnessMin);
+  setPaint("osm-raster", "raster-brightness-max", palette.rasterBrightnessMax);
+  setPaint("osm-raster", "raster-saturation", palette.rasterSaturation);
+  setPaint("osm-raster", "raster-contrast", palette.rasterContrast);
+
+  setPaint("case-links", "line-color", palette.linkColor);
+  setPaint("case-links", "line-opacity", palette.linkOpacity);
+  setPaint("case-school-points", "circle-color", buildSchoolPointColorExpression(palette));
+  setPaint("case-school-points", "circle-stroke-color", buildSchoolPointStrokeExpression(palette));
+  setPaint("case-school-labels", "text-color", palette.schoolLabelText);
+  setPaint("case-school-labels", "text-halo-color", palette.schoolLabelHalo);
+  setPaint("roads-name-post2", "text-color", palette.roadLabelText);
+  setPaint("roads-name-post2", "text-halo-color", palette.roadLabelHalo);
+
+  return palette;
+}
+
+const protocol = new Protocol();
+if (typeof window !== "undefined") {
+  maplibregl.setWorkerUrl(maplibreWorkerUrl);
+  maplibregl.addProtocol("pmtiles", protocol.tile);
+}
+
+const root = typeof document !== "undefined" ? document.querySelector<HTMLElement>("[data-thesis-market-map]") : null;
 
 function absoluteTileUrl(manifest: Manifest, path: string): string {
   return resolveOrdinaryAsset(manifest.tiles_base, path, window.location.origin);
@@ -85,25 +277,6 @@ function rewriteStyle(style: maplibregl.StyleSpecification, manifest: Manifest):
   }
   return copy;
 }
-
-const protocol = new Protocol();
-maplibregl.addProtocol("pmtiles", protocol.tile);
-
-const OSM_FALLBACK_STYLE: maplibregl.StyleSpecification = {
-  version: 8,
-  sources: {
-    "osm-raster": {
-      type: "raster",
-      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-      tileSize: 256,
-      attribution: "© OpenStreetMap contributors"
-    }
-  },
-  layers: [
-    { id: "background", type: "background", paint: { "background-color": "#eef2f3" } },
-    { id: "osm-raster", type: "raster", source: "osm-raster", paint: { "raster-opacity": 1 } }
-  ]
-};
 
 async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs = 3_000): Promise<Response> {
   const controller = new AbortController();
@@ -257,7 +430,7 @@ async function init(host: HTMLElement): Promise<void> {
     style = rewriteStyle(await styleResponse.json() as maplibregl.StyleSpecification, manifest);
   } catch {
     basemapMode = "osm-raster";
-    style = OSM_FALLBACK_STYLE;
+    style = makeOsmFallbackStyle(isDarkTheme());
   }
 
   const canvas = host.querySelector<HTMLElement>("[data-market-map-canvas]");
@@ -296,6 +469,7 @@ async function init(host: HTMLElement): Promise<void> {
     const timer = window.setTimeout(() => reject(new Error("tiempo de carga agotado")), 20_000);
     map.once("style.load", () => { window.clearTimeout(timer); resolve(); });
   });
+  const initialPalette = getMapThemePalette(isDarkTheme());
   map.addSource("case-links", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addSource("case-schools", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   const before = map.getLayer("roads-glow") ? "roads-glow" : undefined;
@@ -303,17 +477,37 @@ async function init(host: HTMLElement): Promise<void> {
     id: "case-links",
     type: "line",
     source: "case-links",
-    paint: { "line-color": "#16738a", "line-width": 3, "line-dasharray": [2, 2], "line-opacity": .75 }
+    paint: {
+      "line-color": initialPalette.linkColor,
+      "line-width": 3,
+      "line-dasharray": [2, 2],
+      "line-opacity": initialPalette.linkOpacity
+    }
   }, before);
   map.addLayer({
     id: "case-school-points",
     type: "circle",
     source: "case-schools",
     paint: {
-      "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 7, 14, 11],
-      "circle-color": ["case", ["==", ["get", "coordinate_source_kind"], "official_mineduc_reference"], "rgba(255,255,255,0.78)", ["match", ["get", "role"], "closure", "#ff4fd8", "receiver", "#37e7ff", "#b8ff3c"]],
-      "circle-stroke-color": ["case", ["==", ["get", "coordinate_source_kind"], "official_mineduc_reference"], "#ff4fd8", "#10121d"],
-      "circle-stroke-width": ["case", ["==", ["get", "coordinate_source_kind"], "official_mineduc_reference"], 3, 2]
+      "circle-radius": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        9,
+        ["case", ["==", ["get", "role"], "closure"], 7.5, 6.5],
+        14,
+        ["case", ["==", ["get", "role"], "closure"], 11.5, 10]
+      ],
+      "circle-color": buildSchoolPointColorExpression(initialPalette),
+      "circle-stroke-color": buildSchoolPointStrokeExpression(initialPalette),
+      "circle-stroke-width": [
+        "case",
+        ["==", ["get", "coordinate_source_kind"], "official_mineduc_reference"],
+        3.2,
+        ["==", ["get", "role"], "closure"],
+        2.6,
+        2.0
+      ]
     }
   });
   map.addLayer({
@@ -324,12 +518,16 @@ async function init(host: HTMLElement): Promise<void> {
     layout: {
       "text-field": ["case", ["==", ["get", "coordinate_source_kind"], "official_mineduc_reference"], "M", ["==", ["get", "role"], "closure"], "C", ["==", ["get", "role"], "receiver"], "R", lang === "es" ? "A" : "O"],
       "text-font": ["Noto Sans Regular"],
-      "text-size": 11,
+      "text-size": 12,
       "text-offset": [0, 1.55],
       "text-anchor": "top",
       "text-allow-overlap": true
     },
-    paint: { "text-color": "#172033", "text-halo-color": "#ffffff", "text-halo-width": 1.5 }
+    paint: {
+      "text-color": initialPalette.schoolLabelText,
+      "text-halo-color": initialPalette.schoolLabelHalo,
+      "text-halo-width": 2
+    }
   });
   if (map.getSource("protomaps") && !map.getLayer("roads-name-post2")) {
     map.addLayer({
@@ -347,9 +545,30 @@ async function init(host: HTMLElement): Promise<void> {
         "text-max-angle": 35,
         "text-padding": 10
       },
-      paint: { "text-color": "#526078", "text-halo-color": "#ffffff", "text-halo-width": 1.5 }
+      paint: {
+        "text-color": initialPalette.roadLabelText,
+        "text-halo-color": initialPalette.roadLabelHalo,
+        "text-halo-width": 1.5
+      }
     });
   }
+  applyMapTheme(map, isDarkTheme());
+  const themeObserver = new MutationObserver(() => {
+    applyMapTheme(map, isDarkTheme());
+  });
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"]
+  });
+  const colorSchemeMedia = typeof window.matchMedia === "function"
+    ? window.matchMedia("(prefers-color-scheme: dark)")
+    : null;
+  const onColorSchemeChange = () => applyMapTheme(map, isDarkTheme());
+  colorSchemeMedia?.addEventListener?.("change", onColorSchemeChange);
+  map.once("remove", () => {
+    themeObserver.disconnect();
+    colorSchemeMedia?.removeEventListener?.("change", onColorSchemeChange);
+  });
 
   map.on("click", "case-school-points", (event) => {
     const props = event.features?.[0]?.properties as Point | undefined;

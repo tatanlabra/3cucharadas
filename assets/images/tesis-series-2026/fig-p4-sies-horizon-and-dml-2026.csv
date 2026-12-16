@@ -1,0 +1,11 @@
+panel,label_es,label_en,estimate_pp,se_pp,ci95_low_pp,ci95_high_pp,n_treated,inference,wcb_p
+sies_comparison,Acceso 1 año · 2016–25 (3 motores idénticos),1-yr access · 2016–25 (3 engines identical),-5.452,2.213,-9.789,-1.114,35,CRV1_analytical_CI95,0.0215
+sies_comparison,Acceso 1 año · 2016–24 (muestra común 29 D2),1-yr access · 2016–24 (common sample 29 D2),-3.883,2.203,-8.2,0.434,29,CRV1_analytical_CI95,0.0885
+sies_comparison,"Ventana 2 años · 2016–24 (estándar, 29 D2)","2-yr window · 2016–24 (standard, 29 D2)",-2.748,2.046,-6.757,1.261,29,CRV1_analytical_CI95,0.2115
+sies_comparison,DiD intra-liceo (G vs G−5),Within-school DiD (G vs G−5),-3.026,2.393,-7.716,1.663,32,CRV1_analytical_CI95,0.218
+sies_comparison,Sun-Abraham intra-liceo g = 0,Within-school Sun-Abraham g = 0,-1.292,2.441,-6.076,3.492,35,CRV1_analytical_CI95,
+sies_comparison,DML PLR ponderado (diagnóstico),Weighted DML PLR (diagnostic),-1.557,1.613,-4.719,1.606,35,CRV1_analytical_CI95,
+dml_ess_treated,Liceos D2 brutos (tratados),Raw D2 treated schools,35,,,,35,count,
+dml_ess_treated,Clústeres efectivos G_eff (tratados),Effective treated clusters G_eff,19.53,,,,35,kish_enrollment_ess,
+dml_ess_treated,Kish ESS ATE tratados (HGB),Kish ESS ATE treated (HGB),13.98,,,,35,kish_ipw_ate,
+dml_ess_controls,"Kish ESS ATT controles (HGB, de ~27.700 liceo-cohortes)","Kish ESS ATT controls (HGB, of ~27,700 school-cohorts)",1.37,,,,27731,kish_ipw_att,

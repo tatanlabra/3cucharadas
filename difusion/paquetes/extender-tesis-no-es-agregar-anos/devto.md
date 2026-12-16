@@ -23,7 +23,7 @@ In raw administrative directories, **900** transitions into closed status (code 
 
 ## 2. Small-School Missingness and Morris (1983) Parametric Empirical Bayes Shrinkage
 
-Across **665** active closures with three complete prior years, median enrolment contracts from **28 → 23 → 1** student before closure (**44 → 34 → 0** in `D1`, **39 → 31 → 0** in conservative `D2`, and **36 → 27 → 0** in clean `D2`). Because exiting schools are tiny, test-score coverage is sparse: only **76** closures (**11.1%** of **684**) have three complete years of `SIMCE` (medians **−0.232 → −0.235 → −0.083** SD) and **188** have `IVE-SINAE` (**0.882 → 0.910 → 0.946**).
+Across **665** active closures with three complete prior years, median enrolment contracts from **28 → 23 → 1** student before closure (**−37.5%** cumulatively over three years in D2 schools, with **−28.0%** in the final active year). Because exiting schools are tiny, test-score coverage is sparse: only **76** closures (**11.1%** of **684**) have three complete years of `SIMCE` (medians **−0.232 → −0.235 → −0.083** SD) and **188** have `IVE-SINAE` (**0.882 → 0.910 → 0.946**).
 
 Among the **330** strict closures, only **97** have `SIMCE` and **46** have university admissions (`PSU/PDT/PAES`). Requiring exact 6-way commune matching (year, commune, segment, sector, rurality, and size band) discards **76** of **97** `SIMCE` closures and **38** of **46** admissions closures, leaving just **21** (**+0.029** SD, 95% CI **[−0.095, +0.158]**; **17** under `D2` at **+0.017** SD) and **8** (**−0.001** SD; **5** under `D2` at **−0.057** SD, below the minimum threshold of **10** closures).
 
@@ -31,7 +31,7 @@ To recover common support without ignoring small-sample noise, I relaxed commune
 - **`SIMCE` extended support:** Recovers **95 of 97** closures (**97.9%**), yielding **+0.0061** SD (95% CI **[−0.1467, +0.1715]**, vs. **−0.0751** SD unshrunken).
 - **Admissions extended support:** Recovers **44 of 46** closures (**95.7%**), yielding **−0.0420** SD (95% CI **[−0.1352, +0.0616]**, vs. **−0.0987** SD unshrunken).
 
-I gained support (**97.9%** and **95.7%**), not precision: both intervals cross zero (**−0.15** to **+0.17** SD in `SIMCE`), and because the shrinkage weights larger, less noisy closures more heavily, the sign flip from the unshrunken gap is partly a reweighting, not just less noise. Meanwhile, market-level accounting decomposition shows turnover contributes **−0.000105** SD in `SIMCE` (**[−0.000346, +0.000103]**) and **+0.000113** SD in admissions (**[+0.000027, +0.000213]**).
+I gained support (**97.9%** and **95.7%**), not precision: both intervals cross zero (**[−0.1467, +0.1715]** SD in `SIMCE`), and because the shrinkage weights larger, less noisy closures more heavily, the sign flip from the unshrunken gap is partly a reweighting, not just less noise. Meanwhile, market-level accounting decomposition shows turnover contributes **−0.000105** SD in `SIMCE` (**[−0.000346, +0.000103]**) and **+0.000113** SD in admissions (**[+0.000027, +0.000213]**).
 
 ---
 

@@ -29,6 +29,10 @@ module DiffusionCoherence
       ref: "tesis-post1-anexo-metodologico",
       paths: { "es" => "_pages/tesis-post1-anexo-metodologico.md", "en" => "_pages/tesis-post1-anexo-metodologico-en.md" }
     },
+    "extender-tesis-no-es-agregar-anos" => {
+      ref: "tesis-post2-anexo-metodologico",
+      paths: { "es" => "_pages/tesis-post2-anexo-metodologico.md", "en" => "_pages/tesis-post2-anexo-metodologico-en.md" }
+    },
     "costos-cierre-escolar-trayectorias" => {
       ref: "tesis-post3-anexo-metodologico",
       paths: { "es" => "_pages/tesis-post3-anexo-metodologico.md", "en" => "_pages/tesis-post3-anexo-metodologico-en.md" }

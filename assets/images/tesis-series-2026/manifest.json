@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "family": "tesis-series-2026",
+  "description": "2026 econometric series figures for Thesis Series Parts II-IV",
+  "files": [
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-en-dark-desktop.png",
+      "bytes": 200942,
+      "sha256": "30ca674084605bc90e3af83ea67d552b1634dd601475b81f9c180af3e83de0f4"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-en-dark-desktop.svg",
+      "bytes": 116206,
+      "sha256": "0d5995fa757ec9fb556877ce5e058207a05b4d08faf01e91fda29e40ddb85463"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-en-dark-mobile.svg",
+      "bytes": 116303,
+      "sha256": "fe0aae9d7bcc9ce02eb36b5c17e5a837f60c2edf3df2e49c4a0b55aae03031b0"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-en-light-desktop.png",
+      "bytes": 206388,
+      "sha256": "d2582f077f33149dd4b780b993c035b397607622f52d0985f775bc7a7cf93fe2"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-en-light-desktop.svg",
+      "bytes": 116206,
+      "sha256": "7319f6a8f9e5650d41693954af045181dca036c6a103411babb0e7e832baa111"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-en-light-mobile.svg",
+      "bytes": 116303,
+      "sha256": "9110fd787221af0542753d79dcaceb42844bc4a52a8ab24211056aa377c46f2d"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-es-dark-desktop.png",
+      "bytes": 203971,
+      "sha256": "f138f45995434cb38932f7a17b869ab2d6265495beeef0c8f4390278bf3b5453"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-es-dark-desktop.svg",
+      "bytes": 117820,
+      "sha256": "969af1186ff849f6894e19eaad71de817535ebf2e24efe517ade809fe7402911"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-es-dark-mobile.svg",
+      "bytes": 117922,
+      "sha256": "a8a1312c454f856ae9dc01843ca860447e66b4615714fafca0b1a2cf3d6f97ce"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-es-light-desktop.png",
+      "bytes": 209397,
+      "sha256": "7a52b4dcb51c51b1f8eb59e64287090ec43651cd4bc697477d51af6a125f6e22"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-es-light-desktop.svg",
+      "bytes": 117820,
+      "sha256": "35f5d59d6561145238890b12d79ab38ae150f5c79203ef5835f5900e51c75b87"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026-es-light-mobile.svg",
+      "bytes": 117922,
+      "sha256": "7628bdf429429349428404a901e79ab46ed49cfd484461c129fe9faa544ef760"
+    },
+    {
+      "path": "fig-p2-preclosure-and-staggered-2026.csv",
+      "bytes": 5185,
+      "sha256": "56a8b23b30d5fb6f185e8546c7646f88b4d4157d26c09055763c3a17695a4a63"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-en-dark-desktop.png",
+      "bytes": 159061,
+      "sha256": "b5f20177e2c85fcce29537e503dfa94dce59624ace8375006c576da05312141d"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-en-dark-desktop.svg",
+      "bytes": 126482,
+      "sha256": "7f9457aa6d48681b4ba2a9a3071fcb7f26b895c63a2b9d28c80a9552624dd2a9"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-en-dark-mobile.svg",
+      "bytes": 126551,
+      "sha256": "1450297e1bf4218b1103cfb4d4d867c7e5003a136242c83214263337e9f82323"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-en-light-desktop.png",
+      "bytes": 160515,
+      "sha256": "4e231e0b0a7f83d7509b750c67a07a17b849afe18604493e72b7033614d385f6"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-en-light-desktop.svg",
+      "bytes": 126482,
+      "sha256": "16d1aaa9cccf86ab2f8cdc5a15caaccdc37bec12650b893b7c711d386ce11932"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-en-light-mobile.svg",
+      "bytes": 126551,
+      "sha256": "37d2bf83c310856a59753a4afc5f19d2e36de28187e7fb49f351f0803cedb641"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-es-dark-desktop.png",
+      "bytes": 171774,
+      "sha256": "7bd69d21019aa087476740e173de8e81c3c7048c2731cb43682fb652504a3da0"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-es-dark-desktop.svg",
+      "bytes": 136671,
+      "sha256": "d2f3c72e656f90bb1cbe998001fbbb94fedca9fd67747c4e8417c7d2dc7bcc0e"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-es-dark-mobile.svg",
+      "bytes": 136679,
+      "sha256": "629500cae571608eaf2bbe550b51aad9bc2dff0299ff5f2b1d18192870e00ed6"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-es-light-desktop.png",
+      "bytes": 173418,
+      "sha256": "4ff7c99d56488fd7547ecf957589ea45bb5c8f3d73e40b55607f1dd7cf248dbb"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-es-light-desktop.svg",
+      "bytes": 136671,
+      "sha256": "894aad6c322a86f82d001151273154923c491e7bd2571438ea09d187bb89b078"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026-es-light-mobile.svg",
+      "bytes": 136679,
+      "sha256": "8318c079365d28a38b4920cb1db8229e82c1c55d57350f3dce34cfd46935173f"
+    },
+    {
+      "path": "fig-p3-event-study-and-triangulation-2026.csv",
+      "bytes": 1988,
+      "sha256": "e75198b6fc2d088762c3144a797c4054ec0b4ad20813c559a00f862ace40713a"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-en-dark-desktop.png",
+      "bytes": 155830,
+      "sha256": "1913fc46adcd61a8a1642dcbf1f95f12bc5f698e625820f96169cc3c7b907c58"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-en-dark-desktop.svg",
+      "bytes": 114134,
+      "sha256": "384899fe73f48fa6466eea6bcb64637c5692e1b2094728742d3e4341ade1e99b"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-en-dark-mobile.svg",
+      "bytes": 112651,
+      "sha256": "0f2260792a52855eeb676b2d32f52a06e682e9f234c4741fb29de1c54c702cef"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-en-light-desktop.png",
+      "bytes": 157888,
+      "sha256": "44f6509949a37887a5cd10d457c6a011f5ea88ce6a17bcd98f2cfb6a9e2d7d66"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-en-light-desktop.svg",
+      "bytes": 114134,
+      "sha256": "3f1564e8dafc44e2415df23f1bd98a260ca5d4095d4b1043c839006a509c6bde"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-en-light-mobile.svg",
+      "bytes": 112651,
+      "sha256": "64d50c3e99f3e1bce774b0cf3b988dddfab9ad237a0ebc360932b6dcddd5f307"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-es-dark-desktop.png",
+      "bytes": 164317,
+      "sha256": "d78e55e56895e9f5714391fb9c6ec8c3c3c5116a8ab29e1e1baece83163d0463"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-es-dark-desktop.svg",
+      "bytes": 120817,
+      "sha256": "29b83e65c1ad68d137a2538faced852bc92eaef6ab0295d51482530fe7377108"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-es-dark-mobile.svg",
+      "bytes": 119328,
+      "sha256": "2c6198cdec306c27a51b498a66f27e7d2c472e569c3cc095cce7ab4156b88b05"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-es-light-desktop.png",
+      "bytes": 166104,
+      "sha256": "8bc1a43d530972a189d9df7fb1e731b6208c9ba27b2e112ded7163af7a094237"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-es-light-desktop.svg",
+      "bytes": 120817,
+      "sha256": "c3abf81c9ade7e81ffbad9798a8caafdee37360d9938e8c5792e0cf4a2812042"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026-es-light-mobile.svg",
+      "bytes": 119328,
+      "sha256": "100204e63f654b1cf7bc51f7feb837f9b545849a471c8f6d5080868c4c155877"
+    },
+    {
+      "path": "fig-p4-sies-horizon-and-dml-2026.csv",
+      "bytes": 1462,
+      "sha256": "0545855cb7b0f789973335750fb330927d1733197ae01d397751dc4b86a165b4"
+    }
+  ]
+}

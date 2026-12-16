@@ -47,7 +47,13 @@ require "rexml/document"
 module TablaDesplazable
   CLASE = "tabla-desliza"
   CONTRATO_EXPLICITO = "explicit-v1"
-  ANEXOS_TESIS = %w[tesis-post1-anexo-metodologico tesis-post3-anexo-metodologico tesis-post4-anexo-metodologico].freeze
+  ANEXOS_TESIS = %w[
+    tesis-post1-anexo-metodologico
+    tesis-post2-anexo-metodologico
+    tesis-post3-anexo-metodologico
+    tesis-post4-anexo-metodologico
+    tesis-post5-anexo-metodologico
+  ].freeze
 
   # Una celda con mas de este numero de caracteres convierte la tabla en
   # narrativa. El umbral sale del inventario real de 62 tablas en 12 posts: las
