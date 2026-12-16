@@ -62,6 +62,15 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="en"
+  gloss_hint=true
+  lead="Piling up more notes does not make an assistant smarter; without rules, it blends private and public data or revives outdated decisions. This third part shows how `penta-agent` governs provenance, currency, and permissions."
+  c1="**Governing evidence, not just retrieving it:** distinct layers—16,955 experience points, 319 curated contexts, 796 thesis artifacts, and a private 12,072-message mail pilot—stay separated so technical access never implies permission to blend them."
+  c2="**Permissions and tests allowed to fail:** across 319 contexts and 40 queries, the best setup scores 38 complete cases, 2 partials, and zero misses; a neural reranker was rejected for latency, and the currency gate flagged 21 new documents outside the frozen snapshot."
+  c3="**A map, not a mind:** the 3D viewer reads only a sanitized snapshot (1,432 strategies and 3,949 relations) without querying private stores, and the closing stresses that retrieving files is nowhere near a digital clone."
+%}
+
 > **Status of the demo.** The viewer was regenerated on August 29, 2026 from a sanitized public projection (with the non-public bits stripped out 😀): the artifact contains no mail bodies, attachments, addresses, absolute paths, tokens, credentials, or microdata.
 {: .notice--warning}
 
@@ -69,7 +78,7 @@ ai_disclosure:
 
 In the [second part]({{ "/ia/productividad/desarrollo/multiagente-penta-agent-memoria/" | relative_url }}) I went after a bounded problem: getting `penta-agent`'s memory to retrieve evidence and to recognize when it had found none. The question in this third part is more practical, and it comes out of the system having been in use for a while: **what happens to a memory as it grows and turns blurry, or even contradictory?**
 
-An index can pile up fragments without any trouble, and there are plenty of tools that already do that well. A more useful memory, in my judgment, has to carry provenance, currency, permissions, contradictions, and deletion criteria. It also has to tell finding a source apart from using it correctly. Recent literature insists on separating RAG — retrieval-augmented generation — context management, and agent memory, because they do different jobs and call for different evaluations [^hu-2025].
+An index can pile up fragments without any trouble, and there are plenty of tools that already do that well. A more useful memory, in my judgment, has to carry {% include gloss-term.html lang="en" term="provenance" def="A verifiable record of where a piece of data came from: its source, creation date, who acted on it, and how it was transformed." example="Knowing that a summary came from an August 29 handoff rather than a fresh guess by the model." %}, currency, permissions, contradictions, and deletion criteria. It also has to tell finding a source apart from using it correctly. Recent literature insists on separating RAG — retrieval-augmented generation — context management, and agent memory, because they do different jobs and call for different evaluations [^hu-2025].
 
 What follows has three movements: what changed since part II; which experiments survived a more serious evaluation; and how to show a memory without passing it off as a mind.
 
@@ -78,7 +87,7 @@ What follows has three movements: what changed since part II; which experiments 
 
 In part II the problem was **retrieving well**: finding the relevant context and recognizing when there was not enough evidence. A useful memory does not only retrieve information; it also has to know **where it came from, whether it still holds, where it can be used, and what is allowed to be done with it**.
 
-RAG mostly solves retrieval. The memory layer adds rules for keeping, updating, relating, or discarding evidence. None of those functions amounts, on its own, to identity. To describe provenance I use concepts compatible with PROV-O — entities, activities, and agents — while currency, sensitivity, and permissions need rules of their own [^lebo-2013].
+RAG mostly solves retrieval. The memory layer adds rules for keeping, updating, relating, or discarding evidence. None of those functions amounts, on its own, to identity. To describe provenance I use concepts compatible with {% include gloss-term.html lang="en" term="PROV-O" def="A W3C open standard for documenting data lineage through three elements: entities (files), activities (processes), and agents (people or programs)." example="Recording which script turned a local log into a public summary and when that step ran." %} — entities, activities, and agents — while currency, sensitivity, and permissions need rules of their own [^lebo-2013].
 
 ### What changed since part II
 
@@ -93,7 +102,7 @@ The difference may look small, but it changes the question. Knowing **which frag
 
 ### What memory actually exists
 
-The PoC brings several layers together, but does not treat them as equivalent:
+The {% include gloss-term.html lang="en" term="PoC" def="Proof of Concept: a bounded prototype built to verify whether an architecture works in practice before adopting it in production." example="Testing currency and sanitization rules on an isolated copy before wiring them into daily work." %} brings several layers together, but does not treat them as equivalent:
 
 * **`penta-agent` experience:** 16,955 indexed points and 1,432 strategies make it possible to explore actions, corrections, and failures. Semantic closeness proves neither causality nor truth.
 * **Curated context:** 319 canonical records make it possible to retrieve *handoffs* and decisions with their provenance. The index helps to find them, but does not replace the original record.
@@ -125,7 +134,7 @@ The architecture starts from a simple separation. The **canonical record** (the 
 
 Mail, thesis material (from the master's degree), and operational memory may all be technically readable by the same system, but that does not make them interchangeable. In this PoC, only the previously curated context may feed cross-agent retrieval and the public projection. Mail stays in a private, reversible, revocable circuit; the thesis contributes authorized process metadata and nothing else.
 
-The distinction matters: **having technical access to a piece of data does not settle whether reusing it for any purpose is legitimate**. Contextual integrity theory poses exactly this problem: privacy depends not only on the data, but also on the context, the actors, and the norms that govern its circulation [^nissenbaum-2004].
+The distinction matters: **having technical access to a piece of data does not settle whether reusing it for any purpose is legitimate**. {% include gloss-term.html lang="en" term="Contextual integrity" def="A privacy framework holding that data is not public or private in the abstract, but governed by the context, actors, and norms of its flow." example="Personal email may be searched privately for deduplication, yet never exposed in a public index or mixed into external tasks." %} theory poses exactly this problem: privacy depends not only on the data, but also on the context, the actors, and the norms that govern its circulation [^nissenbaum-2004].
 
 <figure class="align-center">
 
@@ -139,7 +148,7 @@ The distinction matters: **having technical access to a piece of data does not s
 
 </figure>
 
-The thesis is a good example. What enters the public system is a [snapshot of the research index]({{ '/assets/data/memoria_gobernada/thesis-research-index-snapshot.json' | relative_url }}), not the corpus. The August 29 cut holds 796 derived textual artifacts — 316 audits, 244 reports, 133 contracts, 71 pseudocode files, and 32 inventory, replication, or documentation pieces — plus 533 links and 7 open leads. It leaves out the source documents, DTA, Parquet, PDF, images, paths, full texts, and microdata. The search is deliberately lexical: FTS5 and TF-IDF help to find artifacts, but they make no claim to understand the research.
+The thesis is a good example. What enters the public system is a [snapshot of the research index]({{ '/assets/data/memoria_gobernada/thesis-research-index-snapshot.json' | relative_url }}), not the corpus. The August 29 cut holds 796 derived textual artifacts — 316 audits, 244 reports, 133 contracts, 71 pseudocode files, and 32 inventory, replication, or documentation pieces — plus 533 links and 7 open leads. It leaves out the source documents, DTA, Parquet, PDF, images, paths, full texts, and microdata. The search is deliberately lexical: {% include gloss-term.html lang="en" term="FTS5" def="SQLite's built-in full-text search extension that indexes exact words and phrases with millisecond speed and no neural models." example="Instantly finding every report that mentions a specific contract identifier." %} and TF-IDF help to find artifacts, but they make no claim to understand the research.
 
 There is a detail more interesting than the figures. The published snapshot is still faithful to the cut it declares: its fingerprint matches the manifest of that moment. The corpus, however, kept growing and reached 817 documents, twenty-one more. Since the index was not regenerated, the currency gate is red: `check-research-index` returns `2`, because `document_count` and `source_fingerprint` no longer match the current state.
 
@@ -171,7 +180,7 @@ I tested `Qwen3-Embedding-0.6B` on an isolated copy of 319 contexts, without tou
 The best configuration got **38 complete cases, 2 partials, and no outright miss** within the top five positions. From there I tried several possible improvements:
 
 * dropping the BM25 lexical boost held the best result;
-* adding a generic instruction to the *embedding* made both retrieval and abstention worse;
+* adding a generic instruction to the *embedding* made both retrieval and {% include gloss-term.html lang="en" term="abstention" def="An AI system's ability to recognize insufficient evidence and decline to answer instead of guessing." example="Returning ‘no evidence’ for an out-of-scope query rather than surfacing a loosely related passage." %} worse;
 * `Qwen3-Reranker-0.6B` ordered the results somewhat better, but pushed response time up too far;
 * diversifying by repository and fusing rankings did not resolve the two partial cases either.
 

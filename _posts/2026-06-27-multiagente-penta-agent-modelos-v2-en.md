@@ -37,10 +37,19 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="en"
+  gloss_hint=true
+  lead="Running several AI assistants at once breaks down when each one improvises. This log shows how assigning clear roles, permissions, and records in a local setup (`penta-agent`) keeps long tasks from losing the thread."
+  c1="**Split roles to keep continuity:** one assistant executes changes (Codex), another reviews and acts as a brake (Claude), and the rest handle narrow tasks while the human keeps final approval."
+  c2="**Work rules inside the repository:** short context files, reusable procedures (skills), narrow tool bridges (MCP), and traced handoffs replace ad-hoc prompting."
+  c3="**Learning from real failures:** eight concrete mistakes are documented, along with rebuildable plain-text memory (JSONL) and a July 2026 update that eliminated silent fallbacks."
+%}
+
 This started as a practical annoyance: long tasks interrupted by quota limits, conversations that became too heavy, and reviews that required copying context across windows in clumsy and inefficient ways. To deal with that, I built a multi-agent workflow in VS Code, on Arch Linux. I first called it tri-agent; after a couple of months it became `penta-agent`, a still imperfect way of coordinating agents, roles, permissions, and traces in my own workflow.
 {: .text-justify}
 
-It is not a new idea, and it is not a promise of full autonomy. In fact, maintaining it takes work. But it is a local work contract that orders who executes, who reviews, when MCP is used, when Gemini/Antigravity enters, when Copilot remains only support, which skills are loaded, and what evidence or artifact should exist at the end.
+It is not a new idea, and it is not a promise of full autonomy. In fact, maintaining it takes work. But it is a local work contract that orders who executes, who reviews, when {% include gloss-term.html lang="en" term="MCP" def="Model Context Protocol: an open standard that connects an AI assistant to external tools or data under explicit rules." example="Claude calls Codex over MCP when it needs to run a local test inside the repository." %} is used, when Gemini/Antigravity enters, when Copilot remains only support, which {% include gloss-term.html lang="en" term="skills" def="Compact packages of instructions, boundaries, and verification checks that an assistant loads only when a task calls for them." example="A publishing skill specifies which front-matter fields to check and how to validate a site build." %} are loaded, and what evidence or artifact should exist at the end.
 {: .text-justify}
 
 I am writing from my own cases: memos, regulatory review, spreadsheets, statistical models, scripts for a home server, system timers, self-hosted cloud, router security, backups, this blog, and everyday maintenance. In those cases, having some agentic governance has helped me. Maybe it is also a false sense of digital sovereignty. I am not immune to that.
@@ -66,7 +75,7 @@ My first mistake was treating each model or agent as a symmetric second opinion.
 The fix was more boring and more useful: separate roles. Not because it is the right way for everyone, but because in my workflow it lowers the cost of returning to a task without having to recap everything from scratch.
 {: .text-justify}
 
-I read provider convergence from there. Codex documents configuration, sandboxing, permissions, MCP, `AGENTS.md`, skills, and subagents; GitHub Copilot supports repository instructions; Gemini Code Assist describes an agent mode with tools, MCP, and approval of changes; and Claude Code exposes hooks such as `PreToolUse`, `PostToolUse`, and `SessionStart`.[^openai-config][^github-instructions][^gemini-agent][^claude-hooks]
+I read provider convergence from there. Codex documents configuration, {% include gloss-term.html lang="en" term="sandboxing" def="Running a program or agent inside an isolated boundary with restricted access to files, networks, and credentials to contain mistakes." example="An agent can read and test code in a temporary directory without touching private keys on the host." %}, permissions, MCP, `AGENTS.md`, skills, and subagents; GitHub Copilot supports repository instructions; Gemini Code Assist describes an agent mode with tools, MCP, and approval of changes; and Claude Code exposes {% include gloss-term.html lang="en" term="hooks" def="Automatic checkpoints that run a script or check right before or after an agent takes an action." example="A pre-tool hook inspects whether a shell command is destructive before allowing it to run." %} such as `PreToolUse`, `PostToolUse`, and `SessionStart`.[^openai-config][^github-instructions][^gemini-agent][^claude-hooks]
 {: .text-justify}
 
 {: .table-caption}
@@ -101,7 +110,7 @@ planning:
       canary: copilot
 ```
 
-The key detail is `mcp_policy.mode: conditional`. Not everything goes through MCP. Not everything deserves a handoff. Not everything deserves a second provider. After some iterations, I made evaluation proactive, as with skills, but invocation still needs a signal. Early on, skills were not activated when I wanted them to be, and handoffs were scarce.
+The key detail is `mcp_policy.mode: conditional`. Not everything goes through MCP. Not everything deserves a {% include gloss-term.html lang="en" term="handoff" def="A structured transfer of a task from one agent to another with a concise summary of what was done, ruled out, and left to verify." example="Codex passes a short brief to Claude to audit risks without dumping the entire prior transcript." %}. Not everything deserves a second provider. After some iterations, I made evaluation proactive, as with skills, but invocation still needs a signal. Early on, skills were not activated when I wanted them to be, and handoffs were scarce.
 {: .text-justify}
 
 ---
@@ -242,7 +251,7 @@ My own error list is more useful than a list of tools. I hope this post reads mo
 | Vector memory as source of truth | Drift risk from dimensions or derived indexes | JSONL as source; Qdrant/FastEmbed as rebuildable indexes |
 | Copilot as a strong second provider | It did not always add independent judgment | Use it as canary/support, not as arbiter |
 
-Memory deserves a paragraph. In `penta-agent`, operational memory lives in append-only files such as `experience-events.jsonl`, `experience-lessons.yaml`, and `interaction-metrics.jsonl`. Qdrant and FastEmbed help retrieve experiences, but they are derivatives. If embeddings change or a dimension mismatch appears, the index is rebuilt from JSONL. After fighting that kind of drift, I do not want the source of truth to be fragile.
+Memory deserves a paragraph. In `penta-agent`, operational memory lives in append-only files such as `experience-events.jsonl`, `experience-lessons.yaml`, and `interaction-metrics.jsonl`. Qdrant and FastEmbed help retrieve experiences, but they are derivatives. If {% include gloss-term.html lang="en" term="embeddings" def="Numeric coordinate representations of text that make it possible to measure closeness in meaning across differently worded passages." example="Even if a note says ‘boot failure’ and a query says ‘startup freeze,’ their embeddings land close together." %} change or a dimension mismatch appears, the index is rebuilt from JSONL. After fighting that kind of drift, I do not want the source of truth to be fragile.
 {: .text-justify}
 
 The LiteLLM sidecar follows the same philosophy. It is useful for cheap, narrow delegation to aliases such as `cheap`, `cheap-code`, or `cheap-reasoner`, but not for architecture, security, or final decisions. The real provider smoke test matters more than a healthy container. If DeepSeek returns `Insufficient Balance`, the system is not ready; we have only learned that Docker can turn on a light.

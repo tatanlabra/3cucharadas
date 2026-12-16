@@ -62,9 +62,18 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="en"
+  gloss_hint=true
+  lead="Chile's national CASEN 2024 average hides wide regional gaps—such as 13.0% extreme poverty in La Araucanía versus 4.2% in Magallanes—so designing social policy from a single country mean risks misallocating public resources."
+  c1="**Sampling design and expansion:** weighting 20.13 million people with `expr` and complex-design intervals matches official BIDAT tables within less than 3×10⁻⁶ pp."
+  c2="**Reproducible Julia pipeline:** the workflow computes 95% confidence intervals via Taylor linearization and allocates exactly 100 cells per waffle chart with the largest-remainder method."
+  c3="**Robust regional gaps:** completed higher education (14.5 pp), FONASA (15.2 pp), Isapre (16.3 pp), non-poverty (18.6 pp), and extreme poverty (8.8 pp) all show statistically significant gaps with non-overlapping intervals."
+%}
+
 In Chile, **La Araucanía records 13.0% extreme poverty; Magallanes, 4.2%**. That is 8.8 percentage points of difference — and if a public agency at the central or local level (regional governments / municipalities) designs its intervention using only the national average (6.9%), or disregarding regional differences, it could get the allocation of resources or the distribution of its components wrong.
 
-This post documents a reproducible analysis of CASEN 2024 in [Julia](https://julialang.org), with cross-validation of official public figures against BIDAT and good traceability of the flow in the repo.
+This post documents a reproducible analysis of {% include gloss-term.html lang="en" term="CASEN" def="Chile's National Socioeconomic Characterization Survey, run by the Ministry of Social Development and Family to measure poverty, income, education, health, and housing across households." example="It enables comparing extreme poverty between La Araucanía and Magallanes under one official methodology." %} 2024 in [Julia](https://julialang.org), with cross-validation of official public figures against BIDAT and good traceability of the flow in the repo.
 
 **Three findings to start with — statistically robust:**
 
@@ -72,7 +81,7 @@ This post documents a reproducible analysis of CASEN 2024 in [Julia](https://jul
 - **FONASA coverage**: La Araucanía 91.1% [90.2%, 92.0%] versus Metropolitana 75.9% [75.0%, 76.7%] — a gap of **15.2 pp with non-overlapping CIs**.
 - **Completed higher education**: Metropolitana 34.9% [34.0%, 35.7%] versus Maule 20.4% [19.2%, 21.6%] — a gap of **14.5 pp with non-overlapping CIs**.
 
-The CIs are 95% and were computed by **Taylor linearization** ([wiki](https://en.wikipedia.org/wiki/Linearization)) for CASEN's complex sampling design (stratified two-stage, `expr` weights). That the CIs do not overlap implies these regional differences are statistically significant at the conventional level.
+The CIs are 95% and were computed by **Taylor linearization** ([wiki](https://en.wikipedia.org/wiki/Linearization)) for CASEN's {% include gloss-term.html lang="en" term="complex sampling design" def="A survey selection scheme that groups the territory into strata and clusters with unequal selection probabilities rather than drawing individuals completely at random." example="In CASEN, geographic clusters are sampled before households, so valid margins of error require design-aware formulas." %} (stratified two-stage, `expr` weights). That the CIs do not overlap implies these regional differences are statistically significant at the conventional level.
 
 ---
 
@@ -158,7 +167,7 @@ The pipeline runs end to end with `julia --project=. scripts/run_all.jl` (the or
 
 ### Taylor linearization: SE and CI of the complex design
 
-A Taylor estimator was implemented for proportions in domains (regions). The linearized variable for the proportion $\hat{p}_d$ in domain $d$ is:
+A {% include gloss-term.html lang="en" term="Taylor estimator" def="A statistical approximation that computes margins of error for means and proportions in complex surveys while respecting strata, primary sampling units, and expansion weights." example="It prevents understating sampling error in smaller regions, where simple random-sample formulas would look overly precise." %} was implemented for proportions in domains (regions). The linearized variable for the proportion $\hat{p}_d$ in domain $d$ is:
 
 $$z_j = \frac{1(j \in d)\,(1(\text{cat}_j = C) - \hat{p}_d)}{\hat{N}_d}$$
 
@@ -181,7 +190,7 @@ All PSUs of the design are used (including those outside the domain, with $z_j =
 
 ### Largest remainder: why it matters in a waffle chart
 
-A 100-cell waffle chart requires the proportions to add up to exactly 100 whole cells. Direct rounding introduces accumulated errors that make the sum 99 or 101. This flow uses the **largest remainder** algorithm, which guarantees the exact sum by introducing a slight imprecision for the sake of the visualization (take it as a purely visual nicety):
+A 100-cell {% include gloss-term.html lang="en" term="waffle chart" def="A 10×10 grid chart where each square represents 1% of the total, making proportions easy to read and compare at a glance." example="Coloring 7 squares out of 100 immediately shows a 7% extreme poverty share in the population." %} requires the proportions to add up to exactly 100 whole cells. Direct rounding introduces accumulated errors that make the sum 99 or 101. This flow uses the **largest remainder** algorithm, which guarantees the exact sum by introducing a slight imprecision for the sake of the visualization (take it as a purely visual nicety):
 
 ```julia
 """
@@ -220,7 +229,7 @@ The flow generates plenty of artifacts (CSV tables, PNG charts, audit logs for e
 
 ### National composition (Charts 1–3)
 
-Each waffle represents 100 cells allocated by largest remainder over the weighted proportions.
+Each waffle represents 100 cells allocated by largest remainder over the {% include gloss-term.html lang="en" term="weighted proportions" def="Percentages in which each surveyed person counts according to their expansion factor—that is, how many people in the full population they represent." example="If a surveyed household carries an expr weight of 400, its answer counts as 400 people in the regional total." %}.
 
 {% include gallery id="gallery_nacional" layout="third" caption="**Charts 1–3** — National composition: education (population ≥18 years), health and poverty (total population). Source: CASEN 2024, own elaboration in Julia. Values are validated against BIDAT. Click to enlarge." %}
 
@@ -249,7 +258,7 @@ In every case the CIs do not overlap: the gaps are statistically significant at 
 
 ## Closing: three questions for those who use the survey
 
-If you use CASEN 2024 for territorial characterization or other uses where regional-level variables matter, think twice before using a point estimate (without its confidence interval):
+If you use CASEN 2024 for territorial characterization or other uses where regional-level variables matter, think twice before using a point estimate (without its {% include gloss-term.html lang="en" term="confidence interval" def="A range around a survey estimate that quantifies sampling uncertainty and shows how precisely the underlying population figure is known." example="Reporting 13.0% with a 95% CI from 11.8% to 14.1% signals that the true rate likely falls inside that band." %}):
 
 1. **Are your results validated against BIDAT and do they carry design-based CIs?** A difference greater than 1×10⁻⁵ pp from the official tables is not technical: it is a process issue. And without complex-design CIs, an 8 pp gap can look like evidence when it is noise in small regions.
 2. **Are you using the correct expansion factor?** `expr` applies to national and regional domains; having `expc` does not guarantee commune representativeness. The factors are not interchangeable, and the domain and scope of inference must be stated.

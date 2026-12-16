@@ -51,11 +51,23 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="en"
+  gloss_hint=true
+  lead="Across 380 experimental runs (plus a 76-day live-use postscript), routing coding agents to Nushell improved accuracy on a few task families, added latency and tokens, and made no accuracy difference in a real aggregate case."
+  c1_label="What was tested"
+  c1="Using Nushell as a selective route alongside `zsh` through a *skill* and the `nu-query` wrapper, rather than replacing the default shell."
+  c2_label="What it measured"
+  c2="Nushell was slower on all 200 pipeline runs, raised accuracy on the tuned corpus (30/30 vs. 23/30) at higher time and token cost, and tied on the real thesis case (5/5 per arm)."
+  c3_label="When to use it"
+  c3="Only for compact system-table queries where preventing silent text-parsing bugs matters; after 76 days and 40,172 live commands, `python3 -c` handled most everyday joins and `nu --mcp` was ruled out."
+%}
+
 ## Prelude — Does structure actually help?
 
 In late August 2026, I heard Lorenzo Carbonell of [atareao.es](https://atareao.es/) discuss Nushell and its advantage when working with structured data. One question stayed with me: **could that structure genuinely improve my workflow?**
 
-The Unix shell works well, but many of its pipelines depend on text, column positions, and options whose behaviour can differ across implementations.[^greenberg-2020] Nushell takes a different approach: it preserves tables and typed values—dates, numbers, or file sizes, for example—throughout the pipeline.[^nushell]
+The Unix shell works well, but many of its pipelines depend on text, column positions, and options whose behaviour can differ across implementations.[^greenberg-2020] Nushell takes a different approach: it preserves tables and {% include gloss-term.html lang="en" term="typed values" def="data that keep their exact type (number, date, file size, or boolean) across every pipeline step instead of turning into plain text that must be parsed again." example="sorting 2 MB and 500 KB as actual sizes prevents the string “500 KB” from mistakenly sorting ahead of “2 MB”." %}—dates, numbers, or file sizes, for example—throughout the pipeline.[^nushell]
 
 I did not want to replace `zsh`. I used Nushell as a selective route instead, then tested the decision against three possible outcomes:
 
@@ -99,7 +111,7 @@ Before comparing results, it helps to locate the shell families. Sharing the wor
 
 The practical rule is simple: **if Nushell merely runs, inside another shell, a command that already works well, it is unnecessary**.
 
-The integration consists of a *skill*, narrow activation rules, and a small wrapper named `nu-query`, which returns JSON, enforces a timeout, and states whether it truncated rows. I did not add it to the auto-approved permission list: `nu -c` can modify the system.
+The integration consists of a *skill*, narrow activation rules, and a small wrapper named `nu-query`, which returns {% include gloss-term.html lang="en" term="JSON" def="a lightweight structured text format (JavaScript Object Notation) of key-value pairs and lists that lets programs exchange data without ambiguous column parsing." example="a wrapper can return matching files alongside a boolean field stating whether the list was truncated." %}, enforces a timeout, and states whether it truncated rows. I did not add it to the auto-approved permission list: `nu -c` can modify the system.
 
 The failures that surfaced before measurement were more useful than any benchmark. In the tested environment, `ls **/*` omitted hidden paths, Claude Code substituted some commands with different implementations, and localised output made parsing harder. In that tree, `ls **/*` found roughly 46,400 files while `ls -a **/*` found about 127,900: omitting `-a` excluded close to 64%. This is not a general property of Nushell; it is a dated warning about a silent failure observed in that environment.
 
@@ -155,7 +167,7 @@ The exact Clopper–Pearson interval (a range compatible with a binomial proport
 
 The task that separated the arms most strongly asked for the three files larger than 1 MB modified during the previous 30 days. Without the *skill*, the agent succeeded 3/10 times; with it, 10/10. The recurring failure used `fd -I`: that option ignores exclusion rules, but does not include hidden files on its own; that requires `-H -I` or `-u`.[^fd]
 
-The transcript also exposed a `stdin` (standard input) trap. Bash piped into `nu -c`, which returned `null` with exit code 0, and the agent entered a 77-second search. The documentation requires `--stdin` for that route.[^nushell-stdin] After the correction, that case fell from 70,901 to 7,852 ms and from 3,287 to 303 tokens. This is a causal observation for that task, not a general estimator.
+The transcript also exposed a `stdin` (standard input) trap. Bash piped into `nu -c`, which returned `null` with {% include gloss-term.html lang="en" term="exit code 0" def="the numeric status a program returns to the operating system to signal normal completion; any non-zero code indicates an error." example="when a pipeline silently drops input yet returns exit code 0, an agent assumes the command succeeded and wastes turns looking elsewhere." %}, and the agent entered a 77-second search. The documentation requires `--stdin` for that route.[^nushell-stdin] After the correction, that case fell from 70,901 to 7,852 ms and from 3,287 to 303 tokens. This is a causal observation for that task, not a general estimator.
 
 ---
 
@@ -209,7 +221,7 @@ This is the rule I kept after measuring:
 
 I do not want to make it my primary shell or tell the agent to use it “whenever possible.” The objective is the opposite: **it should be able to justify both entering and avoiding that route**.
 
-I also see no reason yet to turn this route into an MCP server. A query would merit promotion to a dedicated tool if it recurred, had a stable interface, accepted typed parameters, could be reused across agents, and measurably improved safety or observability. These cases do not yet meet all those conditions.
+I also see no reason yet to turn this route into an {% include gloss-term.html lang="en" term="MCP server" def="a local process that exposes tools and schemas over the Model Context Protocol so AI agents can call them through a standard interface." example="keeping a dedicated nu --mcp server running adds a fixed context-window overhead just to advertise its tool definitions." %}. A query would merit promotion to a dedicated tool if it recurred, had a stable interface, accepted typed parameters, could be reused across agents, and measurably improved safety or observability. These cases do not yet meet all those conditions.
 
 ## Closing — A shell is not a religion
 

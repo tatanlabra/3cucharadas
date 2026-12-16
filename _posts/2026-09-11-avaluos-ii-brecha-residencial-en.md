@@ -40,6 +40,15 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="en"
+  gloss_hint=true
+  lead="Counting more dwellings in the 2024 Census than residential SII property records **does not prove omissions or unpaid tax**: part reflects mixed-use records (76,493), informal settlements, and shared sites. Setting review priorities requires crossing **the remaining gap with registered assessed values**."
+  c1="**Measure before assuming omission:** expanding the SII filter to residential buildings inside non-residential records adds 76,493 records; subtracting informal-settlement households with data cuts the sum of positive commune gaps by 4.52% (59.4% in Alto Hospicio; 2.2% in Puerto Montt)."
+  c2="**Where values matter in pesos:** 15 communes combine a positive residual with a median assessment above the CLP 60.03 million exemption threshold. Under hypothetical scenarios, Lo Barnechea (2,300 units) outweighs Iquique (18,949) in modelled tax because its assessments are far higher."
+  c3="**Verify at property level:** turning a commune-level signal into an established liability requires identifying each building, its record, dates, and exemptions—separating coverage, valuation, and collection."
+%}
+
 In the [first property-assessment post]({{ '/datos/python/territorio/avaluo-vulnerabilidad-unidad-vecinal/' | relative_url }}), changing the denominator changed the map. Now I am interested in a question that comes before calculating tax: **if the Census counts more dwellings than the SII's residential cadastral records, where should a review begin?**
 
 A persistent discrepancy in communes whose registered properties have high assessed values may justify a tax-oriented review, under the assumption that any omitted properties would be comparable to them. If a review found such properties, the next step would be to establish whether registering them or updating their assessments creates a tax liability.
@@ -51,7 +60,7 @@ I examine that difference alongside residential uses recorded within properties 
 
 ## First spoonful: measure the difference without treating it as an omission
 
-I compare **all private dwellings in the 2024 Census**, occupied and vacant, with **residential cadastral records—property-use code H—for the first half of 2026**. The first count concerns dwellings; the second concerns properties registered for tax purposes. SII is Chile's tax authority, and a commune is a local administrative area.
+I compare **all private dwellings in the 2024 Census**, occupied and vacant, with {% include gloss-term.html lang="en" term="residential cadastral records—property-use code H—" def="Tax-register identifiers assigned by Chile's SII to properties whose primary recorded use is housing; a single record can cover multiple dwellings or differ from a census dwelling count." example="A plot with two separate houses often appears as one residential record in the SII cadastre, yet as two private dwellings in the Census." %} for the first half of 2026. The first count concerns dwellings; the second concerns properties registered for tax purposes. SII is Chile's tax authority, and a commune is a local administrative area.
 
 There is no one-to-one correspondence. A property may contain several dwellings, and a dwelling may be on an agricultural property excluded by the residential filter. The dates also differ. Dwellings minus records is therefore a **difference between counts**, not a count of "dwellings without a cadastral record."
 
@@ -85,7 +94,7 @@ In Alto Hospicio, the initial difference is **15,368**. Subtracting the **9,136*
 | Valparaíso | 32,533 | 2,572 | 29,961 | 7.9% |
 | Puerto Montt | 29,036 | 632 | 28,404 | 2.2% |
 
-This deduction is a sensitivity test, not an established explanation. It assumes one unit of the difference per informal-settlement household; it lacks the direct evidence of group membership and non-overlap that supports joining two groups of records within the same SII file. Several households may share a dwelling, the land may have a parent property record, and dates may differ. The layer also contains **222 polygons without a count**: missing data do not mean an absence of households. The interpretation of its `HOGARESCEN` field is detailed in the methodological notes.
+This deduction is a {% include gloss-term.html lang="en" term="sensitivity test" def="An exercise that changes an explicit assumption to see how much results move, without claiming that the assumption holds literally on the ground." example="Subtracting one gap unit per informal-settlement household shows that Alto Hospicio shifts sharply (59.4%) while Puerto Montt barely moves (2.2%)." %}, not an established explanation. It assumes one unit of the difference per informal-settlement household; it lacks the direct evidence of group membership and non-overlap that supports joining two groups of records within the same SII file. Several households may share a dwelling, the land may have a {% include gloss-term.html lang="en" term="parent property record" def="A single master cadastral record covering an entire parcel or development before it is subdivided into individual records for each house or apartment." example="A new housing complex may already contain dozens of occupied homes while still listed under one parent record in the tax cadastre." %}, and dates may differ. The layer also contains **222 polygons without a count**: missing data do not mean an absence of households. The interpretation of its `HOGARESCEN` field is detailed in the methodological notes.
 
 The deduction does not represent a tax exemption either: it is an analytical assumption. The SII provides for the assessment of buildings whose legal status has not been regularised[^sii2026]; each property's circumstances must be checked.
 
@@ -155,13 +164,13 @@ In a purely hypothetical example, if a share $$p_v$$ of **dwellings** belonged t
 
 ## Second spoonful: distinguish a large gap from a review with tax implications
 
-The size of the difference alone does not establish its potential tax significance. The fifteen communes, assessed values and tax scenarios in this spoonful use the bars' reference population: primary-H records in the July mirror, not the new union from the direct download. For context, I examine the assessed values of those **residential properties that are already registered**: their mean, median and the share above the general exemption threshold.
+The size of the difference alone does not establish its potential tax significance. The fifteen communes, assessed values and tax scenarios in this spoonful use the bars' reference population: primary-H records in the July mirror, not the new union from the direct download. For context, I examine the assessed values of those **residential properties that are already registered**: their mean, median and the share above the {% include gloss-term.html lang="en" term="general exemption threshold" def="The assessed-value floor below which a residential property owes no general property tax; only the portion above that threshold is taxed." example="With a CLP 60.03 million threshold, a home assessed at CLP 65 million is taxed only on the CLP 4.97 million above that floor." %}.
 
 In the first half of 2026, that threshold was **60,030,710 Chilean pesos**, according to the SII's official example[^sii2026]. I compare each assessed value with the threshold for the same period. Exceeding it is not enough to establish an enforceable property-tax liability: applicable benefits and exemptions must also be checked.
 
 A property's assessed value for tax purposes is not its sale price[^sii2026]. It takes account of both the land and the building and their characteristics. Therefore, **acceptable materials do not imply a high assessed value**: a dwelling with good construction materials on less valuable land may fall below the exemption threshold, while a more modest one on expensive land may exceed it. The SII explains the components of this valuation in its guide to assessed values[^sii2026].
 
-A few very high values can raise the mean. The median shows the centre of the distribution, while the share above the threshold indicates how widespread that condition is. These are complementary summaries of the same properties, not independent evidence of omission.
+A few very high values can raise the mean. The {% include gloss-term.html lang="en" term="median" def="The middle value that leaves half of properties below and half above; unlike the mean (average), it is not pulled upward by a small number of very high-value properties." example="In Iquique the median barely clears the exemption threshold (CLP 60.24 million), whereas the mean rises to CLP 73.84 million due to high-end assessments." %} shows the centre of the distribution, while the share above the threshold indicates how widespread that condition is. These are complementary summaries of the same properties, not independent evidence of omission.
 
 ### An explicit filter: a positive residual and a median above the exemption threshold
 
@@ -244,7 +253,7 @@ The scenarios above give the assumption a scale, but quantifying liabilities tha
 
 The SII cadastral dictionary[^siisf] defines the available half-yearly field as a contribution **including refuse charges**. It is not used as net tax. The official commune-level tables reviewed distinguish components but include other non-agricultural uses: **dividing that total by residential records would produce an average drawn from incompatible populations**. The [source audit](/catastro_sii_brecha/data/fiscal-gap/source-audit.json) retains this limitation; the rule-based calculation neither reconciles nor removes it.
 
-Determining a tax liability, issuing a tax bill and collecting payment are different stages. The SII determines assessed values and issues property-tax bills; the General Treasury of the Republic collects payment[^tgrsf]. Distribution through the Municipal Common Fund[^sii2026] also means that tax associated with a commune cannot be equated with revenue retained entirely by its municipality.
+Determining a tax liability, issuing a tax bill and collecting payment are different stages. The SII determines assessed values and issues property-tax bills; the General Treasury of the Republic collects payment[^tgrsf]. Distribution through the {% include gloss-term.html lang="en" term="Municipal Common Fund" def="Chile's inter-municipal equalisation pool (Fondo Común Municipal) that collects a large share of property-tax revenue from wealthier communes and redistributes it to lower-revenue municipalities." example="An extra peso of property tax billed in one commune does not automatically stay in full inside that municipality's budget." %}[^sii2026] also means that tax associated with a commune cannot be equated with revenue retained entirely by its municipality.
 
 The guide by Grote and Wen (2024[^grote2024], pp. 16–18) helps organise the problem: it distinguishes coverage, valuation and collection, and proposes cross-checking maps, field observations and records. It informs the design of a verification exercise; it does not supply a revenue coefficient that can be transferred to these communes.
 

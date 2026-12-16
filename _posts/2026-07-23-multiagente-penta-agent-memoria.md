@@ -55,6 +55,15 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="es"
+  gloss_hint=true
+  lead="Guardar apuntes no sirve si los asistentes no encuentran el dato correcto o inventan cuando falta información. Esta segunda parte convierte la memoria compartida de `penta-agent` en un buscador trazable, medido y reconstruible."
+  c1="**Buscar por significado y por palabra exacta:** se combinan cinco señales —vectores densos (`bge-m3` en Qdrant), texto exacto en archivos locales (JSONL), BM25, recencia y ciclo de vida— manteniendo los archivos locales como fuente de verdad."
+  c2="**Medir con preguntas exigentes:** sobre 40 consultas (32 con respuesta y 8 sin respuesta en el corpus), el buscador logra 0,9896 de recuperación (`Recall@5`), 0,9479 en orden (`MRR`) y 8/8 rechazos de negativos; sin Qdrant el recall baja a 0,8177."
+  c3="**Límites explícitos:** una prueba semanal vigila retrocesos, pero traer el documento correcto aún no demuestra que la respuesta final sea fiel ni resuelve vigencia entre versiones."
+%}
+
 En el [primer post](/ia/productividad/desarrollo/multiagente-penta-agent-modelos/) conté cómo ordené mi sistema multiagente local, `penta-agent`: Codex ejecuta, Claude revisa, otros agentes entran de manera acotada y el humano conserva el cierre. También dejé planteado que la memoria operativa no debía depender de una conversación aislada ni confundirse con el índice vectorial.
 {: .text-justify}
 
@@ -85,7 +94,7 @@ Para ordenar esa "memoria" en mi caso, separé sus capas operativas:
 | Historial episódico | ¿Cómo se desarrolló una sesión? | Handoffs Markdown seleccionados, eventos compactos de contexto y logs operacionales; las sesiones completas no se indexan crudas. |
 | Contexto de trabajo | ¿Qué contexto necesito entregar ahora? | MCP `experience-memory` (`experience_status`, `recall_experience`) consumido por la skill `recall-context`. |
 
-La distinción importa. Un resultado recuperado no es todavía una decisión comprobada. Es una pista que debe conservar procedencia, fecha y vínculo con su fuente. En el contrato actual, los JSONL/YAML locales son la fuente de verdad; Qdrant se reconstruye desde ellos. Si el índice contradice un archivo vigente, gana el archivo y corresponde reindexar o corregir la ingesta, no publicar la vecindad vectorial como si fuera evidencia final.
+La distinción importa. Un resultado recuperado no es todavía una decisión comprobada. Es una pista que debe conservar procedencia, fecha y vínculo con su fuente. En el contrato actual, los JSONL/YAML locales son la fuente de verdad; {% include gloss-term.html lang="es" term="Qdrant" def="Base de datos especializada en guardar y buscar vectores numéricos para encontrar textos por cercanía de significado." example="En este sistema almacena índices derivados que pueden borrarse y reconstruirse desde los archivos locales." %} se reconstruye desde ellos. Si el índice contradice un archivo vigente, gana el archivo y corresponde reindexar o corregir la ingesta, no publicar la vecindad vectorial como si fuera evidencia final.
 {: .text-justify}
 
 El flujo real quedó así:
@@ -98,7 +107,7 @@ El flujo real quedó así:
 
 ### RAG, sin convertirlo en magia
 
-Un modelo de lenguaje guarda parte de lo aprendido durante el entrenamiento en sus parámetros. Esa memoria no incluye necesariamente lo que decidí ayer en un repositorio local. La *Retrieval-Augmented Generation* o RAG agrega una memoria externa: antes de responder, un recuperador busca pasajes pertinentes y se los entrega al modelo generativo como contexto.[^rag]
+Un modelo de lenguaje guarda parte de lo aprendido durante el entrenamiento en sus parámetros. Esa memoria no incluye necesariamente lo que decidí ayer en un repositorio local. La *Retrieval-Augmented Generation* o {% include gloss-term.html lang="es" term="RAG" def="Generación aumentada por recuperación: arquitectura donde un buscador trae pasajes pertinentes antes de que el modelo redacte la respuesta." example="En vez de depender de lo que el modelo memorizó al entrenarse, primero consulta los apuntes del repositorio y responde con ese contexto." %} agrega una memoria externa: antes de responder, un recuperador busca pasajes pertinentes y se los entrega al modelo generativo como contexto.[^rag]
 {: .text-justify}
 
 En mi implementación, `experience-memory` hace de recuperador: consulta Qdrant, fusiona señales con los registros canónicos y entrega candidatos mediante MCP. Después Codex, Claude o Gemini usan ese contexto según el flujo. Por eso prefiero describirlo como **recuperación aumentada para agentes** antes que como un "RAG autónomo": almacenar y ordenar fragmentos no equivale a razonar sobre ellos.
@@ -106,7 +115,7 @@ En mi implementación, `experience-memory` hace de recuperador: consulta Qdrant,
 
 ### Buscar por significado y por palabras
 
-La búsqueda semántica transforma cada fragmento en un vector. La consulta se representa con el mismo modelo y luego se compara su orientación mediante similitud coseno:
+La búsqueda semántica transforma cada fragmento en un vector. La consulta se representa con el mismo modelo y luego se compara su orientación mediante {% include gloss-term.html lang="es" term="similitud coseno" def="Medida geométrica que evalúa qué tan alineadas apuntan dos representaciones numéricas, independientemente de su largo." example="Dos frases distintas que expresan la misma idea forman un ángulo pequeño y obtienen un puntaje cercano a 1." %}:
 {: .text-justify}
 
 $$
@@ -118,13 +127,13 @@ $$
 Si la consulta y el documento apuntan en direcciones parecidas, su similitud aumenta. Esto permite encontrar paráfrasis aunque no compartan exactamente las mismas palabras.
 {: .text-justify}
 
-Una búsqueda léxica cubre el problema complementario: identificadores, siglas, rutas, nombres propios y términos exactos. BM25 no se limita a contar coincidencias; pondera la rareza y frecuencia de los términos, satura repeticiones y corrige parcialmente por la longitud documental.[^bm25]
+Una búsqueda léxica cubre el problema complementario: identificadores, siglas, rutas, nombres propios y términos exactos. {% include gloss-term.html lang="es" term="BM25" def="Fórmula clásica de búsqueda por palabras exactas que premia términos poco frecuentes y evita que repetir una palabra o escribir textos muy largos infle el puntaje." example="Permite hallar al instante un código de error o una ruta exacta que una búsqueda solo por significado podría diluir." %} no se limita a contar coincidencias; pondera la rareza y frecuencia de los términos, satura repeticiones y corrige parcialmente por la longitud documental.[^bm25]
 {: .text-justify}
 
 Hoy combino cinco señales:
 {: .text-justify}
 
-- búsqueda densa en Qdrant con embeddings de `bge-m3`;
+- búsqueda densa en Qdrant con {% include gloss-term.html lang="es" term="embeddings" def="Listas de números que resumen el significado de un texto para poder comparar frases por proximidad conceptual y no solo por coincidencia literal." example="Con embeddings multilingües, una consulta en español puede recuperar una nota técnica escrita en inglés." %} de `bge-m3`;
 - fallback léxico sobre los eventos canónicos `context`;
 - vector sparse BM25 con `Qdrant/bm25`;
 - recencia del evento;
@@ -171,7 +180,7 @@ Tampoco hice una fragmentación general de todo el workspace. La ingesta `contex
 
 ### Un conjunto de preguntas que incomode al sistema
 
-Evalué con un golden set local de 40 preguntas: 32 positivas y 8 negativas. Las positivas apuntan a documentos esperados mediante sufijos relativos al workspace; el evaluador no abre ni emite el contenido fuente. Las etiquetas de dificultad no son mutuamente excluyentes: hay 10 casos de keyword exacto, 9 de paráfrasis, 7 entre idiomas, 3 coloquiales y 4 multi-documento. Los negativos incluyen consultas de cocina, deportes, finanzas, ciencia y tecnología no relacionada.
+Evalué con un {% include gloss-term.html lang="es" term="golden set" def="Conjunto fijo y curado de preguntas con respuestas esperadas que sirve para medir si un cambio mejora o empeora el sistema." example="Aquí reúne 32 preguntas con evidencia esperada y 8 preguntas fuera de tema que el buscador debe rechazar." %} local de 40 preguntas: 32 positivas y 8 negativas. Las positivas apuntan a documentos esperados mediante sufijos relativos al workspace; el evaluador no abre ni emite el contenido fuente. Las etiquetas de dificultad no son mutuamente excluyentes: hay 10 casos de keyword exacto, 9 de paráfrasis, 7 entre idiomas, 3 coloquiales y 4 multi-documento. Los negativos incluyen consultas de cocina, deportes, finanzas, ciencia y tecnología no relacionada.
 {: .text-justify}
 
 Anoté las respuestas esperadas manualmente contra handoffs seleccionados y rutas relativas. Eso lo hace útil como conjunto de desarrollo y regresión, no como benchmark independiente. Si uso el mismo archivo para calibrar umbrales y luego celebrar el resultado, no puedo tratarlo como evidencia independiente.

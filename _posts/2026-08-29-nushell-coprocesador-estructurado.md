@@ -63,11 +63,23 @@ ai_disclosure:
     audio: generated
 ---
 
+{% include post-takeaway.html
+  lang="es"
+  gloss_hint=true
+  lead="En 380 ejecuciones (más una revisión tras 76 días de uso real), enrutar agentes de código hacia Nushell mejoró algunos aciertos puntuales, pero aumentó tiempo y tokens y no cambió el resultado en un caso real agregado."
+  c1_label="Qué se probó"
+  c1="Usar Nushell como ruta selectiva junto a `zsh` mediante una *skill* y el envoltorio `nu-query`, en lugar de reemplazar la shell principal."
+  c2_label="Qué midió"
+  c2="Nushell fue más lento en las 200 pruebas de tuberías, subió el acierto en el corpus afinado (30/30 frente a 23/30) a costa de más tiempo y tokens, y empató en el caso real de tesis (5/5 por brazo)."
+  c3_label="Cuándo conviene"
+  c3="Solo en consultas compactas de tablas del sistema donde importa evitar errores silenciosos; tras 76 días y 40.172 comandos reales, `python3 -c` cubrió casi todos los cruces cotidianos y `nu --mcp` quedó descartado."
+%}
+
 ## Preámbulo — ¿La estructura realmente ayuda?
 
 A fines de agosto de 2026 escuché a Lorenzo Carbonell, de [atareao.es](https://atareao.es/), hablar de Nushell y de su ventaja al trabajar con datos estructurados. Me quedó dando vueltas la pregunta: **¿esa estructura puede ayudarme realmente en mi flujo?**
 
-La shell Unix funciona bien, pero muchas de sus tuberías dependen de texto, posiciones de columnas y opciones que no siempre se comportan igual entre implementaciones.[^greenberg-2020] Nushell propone otra lógica: mantiene tablas y valores tipados —por ejemplo, fechas, números o tamaños— durante la tubería.[^nushell]
+La shell Unix funciona bien, pero muchas de sus tuberías dependen de texto, posiciones de columnas y opciones que no siempre se comportan igual entre implementaciones.[^greenberg-2020] Nushell propone otra lógica: mantiene tablas y {% include gloss-term.html lang="es" term="valores tipados" def="datos que conservan su tipo exacto (número, fecha, tamaño de archivo o booleano) en cada paso del flujo, en lugar de convertirse en texto plano que luego hay que volver a interpretar." example="ordenar 2 MB y 500 KB como tamaños reales evita que el texto «500 KB» quede por error delante de «2 MB»." %} —por ejemplo, fechas, números o tamaños— durante la tubería.[^nushell]
 
 No quise reemplazar `zsh`. Preferí usar Nushell como una ruta selectiva y someter esa decisión a tres resultados posibles:
 
@@ -111,7 +123,7 @@ Antes de comparar resultados, conviene ubicar las familias. Que varias herramien
 
 La regla práctica es sencilla: **si Nushell solo sirve para ejecutar dentro de otra shell un comando que ya funciona bien, sobra**.
 
-La integración quedó compuesta por una *skill*, reglas de activación estrechas y un pequeño envoltorio, `nu-query`, que devuelve JSON, aplica un tiempo máximo y declara si truncó filas. No lo agregué a permisos autoaprobados: `nu -c` puede modificar el sistema.
+La integración quedó compuesta por una *skill*, reglas de activación estrechas y un pequeño envoltorio, `nu-query`, que devuelve {% include gloss-term.html lang="es" term="JSON" def="formato liviano de texto estructurado (JavaScript Object Notation) que representa objetos con claves, listas y valores para que distintos programas intercambien datos sin ambigüedad." example="un envoltorio puede entregar los archivos encontrados junto con un campo booleano que indique si la lista fue truncada." %}, aplica un tiempo máximo y declara si truncó filas. No lo agregué a permisos autoaprobados: `nu -c` puede modificar el sistema.
 
 Antes de medir aparecieron fallos más interesantes que cualquier benchmark. En el entorno probado, `ls **/*` omitía rutas ocultas, Claude Code sustituía algunos comandos por otras implementaciones y la salida localizada complicaba el parseo. En aquel árbol, `ls **/*` encontró unos 46.400 archivos y `ls -a **/*` unos 127.900: omitir `-a` dejaba fuera cerca del 64 %. No es una propiedad general de Nushell; es una advertencia fechada sobre un error silencioso observado en ese entorno.
 
@@ -167,7 +179,7 @@ El intervalo exacto de Clopper–Pearson (un rango compatible con una proporció
 
 La tarea que más separó ambos brazos pedía los tres archivos de más de 1 MB modificados durante los 30 días anteriores. Sin la *skill*, el agente acertó 3/10; con ella, 10/10. El fallo recurrente usaba `fd -I`: esa opción ignora las reglas de exclusión, pero no incluye por sí sola archivos ocultos; para eso hacen falta `-H -I` o `-u`.[^fd]
 
-El transcript descubrió además una trampa de `stdin` (entrada estándar): Bash alimentó a `nu -c`, este devolvió `null` con código 0 y el agente entró en una búsqueda de 77 segundos. La documentación exige `--stdin` para esa ruta.[^nushell-stdin] Tras corregirlo, ese caso bajó de 70.901 a 7.852 ms y de 3.287 a 303 tokens. Es un caso causal para esa tarea, no un estimador general.
+El transcript descubrió además una trampa de `stdin` (entrada estándar): Bash alimentó a `nu -c`, este devolvió `null` con {% include gloss-term.html lang="es" term="código 0" def="código de salida (exit code) con el que un programa informa al sistema operativo que terminó sin errores; cualquier número distinto de cero señala un fallo." example="si una tubería falla en silencio pero devuelve código 0, el agente cree que el comando funcionó y busca el problema en otro lado." %} y el agente entró en una búsqueda de 77 segundos. La documentación exige `--stdin` para esa ruta.[^nushell-stdin] Tras corregirlo, ese caso bajó de 70.901 a 7.852 ms y de 3.287 a 303 tokens. Es un caso causal para esa tarea, no un estimador general.
 
 ---
 
@@ -221,7 +233,7 @@ Así queda mi regla después de medir:
 
 No quiero convertirla en mi shell principal ni pedirle al agente que la use "cuando pueda". El objetivo es exactamente el contrario: **que pueda justificar cuándo entrar y cuándo no**.
 
-Tampoco veo todavía razones para convertir esta ruta en un servidor MCP. Una consulta merecería promoverse a herramienta dedicada si aparece reiteradamente, tiene una interfaz estable, admite parámetros tipados, puede reutilizarse entre agentes y mejora de forma verificable la seguridad u observabilidad. Estos casos aún no cumplen todas esas condiciones.
+Tampoco veo todavía razones para convertir esta ruta en un {% include gloss-term.html lang="es" term="servidor MCP" def="proceso local que expone herramientas y esquemas bajo el protocolo estándar Model Context Protocol para que agentes de IA los invoquen de forma uniforme." example="mantener un servidor nu --mcp encendido añade un costo fijo en la ventana de contexto por declarar sus herramientas." %}. Una consulta merecería promoverse a herramienta dedicada si aparece reiteradamente, tiene una interfaz estable, admite parámetros tipados, puede reutilizarse entre agentes y mejora de forma verificable la seguridad u observabilidad. Estos casos aún no cumplen todas esas condiciones.
 
 ## Cierre — Una shell no es una religión
 

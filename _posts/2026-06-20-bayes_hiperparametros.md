@@ -38,16 +38,24 @@ ai_disclosure:
     hero: generated
 ---
 
-Imagina un modelo tabular con 10 valores de <span class="text-nowrap">learn_rate</span>, 8 de <span class="text-nowrap">max_depth</span>, 5 de <span class="text-nowrap">sample_rate</span> y 5 de <span class="text-nowrap">col_sample_rate</span>. Una grilla cartesiana entrenaría **2.000 modelos**. Con validación cruzada de 5 folds, la cuenta operativa sube a **10.000 ajustes internos**. En una máquina con RAM, VRAM o CPU acotadas, eso no es necesariamente más rigor: puede ser solo una forma cara de ignorar lo aprendido en las evaluaciones anteriores.
+{% include post-takeaway.html
+  gloss_hint=true
+  lead="Probar combinaciones de ajustes a ciegas dispara el cómputo —de 2.000 modelos a 10.000 ajustes con 5 folds— sin recordar qué falló antes. La optimización bayesiana agrega memoria estadística a la búsqueda, pero solo rinde si la pregunta predictiva y la validación están bien diseñadas."
+  c1="**Dos problemas de ranking:** ordenar hogares por vulnerabilidad con EBM (sin ingreso directo, cuidando fugas) y priorizar clientes en ecommerce con H2O XGBoost (separando propensión de uplift causal)."
+  c2="**El experimento manda:** antes de buscar, fija unidad, target, métrica penalizada por inestabilidad, split fuera de muestra y presupuesto; compara siempre contra random search en Optuna."
+  c3="**Enfoque híbrido:** usar un LLM como apoyo para proponer espacios razonables y auditar fallos complementa a Bayes, pero la validación fuera de muestra sigue siendo el tribunal."
+%}
+
+Imagina un modelo tabular con 10 valores de <span class="text-nowrap">learn_rate</span>, 8 de <span class="text-nowrap">max_depth</span>, 5 de <span class="text-nowrap">sample_rate</span> y 5 de <span class="text-nowrap">col_sample_rate</span>. Una grilla cartesiana entrenaría **2.000 modelos**. Con {% include gloss-term.html term="validación cruzada" def="Método que divide los datos en varios bloques (folds), entrena el modelo dejando un bloque fuera cada vez y promedia su desempeño para medir qué tan bien generaliza." example="Con 5 folds, cada configuración se entrena y evalúa 5 veces sobre distintas particiones antes de calificarla." %} de 5 folds, la cuenta operativa sube a **10.000 ajustes internos**. En una máquina con RAM, VRAM o CPU acotadas, eso no es necesariamente más rigor: puede ser solo una forma cara de ignorar lo aprendido en las evaluaciones anteriores.
 {: .text-justify}
 
-Este post propone usar optimización bayesiana (BO) como una capa externa de decisión en Python. No gana siempre. Gana cuando el problema se parece a esto: función objetivo cara, espacio de búsqueda acotado, métrica razonablemente estable y presupuesto limitado.
+Este post propone usar {% include gloss-term.html term="optimización bayesiana" def="Estrategia secuencial de búsqueda que construye un modelo probabilístico con los resultados previos para elegir la próxima combinación de ajustes más prometedora." example="En vez de probar 2.000 puntos a ciegas, evalúa unas pocas decenas guiándose por las zonas donde mejoró la métrica." %} (BO) como una capa externa de decisión en Python. No gana siempre. Gana cuando el problema se parece a esto: función objetivo cara, espacio de búsqueda acotado, métrica razonablemente estable y presupuesto limitado.
 {: .text-justify}
 
 
 **Tres ideas para comenzar:**
 
-- **BO no asume que el hiperparámetro tenga una distribución particular.** En el caso clásico con procesos gaussianos, lo que se modela probabilísticamente es la función objetivo evaluada en distintos puntos del espacio de hiperparámetros.
+- **BO no asume que el hiperparámetro tenga una distribución particular.** En el caso clásico con {% include gloss-term.html term="procesos gaussianos" def="Modelo probabilístico sustituto que estima no solo el puntaje esperado de una configuración aún no probada, sino también cuánta incertidumbre existe en esa zona." example="Si probaste profundidades 4 y 10, estima un valor esperado y una banda de duda para profundidad 7 antes de entrenarla." %}, lo que se modela probabilísticamente es la función objetivo evaluada en distintos puntos del espacio de hiperparámetros.
 - **Random search sigue siendo un baseline serio.** Bergstra y Bengio (2012[^bergstra2012]) mostraron que puede ser mucho más eficiente que la grilla cuando no todos los hiperparámetros importan por igual. BO parte desde ahí y agrega memoria estadística.
 - **Optimizar hiperparámetros no arregla una mala función objetivo.** En RSH, por ejemplo, se podría modelar una circularidad (lo que llaman ahora "fuga de información" 🌊). En ecommerce, sin ser mi campo (bienvenidos comentarios) sería confundir propensión con causalidad. En ambos casos, BO puede encontrar más rápido una solución si el diseño predictivo está bien planteado.
 
@@ -80,7 +88,7 @@ Este post no compara resultados empíricos todavía (segunda patita), pero he pr
 Quiero usar dos ejemplos con igual peso. Uno viene del mundo público: ordenar hogares por vulnerabilidad relativa usando una muestra pública del RSH (sobre lectura territorial de datos sociales en Chile escribí antes en [CASEN 2024 en 3 cucharadas]({{ "/datos/politica-publica/julia/casen/casen2024-julia-waffles-politica-publica/" | relative_url }})). El otro viene del mundo privado: ordenar clientes, sesiones o contactos según el valor esperado de una acción comercial en ecommerce.
 {: .text-justify}
 
-No son problemas equivalentes en lo sustantivo. El primero tiene consecuencias de legitimidad pública; el segundo, de eficiencia comercial. Pero ambos comparten una misma pregunta estadística: si lo importante es ordenar bien los casos, ¿cómo busco hiperparámetros que mejoren ese orden sin gastar cómputo en combinaciones poco informativas?
+No son problemas equivalentes en lo sustantivo. El primero tiene consecuencias de legitimidad pública; el segundo, de eficiencia comercial. Pero ambos comparten una misma pregunta estadística: si lo importante es ordenar bien los casos, ¿cómo busco {% include gloss-term.html term="hiperparámetros" def="Perillas de configuración que se fijan antes de entrenar un modelo y controlan su complejidad o ritmo de aprendizaje, a diferencia de los parámetros aprendidos desde los datos." example="La profundidad máxima de un árbol (max_depth) o la tasa de aprendizaje (learn_rate) se eligen antes de entrenar." %} que mejoren ese orden sin gastar cómputo en combinaciones poco informativas?
 {: .text-justify}
 
 {: .table-caption}
@@ -117,7 +125,7 @@ $$
 donde $s_i$ es el score de vulnerabilidad del hogar, $X_i$ contiene señales indirectas y $\theta$ representa los hiperparámetros del modelo. El ingreso directo queda fuera de $X_i$. También deberían quedar fuera las variables que sean una copia administrativa demasiado cercana del target.
 {: .text-justify}
 
-En un EBM, el score tiene una ventaja importante: puede descomponerse en efectos por variable e interacciones acotadas (Caruana et al. 2015[^caruana2015]).
+En un {% include gloss-term.html term="EBM" def="Explainable Boosting Machine: modelo tabular aditivo basado en árboles que combina alta capacidad predictiva con curvas auditables por variable e interacciones acotadas." example="Permite inspeccionar exactamente cómo sube o baja el puntaje de vulnerabilidad según escolaridad o hacinamiento." %}, el score tiene una ventaja importante: puede descomponerse en efectos por variable e interacciones acotadas (Caruana et al. 2015[^caruana2015]).
 {: .text-justify}
 
 $$
@@ -203,7 +211,7 @@ $$
 La intuición: si se permiten árboles más profundos, puede ser necesario exigir más observaciones mínimas por hoja para evitar reglas demasiado específicas. Otra dupla frecuente es <span class="text-nowrap">max_depth</span> con <span class="text-nowrap">learn_rate</span>: árboles más complejos con tasas de aprendizaje altas pueden sobreajustar rápido; tasas más bajas pueden necesitar más árboles y más tiempo.
 {: .text-justify}
 
-Ahí BO tiene sentido práctico. No porque "Bayes sea mejor" por definición, sino porque una grilla cartesiana crece rápido. Si se prueban 8 valores de profundidad, 8 de <span class="text-nowrap">min_rows</span>, 6 de <span class="text-nowrap">learn_rate</span>, 5 de <span class="text-nowrap">sample_rate</span> y 5 de <span class="text-nowrap">col_sample_rate</span>, ya son 9.600 combinaciones antes de pensar en validación cruzada o ventanas temporales. Random search reduce el costo; BO intenta reducirlo aprendiendo de cada evaluación.
+Ahí BO tiene sentido práctico. No porque "Bayes sea mejor" por definición, sino porque una grilla cartesiana crece rápido. Si se prueban 8 valores de profundidad, 8 de <span class="text-nowrap">min_rows</span>, 6 de <span class="text-nowrap">learn_rate</span>, 5 de <span class="text-nowrap">sample_rate</span> y 5 de <span class="text-nowrap">col_sample_rate</span>, ya son 9.600 combinaciones antes de pensar en validación cruzada o ventanas temporales. {% include gloss-term.html term="Random search" def="Búsqueda que sortea combinaciones al azar dentro del espacio de hiperparámetros en lugar de recorrer una cuadrícula fija; sirve como línea base difícil de vencer." example="Con 30 intentos al azar cubre 30 valores distintos de una variable importante, mientras una grilla puede repetir los mismos 5." %} reduce el costo; BO intenta reducirlo aprendiendo de cada evaluación.
 {: .text-justify}
 
 La idea de fondo para ambos ejemplos es la misma:

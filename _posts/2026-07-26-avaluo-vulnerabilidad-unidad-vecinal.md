@@ -38,10 +38,19 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="es"
+  gloss_hint=true
+  lead="Al repartir **587,4 billones de pesos** de avalúo fiscal (9,4 millones de predios) sobre 6.891 unidades vecinales, **cambiar por qué divides cambia el mapa**: por hogar o persona casi no hay relación con vulnerabilidad, y por m² la señal nacional se diluye en zonas urbanas."
+  c1="**El numerador y su fuga:** de 9.401.277 predios únicos, 271.150 (2,884 %) quedan fuera de toda unidad vecinal; ocultar ese resto maquillaría el mapa."
+  c2="**El denominador manda:** al pasar de avalúo por hogar a avalúo por m², solo 19,9 % de las unidades vecinales sigue en el mismo cuartil y 45,8 % salta dos o más."
+  c3="**Escala y concentración:** cinco comunas concentran 19,2 % de la base asignada (Gini 0,7265) y cambiar entre región, comuna o barrio altera la estadística (MAUP)."
+%}
+
 Chile mantiene un catastro capaz de seguir millones de predios y, aun así, suele reducir toda la conversación a una cuota trimestral. El dato no nació del entusiasmo estatal por dibujar polígonos: existe porque el impuesto territorial necesita saber **qué hay, dónde está, para qué se usa y cuánto vale fiscalmente**.
 {: .text-justify}
 
-Un avalúo fiscal no es sólo una cifra en el recibo de contribuciones. Es la vara administrativa con que el Estado mide el valor de la propiedad, y esa vara importa: parte de la desigualdad urbana se juega en el valor del suelo, en quién capitaliza la plusvalía y en quién queda fuera de ella (Sabatini, Cáceres y Cerda 2001[^sabatini2001]; López-Morales, Sanhueza, Espinoza y Órdenes 2019[^lopezmorales2019]).
+Un {% include gloss-term.html term="avalúo fiscal" def="Valoración administrativa que fija el SII sobre terreno y construcción para calcular las contribuciones; no es el precio de compraventa ni mide el ingreso de los residentes." example="Una casa puede venderse en 180 millones en el mercado y tener un avalúo fiscal menor según su zona homogénea y superficie." %} no es sólo una cifra en el recibo de contribuciones. Es la vara administrativa con que el Estado mide el valor de la propiedad, y esa vara importa: parte de la desigualdad urbana se juega en el valor del suelo, en quién capitaliza la plusvalía y en quién queda fuera de ella (Sabatini, Cáceres y Cerda 2001[^sabatini2001]; López-Morales, Sanhueza, Espinoza y Órdenes 2019[^lopezmorales2019]).
 {: .text-justify}
 
 Este post cruza ese número administrativo —el avalúo fiscal del SII— con un índice oficial de vulnerabilidad territorial, unidad vecinal por unidad vecinal. El resultado no es una revelación dramática. Depende de decisiones que casi nunca llegan al titular: **qué se suma, entre qué se divide, sobre qué territorio se agrega y qué casos quedan fuera**. Aquí quedan escritas antes de mirar el mapa.
@@ -62,7 +71,7 @@ Sumar el avalúo de una unidad vecinal responde cuánto valor administrativo fue
 
 ## Contrato de lectura
 
-Cruzo dos registros administrativos chilenos: el catastro de bienes raíces del Servicio de Impuestos Internos (SII) y el Índice Global de Vulnerabilidad Socioterritorial (IGVUST) del Ministerio de Desarrollo Social y Familia. La unidad de análisis es la **unidad vecinal (UV)**, no el predio, el hogar ni la persona.
+Cruzo dos registros administrativos chilenos: el catastro de bienes raíces del Servicio de Impuestos Internos (SII) y el Índice Global de Vulnerabilidad Socioterritorial (IGVUST) del Ministerio de Desarrollo Social y Familia. La unidad de análisis es la {% include gloss-term.html term="unidad vecinal (UV)" def="Subdivisión territorial comunal creada para organización y participación vecinal; a diferencia de una malla censal, no cubre todo el territorio del país predio por predio." example="En varias comunas rurales, las UV cubren el poblado principal y dejan fuera amplias áreas agrícolas o despobladas." %}, no el predio, el hogar ni la persona.
 {: .text-justify}
 
 | Concepto | Qué significa aquí | Qué no significa |
@@ -75,7 +84,7 @@ Cruzo dos registros administrativos chilenos: el catastro de bienes raíces del 
 | **Unidad vecinal** | Territorio definido para organización y participación vecinal. | Malla exhaustiva que cubra todo Chile predio por predio. |
 | **Denominador** | Magnitud por la que se divide el avalúo asignado. | Letra chica posterior: define la pregunta. |
 
-El RSH importa porque es la fuente de hogares y personas que uso como denominador. A escala nacional es amplio —casi 16 millones de personas—, pero no cubre todas las comunas por igual. En comunas con baja presencia relativa en RSH, como puede ocurrir en Vitacura, un indicador "por hogar RSH" puede inflarse por un denominador angosto, no por más avalúo real. El visor SIVUST, aún no público, trata esa misma comparación con igual cautela.
+El {% include gloss-term.html term="RSH" def="Registro Social de Hogares: base administrativa usada para focalizar beneficios sociales en Chile (casi 16 millones de personas en este corte), pero con cobertura desigual entre comunas." example="Si una comuna de altos ingresos tiene menos hogares inscritos en el RSH, dividir el avalúo total por esos hogares infla artificialmente el promedio." %} importa porque es la fuente de hogares y personas que uso como denominador. A escala nacional es amplio —casi 16 millones de personas—, pero no cubre todas las comunas por igual. En comunas con baja presencia relativa en RSH, como puede ocurrir en Vitacura, un indicador "por hogar RSH" puede inflarse por un denominador angosto, no por más avalúo real. El visor SIVUST, aún no público, trata esa misma comparación con igual cautela.
 {: .text-justify}
 
 El avalúo fiscal tampoco es precio de mercado: el SII lo construye a partir de las características del bien y su área homogénea, no de una transacción real. Puede ser una señal territorial útil si conserva su apellido, **fiscal** — la teoría de precios hedónicos de Rosen (1974[^rosen1974]) explica por qué el entorno pesa en la valoración de un bien diferenciado como una vivienda, pero este post no observa transacciones ni patrimonio de los hogares.
@@ -104,7 +113,7 @@ Agregué el avalúo fiscal de predios SII a escala UV y lo comparé con el orden
 Lo que encontré: por hogar y por persona casi no hay relación con vulnerabilidad. Por metro cuadrado aparece una relación nacional fuerte, pero se diluye al mirar sólo UV mayoritariamente urbanas. Esperaba una paradoja entre riqueza y vulnerabilidad y no apareció. Me quedé con algo más sobrio y, para mi gusto, más útil: **el denominador, el universo y la escala forman parte del resultado**.
 {: .text-justify}
 
-Una advertencia antes de seguir: nada de esto dice cuánto gana quien vive ahí, cuánto vale su casa en el mercado ni quién es su dueño. Convertir una asociación territorial en una afirmación sobre personas es exactamente la inferencia ecológica que Robinson (1950[^robinson1950]) advirtió hace más de setenta años.
+Una advertencia antes de seguir: nada de esto dice cuánto gana quien vive ahí, cuánto vale su casa en el mercado ni quién es su dueño. Convertir una asociación territorial en una afirmación sobre personas es exactamente la {% include gloss-term.html term="inferencia ecológica" def="Error de atribuir a personas o familias individuales un patrón observado solo en promedios o totales de territorios completos." example="Que una unidad vecinal tenga alto avalúo fiscal promedio no demuestra que todos sus residentes tengan altos ingresos." %} que Robinson (1950[^robinson1950]) advirtió hace más de setenta años.
 {: .text-justify}
 
 ## Antes de las cucharadas: por qué se grava lo que no se mueve
@@ -129,7 +138,7 @@ Con esa perspectiva, el catastro deja de ser una colección de roles y pasa a se
 El corte original trae **10.343.893 registros**. Registro no equivale a predio único; las bases administrativas también tienen eco. Después de deduplicar la clave catastral —comuna, manzana y número predial— quedan **9.401.277 predios**. El objetivo es repartir su avalúo sobre **6.891 UV** antes de probar denominadores. El informe oficial del IGVUST declara 6.887; trabajo con cuatro más y dejo la diferencia anotada sin adjudicarle un error a nadie, porque no tengo cómo resolverla desde acá.
 {: .text-justify}
 
-Predios y UV son polígonos, pero sus límites no coinciden. Un predio puede caer entero en una UV, cruzar varias o no tocar ninguna. Uso prorrateo por área de intersección, una forma de interpolación areal (Goodchild, Anselin y Deichmann 1993[^goodchild1993]):
+Predios y UV son polígonos, pero sus límites no coinciden. Un predio puede caer entero en una UV, cruzar varias o no tocar ninguna. Uso prorrateo por área de intersección, una forma de {% include gloss-term.html term="interpolación areal" def="Método geoespacial para traspasar valores entre dos mapas con límites que no coinciden, repartiendo cada monto según la fracción de superficie compartida." example="Si un predio cae 60 % en una unidad vecinal y 40 % en la vecina, aporta 60 % de su avalúo a la primera y 40 % a la segunda." %} (Goodchild, Anselin y Deichmann 1993[^goodchild1993]):
 {: .text-justify}
 
 $$
@@ -307,7 +316,7 @@ $$
 Agrupando por región, $$T = 1{,}2042$$ y 81,0% queda dentro de las regiones. Al reagrupar por comuna, la parte entre-grupos llega a 56,9%. La comuna no "revela" segregación por arte de magia: al refinar una partición, parte de la desigualdad se desplaza desde el componente intra al componente entre por construcción (Shorrocks 1984[^shorrocks1984]).
 {: .text-justify}
 
-Ese es el problema de la unidad areal modificable, o MAUP (Fotheringham y Wong 1991[^fotheringham1991]). Los mismos predios pueden producir estadísticas distintas si se agrupan en regiones, comunas o UV. La escala no adorna el resultado: lo define. Por eso importa qué es la UV antes de usarla como contenedor: si la unidad no corresponde a un territorio con sentido propio, la estadística que produce hereda ese desajuste.
+Ese es el {% include gloss-term.html term="problema de la unidad areal modificable, o MAUP" def="Efecto estadístico por el cual los mismos datos producen resultados distintos al cambiar el tamaño o la forma de las zonas geográficas en que se agrupan." example="El mismo catastro cambia cuánto de su desigualdad aparece entre grupos según se agrupe por región, por comuna o por unidad vecinal." %} (Fotheringham y Wong 1991[^fotheringham1991]). Los mismos predios pueden producir estadísticas distintas si se agrupan en regiones, comunas o UV. La escala no adorna el resultado: lo define. Por eso importa qué es la UV antes de usarla como contenedor: si la unidad no corresponde a un territorio con sentido propio, la estadística que produce hereda ese desajuste.
 {: .text-justify}
 
 Segundo freno: los cuartiles IGVUST ordenan UV, no personas. El cuartil de mayor vulnerabilidad reúne 25% de las unidades, pero **2.032.893 de 15.978.644 personas RSH (12,7%)**. Una coropleta puede sobrerrepresentar territorio rural disperso aunque sus colores estén perfectamente calculados.

@@ -571,7 +571,16 @@ header:
   }
 </style>
 
-When I automate code workflows and technical auditing, many verification checks do not need generated prose: they need a fast verdict between **"Yes"** (the evidence suffices), **"No"** (there is a hard failure), or **"Undefined"** (it is safer to abstain and escalate). Calling a generative LLM at every intermediate gate adds latency, token spend, and unnecessary variance.
+{% include post-takeaway.html
+  lang="en"
+  gloss_hint=true
+  lead="Combining three small models into a 2-of-3 committee on CPU did not improve gate decisions: when the majority agreed it hit 10 of 15 cases (66.67%), yet it deadlocked on 90.62% of the test bank and never once voted “No”."
+  c1="**The promise and the trap:** inspired by JEV Ultrafast and Condorcet's jury theorem, majority voting averages out random noise, yet stalls when two judges hold opposite biases."
+  c2="**Dual CPU bottleneck:** on a GPU-less Intel i7-8550U, running Laya, VegaML, and Arc Decide sequentially took ~31.7 s cold and ~7.8 GiB of RAM, and no judge cleared 50% accuracy when deciding."
+  c3="**The 66.67% paradox:** Laya approved almost everything (125/160), VegaML rejected almost everything (131/160), and Arc stayed silent on 148/160; next, I propose measuring a single NLI cross-encoder (DeBERTa-v3-small in ONNX INT8)."
+%}
+
+When I automate code workflows and technical auditing, many verification checks do not need generated prose: they need a fast verdict between **"Yes"** (the evidence suffices), **"No"** (there is a hard failure), or **"Undefined"** (it is safer to abstain and escalate). Calling a {% include gloss-term.html lang="en" term="generative LLM" def="A large language model built to generate text token by token; versatile for writing, yet slow and expensive when a gate only needs a closed three-way verdict." example="Using a chat model to check whether two hashes match spends seconds and tokens on a simple yes/no decision." %} at every intermediate gate adds latency, token spend, and unnecessary variance.
 
 That is why I built a proof of concept (*PoC*) called `simil-jev`: an **"Olympic judges committee"** (`2-of-3`) running on my laptop CPU with three small models of `0.4B` to `0.8B` parameters (**Laya**[^nandhakishorm2026a], **VegaML**[^nandhakishorm2026b], and **Arc Decide**[^arc532025]). Here I show the precursor that inspired the idea, the internal architecture of each judge, and why the committee hit more often when it reached agreement (`10` out of `15`), yet ended up paralyzed on `90.62%` of the test bank.
 
@@ -602,7 +611,7 @@ The spark for this prototype came from **JEV Ultrafast**[^browseruse2026], an ex
 
 Because TypeSafe's *Jev* engine runs behind a closed remote API, I wanted to test whether I could build a 100% local, open equivalent (`simil-jev`, *"JEV-like"*) for my auditing gates. And since no sub-billion-parameter model is infallible on its own, I combined them under an **"Olympic judges committee"** architecture (`2-of-3` majority with the right to abstain):
 
-* **The promise (Condorcet 1785[^condorcet1785]; Dietterich 2000[^dietterich2000]):** under Condorcet's jury theorem, if each judge is right more than half the time (`p > 0.5`) and their errors are independent, the majority errs less often than any individual judge.
+* **The promise (Condorcet 1785[^condorcet1785]; Dietterich 2000[^dietterich2000]):** under {% include gloss-term.html lang="en" term="Condorcet's jury theorem" def="A mathematical result showing that majority voting beats individual accuracy whenever each voter is right more than 50% of the time and makes independent errors." example="Three independent judges at 70% accuracy reach ~78% by 2-of-3 majority; below 50%, voting makes accuracy worse." %}, if each judge is right more than half the time (`p > 0.5`) and their errors are independent, the majority errs less often than any individual judge.
 * **The Olympic trap:** in gymnastics or diving, the panel drops the highest and lowest scores along a continuous scale because a systematically lenient or harsh judge skews the mean. In a discrete vote (`"Yes"` / `"No"` / `"Undefined"`), however, **a committee averages out random noise but cannot cancel opposite biases**: if two judges pull toward opposite extremes, the committee does not converge on the truth—it deadlocks for lack of quorum.
 
 ---
@@ -717,13 +726,13 @@ On a workstation with a dedicated GPU and all three engines kept resident in VRA
   </figcaption>
 </figure>
 
-On that `i7-8550U`, without resident daemons permanently locking `8 GiB` of RAM, spawning three Python and PyTorch interpreters sequentially cost roughly **`31.7 s` cold** and pushed both `Laya` and `VegaML` past their p95 latency target even on warm runs. And even if I had used a dedicated GPU, the logical bottleneck in Stage 4 would still have sunk the committee: **not a single judge cleared `50%` accuracy when deciding** (`41.41%`, `40.80%`, and `47.42%`), violating Condorcet's first premise before casting the first ballot.
+On that `i7-8550U`, without resident daemons permanently locking `8 GiB` of RAM, spawning three Python and PyTorch interpreters sequentially cost roughly **`31.7 s` cold** and pushed both `Laya` and `VegaML` past their {% include gloss-term.html lang="en" term="p95 latency" def="The 95th-percentile response time—the threshold below which 95% of requests finish—capturing tail slowness rather than just the average." example="A p95 of 1,717 ms means 1 in every 20 calls takes longer than 1.7 seconds." %} target even on warm runs. And even if I had used a dedicated GPU, the logical bottleneck in Stage 4 would still have sunk the committee: **not a single judge cleared `50%` accuracy when deciding** (`41.41%`, `40.80%`, and `47.42%`), violating Condorcet's first premise before casting the first ballot.
 
 ---
 
 ## Spoonful 3: The jury ballots and the 66.67% paradox
 
-To see why the committee hit `10` out of `15` when it reached agreement (`66.67%` selective accuracy) and still proved useless in practice, it suffices to inspect three real ballots from my `240`-case bank (`80` calibration and `160` test cases):
+To see why the committee hit `10` out of `15` when it reached agreement (`66.67%` {% include gloss-term.html lang="en" term="selective accuracy" def="The hit rate computed only over cases where the system chooses to emit a verdict, excluding every case where it abstained." example="Getting 10 of 15 decided cases right yields 66.67%, even if staying silent on 145 of 160 leaves coverage tiny." %}) and still proved useless in practice, it suffices to inspect three real ballots from my `240`-case bank (`80` calibration and `160` test cases):
 
 <div class="duels-stack">
   <div class="duel-card duel-card--paralisis">
@@ -763,7 +772,7 @@ To see why the committee hit `10` out of `15` when it reached agreement (`66.67%
 Those three ballots sum up the entire experiment better than a spreadsheet of numbers:
 
 1. **`"No"` was structurally impossible (`0` hits out of `60`):** for the committee to reject a claim, it needs two `"No"` votes. Across the `60` negative test cases, `VegaML` voted `"No"` `53` times, `Laya` voted `"No"` **only once**, and `Arc` **`0` times**. Not a single negative case ever gathered two `"No"` ballots: the strict judge did not lose the vote—**it simply had no ally**.
-2. **The `66.67%` illusion:** because `Laya` and `VegaML` voted opposite on `101` of the `160` cases and `Arc` stayed silent on `148`, the committee only emitted a verdict on **`15` cases (`9.38%` coverage)**. It got `10` of those `15` right (`66.67%`, with a 95% Wilson interval of `41.7%` to `84.8%`), all clustered inside just `4` of the `40` families after overfitting thresholds on the calibration split (`14/14`).
+2. **The `66.67%` illusion:** because `Laya` and `VegaML` voted opposite on `101` of the `160` cases and `Arc` stayed silent on `148`, the committee only emitted a verdict on **`15` cases (`9.38%` coverage)**. It got `10` of those `15` right (`66.67%`, with a 95% {% include gloss-term.html lang="en" term="Wilson interval" def="A confidence-interval formula for proportions that stays accurate even when the sample size is very small." example="With only 10 hits out of 15, the 95% Wilson interval spans 41.7% to 84.8%, exposing wide uncertainty." %} of `41.7%` to `84.8%`), all clustered inside just `4` of the `40` families after overfitting thresholds on the calibration split (`14/14`).
 3. **Silence dressed up the overall accuracy:** on three-class accuracy (`"Yes"`, `"No"`, `"Undefined"`), the committee scored `28.75%` (`46/160`), yet `36` of those `46` hits were simply its abstentions landing on the `40` `"Undefined"` cases. A one-line script that always answers `"Undefined"` already scores **`25.00%`** without spending RAM or waiting half a minute:
 
 <div class="scoreboard" role="region" aria-label="Comparative scoreboard of the 2-of-3 judge committee against each standalone model and the Always Undefined baseline">
@@ -894,7 +903,7 @@ When a gate checks whether observed evidence supports, contradicts, or remains i
   </div>
 </div>
 
-The takeaway I keep from this proof of concept has a measured part and an unmeasured one. Measured: on a work laptop without a dedicated accelerator, **a committee of mismatched models did not beat its best individual judge on three-class accuracy and never managed to say `"No"`**. Still a hypothesis: that a single small NLI *cross-encoder*, calibrated and compiled to ONNX INT8, would beat it in latency, memory footprint, and sensitivity to say `"No"`. When verification is deterministic (a hash, a JSON schema, or an exit code), a `0 ms` code rule remains unbeatable; and when I genuinely need to judge semantic entailment or contradiction locally, my next step is not to stack three judges in series, but to measure an architecture designed for that task first.
+The takeaway I keep from this proof of concept has a measured part and an unmeasured one. Measured: on a work laptop without a dedicated accelerator, **a committee of mismatched models did not beat its best individual judge on three-class accuracy and never managed to say `"No"`**. Still a hypothesis: that a single small NLI *cross-encoder*, calibrated and compiled to {% include gloss-term.html lang="en" term="ONNX INT8" def="A portable neural-network runtime format (ONNX) whose decimal weights are quantized to 8-bit integers to cut disk and memory usage and speed up CPU inference." example="It lets a ~165 MiB classifier run locally without loading PyTorch or requiring a discrete GPU." %}, would beat it in latency, memory footprint, and sensitivity to say `"No"`. When verification is deterministic (a hash, a JSON schema, or an exit code), a `0 ms` code rule remains unbeatable; and when I genuinely need to judge semantic entailment or contradiction locally, my next step is not to stack three judges in series, but to measure an architecture designed for that task first.
 
 ---
 

@@ -48,10 +48,22 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="en"
+  gloss_hint=true
+  lead="A local KDE Plasma 6 widget condenses the remaining quota and reset schedule of Claude, Codex, Gemini, Copilot, and DeepSeek into five panel rings, without extra tabs or live polling on every click."
+  c1_label="What it solves"
+  c1="Translates five incompatible quota schemes—hour and day windows, local request counts, premium request cutoffs, and monetary balance—into one glanceable bar indicator."
+  c2_label="How it works"
+  c2="A `systemd` user timer refreshes a local `status.json` file (`0600`) every five minutes through isolated *helpers*; both the QML widget and an MCP server read the exact same state."
+  c3_label="What use fixed"
+  c3="After Codex changed its response schema, windows switched from positional lookup to duration-based identity; September updates added Copilot, `gettext` localization, and windowless GPU preview captures."
+%}
+
 I currently use Claude Code, Codex, Gemini (through `agy` on the command line), and DeepSeek on Arch Linux with KDE Plasma 6. For me, as for many others, the problem has become knowing which one still has quota—especially when a task already carries a lot of context, reviewed files, and an hour of iteration.
 {: .text-justify}
 
-That is how I ended up building a viewer, or HUD, for the KDE panel: five indicators showing how much room each agent has left and when its quota should reset. No extra tab, no separate dashboard, and—most importantly—no surprise when the quota runs out while I am wrapping up a task or a `git rebase` 😱.
+That is how I ended up building a viewer, or {% include gloss-term.html lang="en" term="HUD" def="a Head-Up Display—a persistent visual overlay or bar indicator that surfaces key metrics at a glance without making you switch windows." example="five rings pinned to the KDE panel let you check remaining quota while staying in your terminal." %}, for the KDE panel: five indicators showing how much room each agent has left and when its quota should reset. No extra tab, no separate dashboard, and—most importantly—no surprise when the quota runs out while I am wrapping up a task or a `git rebase` 😱.
 {: .text-justify}
 
 ## First spoonful: the token-week
@@ -118,7 +130,7 @@ The raw response contained a single window:
 That is seven days.
 {: .text-justify}
 
-Codex had stopped reporting the short window, but my code still called whatever appeared first “5h.” At the same time, the old weekly window remained frozen in the cache because the “keep the last good value” logic could not distinguish between a failed query and a window that had ceased to exist. 👻
+Codex had stopped reporting the short window, but my code still called whatever appeared first “5h.” At the same time, the old weekly window remained frozen in the {% include gloss-term.html lang="en" term="cache" def="a temporary local copy of previously fetched data kept for fast reading and resilience when live queries fail or hit rate limits." example="if an API responds with a 429 error, the monitor temporarily keeps the last valid percentage from the cache and flags it as cached." %} because the “keep the last good value” logic could not distinguish between a failed query and a window that had ceased to exist. 👻
 {: .text-justify}
 
 The correction had two parts.
@@ -180,10 +192,10 @@ The *helpers* are the only component that touches credentials. They return sanit
 The Python monitor queries, validates, and merges the information. If it encounters a `timeout`, an expired credential, or a `429` error, it preserves the last known value and marks it as cached.
 {: .text-justify}
 
-The `systemd` timer runs the update every five minutes. The widget does not query providers directly; it only reads a local file with `0600` permissions. That way I avoid triggering a *rate limit* by checking the *rate limit* too often, which would be an especially elegant way of closing the loop. 🫠
+The `systemd` {% include gloss-term.html lang="en" term="timer" def="a systemd unit that runs a scheduled task automatically at a fixed interval, similar to cron but managed per user session." example="in this monitor, the timer triggers every five minutes in the background to refresh the local quota file." %} runs the update every five minutes. The widget does not query providers directly; it only reads a local file with `0600` permissions. That way I avoid triggering a *rate limit* by checking the *rate limit* too often, which would be an especially elegant way of closing the loop. 🫠
 {: .text-justify}
 
-The same `status.json` can be read by an MCP server. This lets an agent ask which provider still has quota before delegating a task. The desktop bar and the orchestrator receive exactly the same state.
+The same `status.json` can be read by an {% include gloss-term.html lang="en" term="MCP server" def="a local process that exposes data or tools over the Model Context Protocol so different AI agents can query them through a standard interface." example="before delegating a long task, an agent queries the MCP server to see which provider still has quota available." %}. This lets an agent ask which provider still has quota before delegating a task. The desktop bar and the orchestrator receive exactly the same state.
 {: .text-justify}
 
 ## Closing

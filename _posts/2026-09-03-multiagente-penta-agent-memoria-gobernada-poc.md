@@ -58,6 +58,15 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="es"
+  gloss_hint=true
+  lead="Acumular más notas no vuelve más inteligente a un asistente; sin reglas claras, mezcla datos privados con públicos o revive decisiones vencidas. Esta tercera parte muestra cómo gobernar procedencia, vigencia y permisos en `penta-agent`."
+  c1="**Gobernar evidencia, no solo recuperarla:** se separan capas distintas —16.955 puntos de experiencia, 319 contextos curados, 796 artefactos de tesis y un piloto privado de 12.072 correos— para que tener acceso técnico no autorice a mezclar fuentes."
+  c2="**Permisos y pruebas que pueden fallar:** sobre 319 contextos y 40 consultas, la mejor configuración logra 38 casos completos, 2 parciales y ningún fallo total; un reordenador neuronal (reranker) se descartó por lento y el control de vigencia detectó 21 documentos nuevos fuera de la foto congelada."
+  c3="**Un mapa, no una mente:** el visor 3D publica solo un corte saneado (1.432 estrategias y 3.949 relaciones) sin consultar bases privadas, y el cierre subraya que recuperar documentos aún no equivale a un clon digital."
+%}
+
 > **Estado de la demostración.** El visor se regeneró el 29 de agosto de 2026 desde una proyección pública saneada (limpiando cosas no públicas 😀): el artefacto no contiene cuerpos de correo, adjuntos, direcciones, rutas absolutas, tokens, credenciales ni microdatos.
 {: .notice--warning}
 
@@ -65,16 +74,16 @@ ai_disclosure:
 
 En la [segunda parte](/ia/productividad/desarrollo/multiagente-penta-agent-memoria/) intenté resolver un problema acotado: que la memoria de `penta-agent` recuperara evidencia y reconociera cuándo no la encontraba. La pregunta de esta tercera parte es más práctica y surge con el funcionamiento acumulado: **¿qué ocurre con la memoria cuando crece y se vuelve difusa o incluso contradictoria?**
 
-Un índice puede acumular fragmentos sin dificultad, y existen bastantes herramientas que ya lo resuelven bien. Una memoria más útil, a mi juicio, debe conservar procedencia, vigencia, permisos, contradicciones y criterios de eliminación. También debe distinguir entre encontrar una fuente y usarla correctamente. La literatura reciente insiste en separar RAG, gestión de contexto y memoria de agentes, porque cumplen funciones diferentes y exigen evaluaciones distintas [^hu-2025].
+Un índice puede acumular fragmentos sin dificultad, y existen bastantes herramientas que ya lo resuelven bien. Una memoria más útil, a mi juicio, debe conservar {% include gloss-term.html lang="es" term="procedencia" def="Registro verificable del origen de un dato: qué fuente lo produjo, cuándo se creó, quién intervino y qué transformaciones sufrió." example="Saber que un resumen vino de un handoff del 29 de agosto y no de una suposición reciente del modelo." %}, vigencia, permisos, contradicciones y criterios de eliminación. También debe distinguir entre encontrar una fuente y usarla correctamente. La literatura reciente insiste en separar RAG, gestión de contexto y memoria de agentes, porque cumplen funciones diferentes y exigen evaluaciones distintas [^hu-2025].
 
 La historia que sigue tiene tres movimientos: qué cambió desde la parte II; qué experimentos resistieron una evaluación más seria; y cómo mostrar la memoria sin hacerla pasar por una mente.
 
 ---
-## Primera cucharada: de recuperar fragmentos a gobernar evidencia
+## Cucharada 1: de recuperar fragmentos a gobernar evidencia
 
 En la parte II el problema era **recuperar bien**: encontrar el contexto pertinente y reconocer cuándo no había evidencia suficiente. Una memoria útil no solo recupera información, también necesita saber **de dónde vino, si sigue vigente, dónde puede usarse y qué está permitido hacer con ella**.
 
-RAG resuelve principalmente la recuperación. La capa de memoria añade reglas para conservar, actualizar, relacionar o descartar evidencia. Ninguna de esas funciones equivale, por sí sola, a identidad. Para describir la procedencia utilizo conceptos compatibles con PROV-O —entidades, actividades y agentes—, mientras que vigencia, sensibilidad y permisos requieren reglas adicionales [^lebo-2013].
+RAG resuelve principalmente la recuperación. La capa de memoria añade reglas para conservar, actualizar, relacionar o descartar evidencia. Ninguna de esas funciones equivale, por sí sola, a identidad. Para describir la procedencia utilizo conceptos compatibles con {% include gloss-term.html lang="es" term="PROV-O" def="Estándar abierto del W3C para documentar el origen de los datos mediante tres piezas: entidades (archivos), actividades (procesos) y agentes (personas o programas)." example="Indicar qué script transformó un registro local en un resumen público y en qué fecha ocurrió." %} —entidades, actividades y agentes—, mientras que vigencia, sensibilidad y permisos requieren reglas adicionales [^lebo-2013].
 
 ### Qué cambió desde la parte II
 
@@ -89,7 +98,7 @@ La diferencia puede parecer pequeña, pero cambia la pregunta. Ya no basta con s
 
 ### Qué memoria existe realmente
 
-La PoC reúne varias capas, pero no las trata como equivalentes:
+La {% include gloss-term.html lang="es" term="PoC" def="Prueba de concepto (Proof of Concept): prototipo acotado para comprobar si una idea o arquitectura funciona en la práctica antes de adoptarla por completo." example="Probar reglas de vigencia y saneamiento en una copia aislada antes de llevarlas al flujo diario." %} reúne varias capas, pero no las trata como equivalentes:
 
 * **Experiencia de `penta-agent`:** 16.955 puntos indexados y 1.432 estrategias permiten explorar acciones, correcciones y fallos. Una cercanía semántica no demuestra causalidad ni verdad.
 * **Contexto curado:** 319 registros canónicos permiten recuperar *handoffs* y decisiones con procedencia. El índice ayuda a encontrarlos, pero no reemplaza el registro original.
@@ -113,7 +122,7 @@ Una estrategia podría pertenecer a varias categorías, pero hoy queda asignada 
 
 ---
 
-## Segunda cucharada: gobernar fuentes antes de mezclarlas
+## Cucharada 2: gobernar fuentes antes de mezclarlas
 
 La arquitectura parte de una separación sencilla. El **registro canónico** (*ledger*) y los archivos fuente conservan la evidencia; Qdrant mantiene índices que pueden destruirse y regenerarse; el visor publica una proyección saneada; y los adaptadores privados permanecen fuera de Git. El índice sirve para encontrar. No tiene autoridad para convertir, por sí solo, una coincidencia vectorial en un hecho durable.
 
@@ -121,7 +130,7 @@ La arquitectura parte de una separación sencilla. El **registro canónico** (*l
 
 Correo, tesis (del magíster) y memoria de trabajo pueden ser técnicamente legibles por el mismo sistema, pero eso no los vuelve intercambiables. En esta PoC, solo el contexto previamente curado puede alimentar la recuperación entre agentes y la proyección pública. El correo permanece en un circuito privado, reversible y revocable; la tesis aporta únicamente metadatos de proceso autorizados.
 
-La distinción es importante: **tener acceso técnico a un dato no determina que sea legítimo reutilizarlo para cualquier propósito**. La teoría de la integridad contextual formula precisamente este problema: la privacidad depende no solo del dato, sino también del contexto, los actores y las normas que gobiernan su circulación [^nissenbaum-2004].
+La distinción es importante: **tener acceso técnico a un dato no determina que sea legítimo reutilizarlo para cualquier propósito**. La teoría de la {% include gloss-term.html lang="es" term="integridad contextual" def="Marco de privacidad que sostiene que un dato no es público ni privado en abstracto, sino según el ámbito, los actores y las normas que regulan su circulación." example="Un correo personal puede consultarse en privado para deduplicarlo, pero no compartirse en un índice público ni mezclarse con tareas externas." %} formula precisamente este problema: la privacidad depende no solo del dato, sino también del contexto, los actores y las normas que gobiernan su circulación [^nissenbaum-2004].
 
 <figure class="align-center">
 
@@ -135,7 +144,7 @@ La distinción es importante: **tener acceso técnico a un dato no determina que
 
 </figure>
 
-La tesis ofrece un buen ejemplo. Lo que entra al sistema público es una [instantánea del índice de investigación]({{ '/assets/data/memoria_gobernada/thesis-research-index-snapshot.json' | relative_url }}), no el corpus. El corte del 29 de agosto contiene 796 artefactos textuales derivados —316 auditorías, 244 reportes, 133 contratos, 71 pseudocódigos y 32 piezas de inventario, replicación o documentación—, además de 533 vínculos y 7 asuntos pendientes. Quedan fuera los documentos fuente, DTA, Parquet, PDF, imágenes, rutas, textos completos y microdatos. La búsqueda es deliberadamente léxica: FTS5 y TF-IDF ayudan a encontrar artefactos, pero no pretenden comprender la investigación.
+La tesis ofrece un buen ejemplo. Lo que entra al sistema público es una [instantánea del índice de investigación]({{ '/assets/data/memoria_gobernada/thesis-research-index-snapshot.json' | relative_url }}), no el corpus. El corte del 29 de agosto contiene 796 artefactos textuales derivados —316 auditorías, 244 reportes, 133 contratos, 71 pseudocódigos y 32 piezas de inventario, replicación o documentación—, además de 533 vínculos y 7 asuntos pendientes. Quedan fuera los documentos fuente, DTA, Parquet, PDF, imágenes, rutas, textos completos y microdatos. La búsqueda es deliberadamente léxica: {% include gloss-term.html lang="es" term="FTS5" def="Módulo de búsqueda de texto completo integrado en SQLite que indexa palabras exactas y frases con gran rapidez y sin necesidad de modelos neuronales." example="Permite ubicar al instante todos los reportes que mencionan un código de contrato específico." %} y TF-IDF ayudan a encontrar artefactos, pero no pretenden comprender la investigación.
 
 Hay un detalle más interesante que las cifras. La instantánea publicada sigue siendo fiel al corte que declara: su huella coincide con el manifiesto de ese momento. Sin embargo, el corpus continuó creciendo y llegó a 817 documentos, veintiuno más. Como el índice no se regeneró, `check-research-index` devuelve `2`: `document_count` y `source_fingerprint` ya no coinciden con el estado actual.
 
@@ -167,7 +176,7 @@ Probé `Qwen3-Embedding-0.6B` sobre una copia aislada de 319 contextos, sin toca
 La mejor configuración obtuvo **38 casos completos, 2 parciales y ningún fallo total** entre las cinco primeras posiciones. A partir de ahí probé varias mejoras posibles:
 
 * quitar el refuerzo léxico de BM25 mantuvo el mejor resultado;
-* añadir una instrucción genérica al *embedding* empeoró la recuperación y la abstención;
+* añadir una instrucción genérica al *embedding* empeoró la recuperación y la {% include gloss-term.html lang="es" term="abstención" def="Capacidad de un sistema de IA para reconocer que no tiene evidencia suficiente y negarse a responder en vez de improvisar." example="Ante una pregunta ajena al repositorio, devolver «sin evidencia» en lugar de traer un fragmento vagamente parecido." %};
 * `Qwen3-Reranker-0.6B` ordenó algo mejor los resultados, pero aumentó demasiado el tiempo de respuesta;
 * diversificar por repositorio y fusionar rankings tampoco resolvió los dos casos parciales.
 
@@ -177,7 +186,7 @@ Por eso, la siguiente prueba será incorporar información explícita sobre **li
 
 Mientras esos dos casos no se resuelvan de forma reproducible, la colección permanece en `staging`. En este sistema, **recordar que una mejora todavía no está demostrada también forma parte de la memoria**.
 
-## Tercera cucharada: un mapa que no se hace pasar por una mente
+## Cucharada 3: un mapa que no se hace pasar por una mente
 
 Después de ordenar qué puede entrar a la memoria, queda otra pregunta: **¿cómo mostrarla sin confundir una representación con la realidad?**
 

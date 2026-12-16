@@ -38,13 +38,22 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="en"
+  gloss_hint=true
+  lead="When **587.4 trillion CLP** in fiscal appraisals (9.4 million parcels) are spread across 6,891 neighbourhood units, **changing what you divide by changes the map**: per household or person there is almost no link with vulnerability, and the per-m² national pattern fades in urban areas."
+  c1="**The numerator and its leak:** out of 9,401,277 unique parcels, 271,150 (2.884%) fall outside any neighbourhood unit; hiding that remainder would distort the map."
+  c2="**The denominator rules:** switching from appraisal per household to per m² leaves only 19.9% of neighbourhood units in the same quartile, while 45.8% jump two or more."
+  c3="**Scale and concentration:** five municipalities hold 19.2% of the allocated tax base (Gini 0.7265), and shifting between region, municipality or neighbourhood changes the statistic (MAUP)."
+%}
+
 Most countries tax immovable property, and most of them argue about it badly. The argument usually skips the part that decides the answer: before any map is coloured, someone has to choose **what is added up, what it is divided by, over which territory it is aggregated, and which cases are left out**. Change any of those and the map can change while the underlying data stay identical.
 {: .text-justify}
 
 This post works through that problem with Chilean data, because Chile happens to publish the pieces needed to do it honestly: a national cadastre of every taxable property, and an official index that ranks small civic territories by socio-territorial vulnerability. The mechanics, though, are not Chilean. Any jurisdiction that assesses property for tax and then maps the result against a deprivation measure faces exactly the same four choices.
 {: .text-justify}
 
-A fiscal appraisal is not just a figure on a property-tax bill. It is the administrative yardstick the state uses to measure property value, and that yardstick matters: part of urban inequality is played out in land value, in who captures the land-value uplift and in who is left out of it (Sabatini, Cáceres and Cerda 2001[^sabatini2001]; López-Morales, Sanhueza, Espinoza and Órdenes 2019[^lopezmorales2019]).
+A {% include gloss-term.html lang="en" term="fiscal appraisal" def="An administrative valuation set by Chile's tax authority (SII) on land and buildings as the property-tax base; it is neither a market sale price nor residents' income." example="A house may sell for 180 million CLP on the market while carrying a lower fiscal appraisal based on its valuation zone and floor area." %} is not just a figure on a property-tax bill. It is the administrative yardstick the state uses to measure property value, and that yardstick matters: part of urban inequality is played out in land value, in who captures the land-value uplift and in who is left out of it (Sabatini, Cáceres and Cerda 2001[^sabatini2001]; López-Morales, Sanhueza, Espinoza and Órdenes 2019[^lopezmorales2019]).
 {: .text-justify}
 
 The question fits in one small fraction:
@@ -62,7 +71,7 @@ Adding up the assessed value inside a territory answers how much administrative 
 
 ## Reading contract
 
-I cross two Chilean administrative registers: the real-estate cadastre of the **Servicio de Impuestos Internos (SII)** —Chile's tax authority, roughly the counterpart of the IRS or HMRC— and the **Índice Global de Vulnerabilidad Socioterritorial (IGVUST)**, a socio-territorial vulnerability index published by the Ministry of Social Development and Family. The unit of analysis is the **neighbourhood unit**, not the parcel, the household or the person.
+I cross two Chilean administrative registers: the real-estate cadastre of the **Servicio de Impuestos Internos (SII)** —Chile's tax authority, roughly the counterpart of the IRS or HMRC— and the **Índice Global de Vulnerabilidad Socioterritorial (IGVUST)**, a socio-territorial vulnerability index published by the Ministry of Social Development and Family. The unit of analysis is the {% include gloss-term.html lang="en" term="neighbourhood unit" def="A local civic territory (unidad vecinal, UV) drawn for neighbourhood organisation in Chile; unlike a census mesh, it does not tile the entire country parcel by parcel." example="In several rural municipalities, UVs cover the main town while leaving vast rural parcels outside any UV." %}, not the parcel, the household or the person.
 {: .text-justify}
 
 A word on that unit, because it has no clean equivalent elsewhere and it drives half of what follows. A Chilean **unidad vecinal (UV)** is a civic territory drawn for neighbourhood organisation and local participation — closer to a British ward or an American neighbourhood association boundary than to a census tract. Crucially, **it was never designed to tile the country**. Large stretches of rural Chile belong to no UV at all. A census geography would cover everything by construction; this one does not, and pretending otherwise is the first way to get the map wrong.
@@ -78,7 +87,7 @@ A word on that unit, because it has no clean equivalent elsewhere and it drives 
 | **Neighbourhood unit (UV)** | Territory defined for neighbourhood organisation and participation. | An exhaustive mesh covering all of Chile parcel by parcel. |
 | **Denominator** | The magnitude the allocated appraisal is divided by. | Small print added afterwards: it defines the question. |
 
-The RSH matters because it is the source of the households and people I use as denominators. Nationally it is broad —around 85% of the population— but it does not cover every municipality equally. In municipalities with low relative RSH enrolment, as can happen in the wealthiest districts of Santiago, an indicator "per RSH household" can inflate because the denominator is narrow, not because there is more appraised value. That is a coverage artefact, not a finding.
+The {% include gloss-term.html lang="en" term="RSH" def="Registro Social de Hogares: Chile's administrative registry for targeting social benefits (nearly 16 million people in this cut), whose coverage varies widely across municipalities." example="In a wealthy district with fewer households enrolled in the RSH, dividing total property value by enrolled households artificially inflates the per-household ratio." %} matters because it is the source of the households and people I use as denominators. Nationally it is broad —around 85% of the population— but it does not cover every municipality equally. In municipalities with low relative RSH enrolment, as can happen in the wealthiest districts of Santiago, an indicator "per RSH household" can inflate because the denominator is narrow, not because there is more appraised value. That is a coverage artefact, not a finding.
 {: .text-justify}
 
 Fiscal appraisal is also not market price: the SII builds it from the characteristics of the property and its homogeneous valuation zone, not from an observed transaction. It can be a useful territorial signal as long as it keeps its surname, **fiscal** — Rosen's (1974[^rosen1974]) hedonic price theory explains why surroundings weigh on the valuation of a differentiated good such as housing, but this post observes neither transactions nor household wealth.
@@ -110,7 +119,7 @@ I aggregated the fiscal appraisal of SII parcels to UV scale and compared it aga
 The short answer: per household and per person there is almost no relationship with vulnerability. Per square metre a strong national relationship appears, but it dissolves when you look only at predominantly urban UVs. This is not a glamorous paradox between wealth and vulnerability. It is more sober, and therefore more useful: **the denominator, the universe and the scale are part of the result**.
 {: .text-justify}
 
-A warning before continuing: none of this says how much the people living there earn, what their house is worth on the market, or who owns it. Turning a territorial association into a statement about persons is precisely the ecological inference Robinson (1950[^robinson1950]) warned about more than seventy years ago.
+A warning before continuing: none of this says how much the people living there earn, what their house is worth on the market, or who owns it. Turning a territorial association into a statement about persons is precisely the {% include gloss-term.html lang="en" term="ecological inference" def="The fallacy of attributing to individual people or families a pattern observed only in aggregated totals or averages of geographic areas." example="A high average fiscal appraisal in a neighbourhood unit does not prove that every resident living there earns a high income." %} Robinson (1950[^robinson1950]) warned about more than seventy years ago.
 {: .text-justify}
 
 ## Before the spoonfuls: why we tax what cannot move
@@ -135,7 +144,7 @@ Seen that way, the cadastre stops being a collection of tax rolls and becomes wh
 The original extract holds **10,343,893 records**. A record is not the same as a unique parcel; administrative databases have echoes too. After deduplicating the cadastral key —municipality, block and parcel number— **9,401,277 parcels** remain. The goal is to distribute their appraised value across **6,891 UVs** before testing any denominator.
 {: .text-justify}
 
-Parcels and UVs are both polygons, but their boundaries do not coincide. A parcel can fall entirely inside one UV, straddle several, or touch none. I use areal apportionment by intersection area, a form of areal interpolation (Goodchild, Anselin and Deichmann 1993[^goodchild1993]):
+Parcels and UVs are both polygons, but their boundaries do not coincide. A parcel can fall entirely inside one UV, straddle several, or touch none. I use areal apportionment by intersection area, a form of {% include gloss-term.html lang="en" term="areal interpolation" def="A geospatial method for transferring values between two maps with non-matching boundaries by splitting each amount according to overlapping area." example="If a parcel lies 60% inside one neighbourhood unit and 40% in the adjacent one, 60% of its appraisal goes to the first and 40% to the second." %} (Goodchild, Anselin and Deichmann 1993[^goodchild1993]):
 {: .text-justify}
 
 $$
@@ -310,7 +319,7 @@ $$
 Grouping by region, $$T = 1.2042$$ and 81.0% stays within regions. Regrouping by municipality, the between-group part reaches 56.9%. The municipality does not "reveal" segregation by magic: when you refine a partition, part of the inequality shifts from the within component to the between component by construction (Shorrocks 1984[^shorrocks1984]).
 {: .text-justify}
 
-That is the modifiable areal unit problem, or MAUP (Fotheringham and Wong 1991[^fotheringham1991]). The same parcels can produce different statistics depending on whether they are grouped into regions, municipalities or UVs. Scale does not decorate the result: it defines it. Which is why it matters what the UV actually is before using it as a container: if the unit does not correspond to a territory with its own meaning, the statistic it produces inherits that mismatch.
+That is the {% include gloss-term.html lang="en" term="modifiable areal unit problem, or MAUP" def="A statistical effect whereby the exact same underlying data yield different results when aggregated into geographic zones of different sizes or shapes." example="The same cadastre shifts how much inequality appears between groups depending on whether parcels are grouped by region, municipality or UV." %} (Fotheringham and Wong 1991[^fotheringham1991]). The same parcels can produce different statistics depending on whether they are grouped into regions, municipalities or UVs. Scale does not decorate the result: it defines it. Which is why it matters what the UV actually is before using it as a container: if the unit does not correspond to a territory with its own meaning, the statistic it produces inherits that mismatch.
 {: .text-justify}
 
 Second brake: IGVUST quartiles order UVs, not people. The most vulnerable quartile gathers 25% of the units, but **2,032,893 of 15,978,644 RSH people (12.7%)**. A choropleth can over-represent dispersed rural territory even when its colours are perfectly computed.

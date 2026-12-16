@@ -38,6 +38,15 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="en"
+  gloss_hint=true
+  lead="Saving notes is useless if assistants cannot find the right record or invent answers when evidence is missing. This second part turns `penta-agent`'s shared memory into a traceable, measured, and rebuildable retrieval layer."
+  c1="**Searching by meaning and exact words:** five signals are combined—dense vectors (`bge-m3` in Qdrant), exact text in local files (JSONL), BM25, recency, and lifecycle—while keeping plain-text files as the source of truth."
+  c2="**Testing with tough queries:** across 40 questions (32 positive and 8 out-of-scope traps), hybrid retrieval reaches 0.9896 `Recall@5`, 0.9479 `MRR`, and 8/8 negative rejections; isolating the fallback without Qdrant drops recall to 0.8177."
+  c3="**Clear limits:** a weekly regression gate guards against backsliding, but retrieving the right file still does not prove final answer faithfulness or resolve conflicting versions."
+%}
+
 In the [first post]({{ "/ia/productividad/desarrollo/multiagente-penta-agent-modelos/" | relative_url }}) I described how I organized my local multi-agent setup, `penta-agent`: Codex executes, Claude reviews, other agents enter in bounded ways, and the human keeps closure authority. I also argued that operational memory should not depend on a single conversation or be confused with the vector index.
 {: .text-justify}
 
@@ -68,7 +77,7 @@ To organize that "memory" in my own setup, I separated its operational layers:
 | Episodic history | How did a session unfold? | Selected Markdown handoffs, compact context events, and operational logs; full sessions are not indexed raw. |
 | Working context | What context do I need to provide now? | MCP `experience-memory` (`experience_status`, `recall_experience`) consumed by the `recall-context` skill. |
 
-The distinction matters. A retrieved result is not yet a verified decision. It is a clue that must preserve provenance, date, and a link to its source. In the current contract, local JSONL/YAML files are the source of truth; Qdrant is rebuilt from them. If the index contradicts a current file, the file wins, and the right fix is to reindex or correct ingestion, not to publish vector proximity as if it were final evidence.
+The distinction matters. A retrieved result is not yet a verified decision. It is a clue that must preserve provenance, date, and a link to its source. In the current contract, local JSONL/YAML files are the source of truth; {% include gloss-term.html lang="en" term="Qdrant" def="A database built to store and search numeric vectors so text passages can be matched by closeness in meaning." example="Here it holds derived search indexes that can be wiped and rebuilt directly from local files." %} is rebuilt from them. If the index contradicts a current file, the file wins, and the right fix is to reindex or correct ingestion, not to publish vector proximity as if it were final evidence.
 {: .text-justify}
 
 The actual flow ended up like this:
@@ -81,7 +90,7 @@ The actual flow ended up like this:
 
 ### RAG, without turning it into magic
 
-A language model stores part of what it learned during training in its parameters. That memory does not necessarily include what I decided yesterday in a local repository. Retrieval-Augmented Generation, or RAG, adds an external memory: before answering, a retriever searches for relevant passages and gives them to the generative model as context.[^rag]
+A language model stores part of what it learned during training in its parameters. That memory does not necessarily include what I decided yesterday in a local repository. Retrieval-Augmented Generation, or {% include gloss-term.html lang="en" term="RAG" def="An architecture in which a retriever fetches relevant passages from an external store before a language model writes its answer." example="Instead of relying on training memory alone, the model first reads matching repository notes and answers from that context." %}, adds an external memory: before answering, a retriever searches for relevant passages and gives them to the generative model as context.[^rag]
 {: .text-justify}
 
 In my implementation, `experience-memory` acts as the retriever: it queries Qdrant, fuses signals with the canonical records, and returns candidates through MCP. Codex, Claude, or Gemini then use that context according to the workflow. That is why I prefer to describe this as **retrieval-augmented agents** rather than as an "autonomous RAG": storing and ordering fragments is not the same as reasoning over them.
@@ -89,7 +98,7 @@ In my implementation, `experience-memory` acts as the retriever: it queries Qdra
 
 ### Searching by meaning and by words
 
-Semantic search transforms each fragment into a vector. The query is represented with the same model and then compared by orientation through cosine similarity:
+Semantic search transforms each fragment into a vector. The query is represented with the same model and then compared by orientation through {% include gloss-term.html lang="en" term="cosine similarity" def="A geometric measure of how closely two numeric representations point in the same direction, regardless of their length." example="Two differently worded sentences expressing the same idea form a narrow angle and score close to 1." %}:
 {: .text-justify}
 
 $$
@@ -101,13 +110,13 @@ $$
 If the query and the document point in similar directions, their similarity increases. This makes it possible to find paraphrases even when they do not share the exact same words.
 {: .text-justify}
 
-Lexical search covers the complementary problem: identifiers, acronyms, paths, proper names, and exact terms. BM25 does more than count matches; it weighs term rarity and frequency, saturates repetitions, and partially adjusts for document length.[^bm25]
+Lexical search covers the complementary problem: identifiers, acronyms, paths, proper names, and exact terms. {% include gloss-term.html lang="en" term="BM25" def="A classic exact-keyword ranking formula that rewards rarer terms while preventing word repetition or long documents from distorting the score." example="It immediately pinpoints an exact error code or file path that meaning-only search might blur." %} does more than count matches; it weighs term rarity and frequency, saturates repetitions, and partially adjusts for document length.[^bm25]
 {: .text-justify}
 
 Today I combine five signals:
 {: .text-justify}
 
-- dense search in Qdrant with `bge-m3` embeddings;
+- dense search in Qdrant with `bge-m3` {% include gloss-term.html lang="en" term="embeddings" def="Lists of numbers that encode a passage's meaning so queries can match conceptually related notes without sharing exact words." example="With multilingual embeddings, a query in English can retrieve a technical note written in Spanish." %};
 - lexical fallback over canonical `context` events;
 - BM25 sparse vector with `Qdrant/bm25`;
 - event recency;
@@ -154,7 +163,7 @@ I also did not chunk the whole workspace indiscriminately. The `context` ingesti
 
 ### A question set that makes the system uncomfortable
 
-I evaluated with a local golden set of 40 questions: 32 positives and 8 negatives. Positive cases point to expected documents through suffixes relative to the workspace; the evaluator does not open or emit the source content. Difficulty labels are not mutually exclusive: there are 10 exact-keyword cases, 9 paraphrase cases, 7 cross-language cases, 3 colloquial cases, and 4 multi-document cases. Negatives include cooking, sports, finance, science, and unrelated technology queries.
+I evaluated with a local {% include gloss-term.html lang="en" term="golden set" def="A fixed, curated collection of test questions with expected answers used to measure whether changes improve or hurt performance." example="Here it combines 32 queries with known target documents and 8 unrelated queries the retriever must reject." %} of 40 questions: 32 positives and 8 negatives. Positive cases point to expected documents through suffixes relative to the workspace; the evaluator does not open or emit the source content. Difficulty labels are not mutually exclusive: there are 10 exact-keyword cases, 9 paraphrase cases, 7 cross-language cases, 3 colloquial cases, and 4 multi-document cases. Negatives include cooking, sports, finance, science, and unrelated technology queries.
 {: .text-justify}
 
 I annotated expected answers manually against selected handoffs and relative paths. That makes the set useful for development and regression, not as an independent benchmark. If I use the same file to calibrate thresholds and then celebrate the result, I cannot treat it as independent evidence.

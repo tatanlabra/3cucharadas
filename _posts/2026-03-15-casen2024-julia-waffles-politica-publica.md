@@ -61,9 +61,17 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  gloss_hint=true
+  lead="El promedio nacional de CASEN 2024 esconde diferencias enormes entre regiones —como 13,0 % de pobreza extrema en La Araucanía frente a 4,2 % en Magallanes— y diseñar política social solo con la media del país puede repartir mal los recursos."
+  c1="**Diseño muestral y expansión:** usando el factor `expr` sobre 20,13 millones de personas e intervalos de diseño complejo, todas las cifras coinciden con BIDAT con menos de 3×10⁻⁶ pp de diferencia."
+  c2="**Flujo reproducible en Julia:** el código calcula intervalos al 95 % por linealización de Taylor y asigna exactamente 100 celdas por gráfico waffle con el método de resto mayor."
+  c3="**Brechas regionales robustas:** educación superior completa (14,5 pp), FONASA (15,2 pp), Isapre (16,3 pp), no pobreza (18,6 pp) y pobreza extrema (8,8 pp) muestran brechas significativas con intervalos que no se superponen."
+%}
+
 En Chile, **La Araucanía registra 13.0% de pobreza extrema; Magallanes, 4.2%**. Son 8.8 puntos porcentuales de diferencia — y si un servicio público de nivel central o local (GOREs/Municipios) diseñan su intervención usando solo el promedio nacional (6.9%), o despreciando las diferencias regionales, podrían equivocarse en asignar recursos o distribuir sus componentes.
 
-Este post documenta un análisis reproducible de CASEN 2024 en [Julia](https://julialang.org), con validación cruzada de cifras oficiales públicas en BIDAT y buena trazabilidad  del flujo en la repo.
+Este post documenta un análisis reproducible de {% include gloss-term.html term="CASEN" def="Encuesta de Caracterización Socioeconómica Nacional de Chile, realizada por el Ministerio de Desarrollo Social y Familia para medir pobreza, ingresos, educación, salud y vivienda en los hogares del país." example="Permite comparar la pobreza extrema entre La Araucanía y Magallanes bajo una misma metodología oficial." %} 2024 en [Julia](https://julialang.org), con validación cruzada de cifras oficiales públicas en BIDAT y buena trazabilidad  del flujo en la repo.
 
 **Tres hallazgos para comenzar — estadísticamente robustos:**
 
@@ -71,7 +79,7 @@ Este post documenta un análisis reproducible de CASEN 2024 en [Julia](https://j
 - **Cobertura FONASA**: La Araucanía 91.1% [90.2%, 92.0%] versus Metropolitana 75.9% [75.0%, 76.7%] — brecha de **15.2 pp con CIs no superpuestos**.
 - **Educación superior completa**: Metropolitana 34.9% [34.0%, 35.7%] versus Maule 20.4% [19.2%, 21.6%] — brecha de **14.5 pp con CIs no superpuestos**.
 
-Los IC son del 95 % y fueron calculados por **Taylor linearization** ([wiki](https://en.wikipedia.org/wiki/Linearization)) para el diseño muestral complejo de CASEN (estratificado bietápico, ponderadores `expr`). Que los CIs no se superpongan implica que estas diferencias regionales son estadísticamente significativas al nivel convencional.
+Los IC son del 95 % y fueron calculados por **Taylor linearization** ([wiki](https://en.wikipedia.org/wiki/Linearization)) para el {% include gloss-term.html term="diseño muestral complejo" def="Forma de seleccionar encuestados que agrupa el territorio en estratos y conglomerados con distintas probabilidades de selección, en vez de sortear personas al azar simple." example="En CASEN se sortean sectores y manzanas antes que hogares, por lo que los márgenes de error exigen fórmulas específicas." %} de CASEN (estratificado bietápico, ponderadores `expr`). Que los CIs no se superpongan implica que estas diferencias regionales son estadísticamente significativas al nivel convencional.
 
 ---
 
@@ -125,7 +133,7 @@ Cobertura por dimensión analizada:
 
 ### Resultados nacionales ponderados
 
-Los porcentajes siguientes corresponden a proporciones ponderadas con `expr`, validadas contra datos oficiales en BIDAT. La diferencia con los valores oficiales es < 3×10⁻⁶ pp.
+Los porcentajes siguientes corresponden a {% include gloss-term.html term="proporciones ponderadas" def="Porcentajes donde cada persona encuestada aporta según su factor de expansión, es decir, cuántas personas de la población total representa." example="Si un hogar encuestado tiene un factor expr de 400, su respuesta pesa como 400 personas al calcular el total regional." %} con `expr`, validadas contra datos oficiales en BIDAT. La diferencia con los valores oficiales es < 3×10⁻⁶ pp.
 
 {: .table-caption}
 **Tabla 3** — Distribución nacional ponderada (CASEN 2024, principales categorías)
@@ -157,7 +165,7 @@ El pipeline corre de punta a punta con `julia --project=. scripts/run_all.jl` (o
 
 ### Taylor linearization: SE e IC del diseño complejo
 
-Se implementó el estimador de Taylor para proporciones en dominios (regiones). La variable linearizada para la proporción $\hat{p}_d$ en dominio $d$ es:
+Se implementó el {% include gloss-term.html term="estimador de Taylor" def="Aproximación estadística que calcula el margen de error de promedios y porcentajes en encuestas complejas respetando estratos, conglomerados y factores de expansión." example="Evita subestimar el error de muestreo en regiones pequeñas, donde las fórmulas simples darían intervalos artificialmente estrechos." %} para proporciones en dominios (regiones). La variable linearizada para la proporción $\hat{p}_d$ en dominio $d$ es:
 
 $$z_j = \frac{1(j \in d)\,(1(\text{cat}_j = C) - \hat{p}_d)}{\hat{N}_d}$$
 
@@ -180,7 +188,7 @@ Se usan todos los PSU del diseño (incluidos los fuera del dominio, con $z_j = 0
 
 ### Resto Mayor o "Largest remainder": por qué importa en un waffle chart
 
-Un waffle chart de 100 celdas exige que las proporciones sumen exactamente 100 enteros. El redondeo directo introduce errores acumulados que hacen que la suma sea 99 o 101. Este flujo usa el algoritmo de **largest remainder**, que garantiza la suma exacta introduciendo una imprecisión en post de la visualización (tomenlo como una choreza visual solamente):
+Un {% include gloss-term.html term="waffle chart" def="Gráfico compuesto por una cuadrícula de 100 celdas iguales donde cada celda representa un 1 % del total, ideal para leer proporciones de un vistazo." example="En pobreza por ingresos, 7 celdas coloreadas muestran de forma inmediata un 7 % de pobreza extrema sobre 100 personas." %} de 100 celdas exige que las proporciones sumen exactamente 100 enteros. El redondeo directo introduce errores acumulados que hacen que la suma sea 99 o 101. Este flujo usa el algoritmo de **largest remainder**, que garantiza la suma exacta introduciendo una imprecisión en post de la visualización (tomenlo como una choreza visual solamente):
 
 ```julia
 """
@@ -248,7 +256,7 @@ En todos los casos los IC no se superponen: las brechas son estadísticamente si
 
 ## Cierre: tres preguntas para quienes usan la encuesta
 
-Si usas CASEN 2024 para caracterización territorial u otros usos donde variables a nivel regional son relevantes, piensalo dos veces antes de usar un dato puntual (sin su intervalo de confianza):
+Si usas CASEN 2024 para caracterización territorial u otros usos donde variables a nivel regional son relevantes, piensalo dos veces antes de usar un dato puntual (sin su {% include gloss-term.html term="intervalo de confianza" def="Rango de valores alrededor de una estimación muestral que cuantifica la incertidumbre del muestreo y muestra con qué precisión conocemos la cifra real." example="Decir 13,0 % con IC 95 % entre 11,8 % y 14,1 % indica que la tasa real probablemente cae dentro de esa franja." %}):
 
 1. **¿Tus resultados están validados contra BIDAT y tienen IC de diseño?** Una diferencia de más de 1×10⁻⁵ pp respecto a las tablas oficiales no es técnica: es de proceso. Y sin IC de diseño complejo, una brecha de 8 pp puede parecer evidencia cuando es ruido en regiones pequeñas.
 2. **¿Estás usando el factor de expansión correcto?** `expr` corresponde a los dominios nacional y regional; disponer de `expc` no garantiza representatividad comunal. Los factores no son intercambiables y deben acompañarse del dominio y alcance de la inferencia.

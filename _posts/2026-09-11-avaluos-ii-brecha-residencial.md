@@ -53,6 +53,15 @@ ai_disclosure:
     audio: generated
 ---
 
+{% include post-takeaway.html
+  lang="es"
+  gloss_hint=true
+  lead="Que el Censo 2024 cuente más viviendas que los roles habitacionales del SII **no prueba omisiones ni deuda tributaria**: parte se explica por usos mixtos (76.493 roles), campamentos y sitios compartidos. Para priorizar revisiones importa cruzar **brecha pendiente y avalúo registrado**."
+  c1="**Medir sin saltar a omisión:** ampliar el filtro SII a construcciones residenciales dentro de otros destinos aporta 76.493 roles; descontar campamentos con dato reduce 4,52 % la suma de brechas comunales positivas (59,4 % en Alto Hospicio; 2,2 % en Puerto Montt)."
+  c2="**Dónde pesa en pesos:** 15 comunas combinan residuo positivo y mediana sobre el monto exento ($60,03 millones). En escenarios hipotéticos, Lo Barnechea (2.300 unidades) supera en impacto monetario a Iquique (18.949) por tener avalúos mucho mayores."
+  c3="**Bajar al predio:** pasar de una señal comunal a una obligación real exige identificar cada inmueble, su rol, sus fechas y sus exenciones, distinguiendo cobertura, valoración y cobro."
+%}
+
 En el [primer post de avalúos](/datos/python/territorio/avaluo-vulnerabilidad-unidad-vecinal/), cambiar el denominador cambiaba el mapa. Ahora me interesa una pregunta anterior al impuesto: **si el Censo cuenta más viviendas que los roles habitacionales del SII, ¿por dónde conviene empezar a revisar?**
 
 Una discrepancia persistente en comunas cuyos predios registrados presentan avalúos altos puede justificar una revisión tributaria, bajo el supuesto de que los eventuales inmuebles omitidos fueran comparables a ellos. Si una revisión los encontrara, correspondería comprobar si su incorporación o actualización genera una obligación tributaria.
@@ -64,7 +73,7 @@ Cruzo esa diferencia con los usos residenciales registrados dentro de roles de o
 
 ## Primera cucharada: medir la diferencia sin convertirla en omisión
 
-Comparo **todas las viviendas particulares del Censo 2024**, ocupadas y desocupadas, con los **roles de destino habitacional —código H— del primer semestre de 2026**. El primer recuento corresponde a viviendas; el segundo, a bienes raíces registrados para fines tributarios.
+Comparo **todas las viviendas particulares del Censo 2024**, ocupadas y desocupadas, con los {% include gloss-term.html term="roles de destino habitacional —código H—" def="Identificadores tributarios que el SII asigna a cada bien raíz cuyo uso principal registrado es vivienda; un solo rol puede abarcar varias casas o no coincidir con el conteo censal." example="Un terreno con dos casas interiores suele figurar como un solo rol habitacional en el SII, pero como dos viviendas en el Censo." %} del primer semestre de 2026. El primer recuento corresponde a viviendas; el segundo, a bienes raíces registrados para fines tributarios.
 
 No hay una equivalencia uno a uno. Un predio puede contener varias viviendas y una vivienda puede estar en un predio agrícola, excluido por el filtro habitacional. Tampoco coinciden las fechas. Por eso, viviendas menos roles es una **diferencia entre recuentos**, no un conteo de "viviendas sin rol".
 
@@ -98,7 +107,7 @@ En Alto Hospicio, la diferencia inicial es de **15.368**. Si se descuentan los *
 | Valparaíso | 32.533 | 2.572 | 29.961 | 7,9 % |
 | Puerto Montt | 29.036 | 632 | 28.404 | 2,2 % |
 
-Este descuento es una prueba de sensibilidad, no una explicación demostrada. Supone una unidad de diferencia por hogar de campamento; no tiene la evidencia de pertenencia y no superposición que sí permite unir dos grupos de roles del mismo archivo SII. Varios hogares pueden compartir vivienda, el terreno puede tener un rol matriz y las fechas pueden diferir. Además, la capa utilizada tiene **222 polígonos sin conteo**: dato faltante no significa ausencia de hogares. La interpretación de su campo `HOGARESCEN` se detalla en las notas metodológicas.
+Este descuento es una {% include gloss-term.html term="prueba de sensibilidad" def="Ejercicio que varía un supuesto explícito para ver cuánto cambian los resultados, sin afirmar que ese supuesto ocurra exactamente así en la realidad." example="Descontar un hogar de campamento por unidad de brecha muestra que Alto Hospicio cambia mucho (59,4 %) y Puerto Montt casi nada (2,2 %)." %}, no una explicación demostrada. Supone una unidad de diferencia por hogar de campamento; no tiene la evidencia de pertenencia y no superposición que sí permite unir dos grupos de roles del mismo archivo SII. Varios hogares pueden compartir vivienda, el terreno puede tener un {% include gloss-term.html term="rol matriz" def="Número de rol único que agrupa un terreno o edificio completo antes de que se subdivida en roles individuales por casa o departamento." example="Un condominio o loteo nuevo puede existir en terreno con decenas de viviendas mientras administrativamente aún figura bajo un solo rol matriz." %} y las fechas pueden diferir. Además, la capa utilizada tiene **222 polígonos sin conteo**: dato faltante no significa ausencia de hogares. La interpretación de su campo `HOGARESCEN` se detalla en las notas metodológicas.
 
 El descuento tampoco representa una exención tributaria: es un supuesto analítico. El SII contempla la tasación de construcciones no regularizadas[^sii2026]; la situación de cada inmueble debe verificarse.
 
@@ -168,13 +177,13 @@ En un ejemplo puramente hipotético, si una proporción $$p_v$$ de las **viviend
 
 ## Segunda cucharada: distinguir una brecha grande de una revisión con interés tributario
 
-El tamaño de la diferencia no basta para anticipar su relevancia tributaria. Las quince comunas, sus avalúos y los escenarios de impuesto de esta cucharada usan el mismo universo de referencia de las barras: roles de destino principal H del espejo de julio, no la nueva unión de la descarga directa. Para añadir contexto, observo los avalúos de esos **predios habitacionales que sí están registrados**: su media, su mediana y la proporción que supera el monto exento general.
+El tamaño de la diferencia no basta para anticipar su relevancia tributaria. Las quince comunas, sus avalúos y los escenarios de impuesto de esta cucharada usan el mismo universo de referencia de las barras: roles de destino principal H del espejo de julio, no la nueva unión de la descarga directa. Para añadir contexto, observo los avalúos de esos **predios habitacionales que sí están registrados**: su media, su mediana y la proporción que supera el {% include gloss-term.html term="monto exento general" def="Valor límite de avalúo fiscal bajo el cual una vivienda no paga contribuciones; solo la parte del avalúo que excede ese piso queda afecta a impuesto." example="Con un umbral de $60,03 millones, una vivienda avaluada en $65 millones tributa únicamente sobre los $4,97 millones que sobrepasan ese monto." %}.
 
 En el primer semestre de 2026, ese monto era de **60.030.710 pesos**, según el ejemplo oficial del SII[^sii2026]. Comparo cada avalúo con el umbral del mismo período. Superarlo no basta para determinar una contribución exigible: deben revisarse los beneficios y las exenciones aplicables.
 
 El avalúo fiscal no es el precio de venta[^sii2026]. Considera tanto el terreno como la construcción y sus características. Por eso, **materiales aceptables no significan avalúo alto**: una vivienda de buena materialidad en suelo de menor valor puede quedar bajo el monto exento, mientras otra más modesta en suelo caro puede superarlo. El SII explica los componentes de esta valoración en su guía de avalúo fiscal[^sii2026].
 
-La media puede subir por unos pocos valores muy altos. La mediana muestra el centro de la distribución, y el porcentaje sobre el umbral indica qué tan extendida está esa condición. Son resúmenes complementarios de los mismos predios, no pruebas independientes de omisión.
+La media puede subir por unos pocos valores muy altos. La {% include gloss-term.html term="mediana" def="Valor central que deja la mitad de los predios por debajo y la otra mitad por encima; a diferencia del promedio (media), no se dispara por unos pocos inmuebles de muy alto valor." example="En Iquique la mediana apenas supera el monto exento ($60,24 millones), mientras la media sube a $73,84 millones empujada por los avalúos más altos." %} muestra el centro de la distribución, y el porcentaje sobre el umbral indica qué tan extendida está esa condición. Son resúmenes complementarios de los mismos predios, no pruebas independientes de omisión.
 
 ### Un filtro explícito: residuo positivo y mediana sobre el monto exento
 
@@ -257,7 +266,7 @@ Los escenarios anteriores dan escala al supuesto, pero para cuantificar obligaci
 
 El diccionario catastral del SII[^siisf] define el campo semestral disponible como contribución **con aseo**. No se lo usa como impuesto neto. Los cuadros comunales oficiales revisados distinguen componentes, pero abarcan otros destinos no agrícolas: **dividir ese total por roles habitacionales produciría un promedio de universos incompatibles**. La [auditoría de fuentes](/catastro_sii_brecha/data/fiscal-gap/source-audit.json) conserva este límite; el cálculo normativo no lo concilia ni lo elimina.
 
-Determinar un impuesto, girarlo y recaudarlo son etapas distintas. El SII determina los avalúos y giros; la Tesorería General de la República recauda[^tgrsf]. Además, la distribución mediante el Fondo Común Municipal[^sii2026] impide equiparar el impuesto asociado a una comuna con ingresos retenidos íntegramente por su municipio.
+Determinar un impuesto, girarlo y recaudarlo son etapas distintas. El SII determina los avalúos y giros; la Tesorería General de la República recauda[^tgrsf]. Además, la distribución mediante el {% include gloss-term.html term="Fondo Común Municipal" def="Mecanismo solidario que reúne una parte importante de las contribuciones recaudadas en las comunas de mayores ingresos y la redistribuye hacia municipios con menos recursos propios." example="Un peso adicional cobrado en contribuciones en una comuna no queda necesariamente entero en su presupuesto local." %}[^sii2026] impide equiparar el impuesto asociado a una comuna con ingresos retenidos íntegramente por su municipio.
 
 La guía de Grote y Wen (2024[^grote2024], pp. 16–18) ayuda a ordenar el problema: distingue cobertura, valoración y cobro, y propone contrastar cartografía, terreno y registros. Sirve para diseñar una verificación, no para importar un coeficiente de recaudación a estas comunas.
 

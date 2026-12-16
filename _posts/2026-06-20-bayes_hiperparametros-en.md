@@ -38,16 +38,25 @@ ai_disclosure:
     hero: generated
 ---
 
-Imagine a tabular model with 10 values of <span class="text-nowrap">learn_rate</span>, 8 of <span class="text-nowrap">max_depth</span>, 5 of <span class="text-nowrap">sample_rate</span> and 5 of <span class="text-nowrap">col_sample_rate</span>. A Cartesian grid would train **2,000 models**. With 5-fold cross-validation, the operational count rises to **10,000 internal fits**. On a machine with limited RAM, VRAM or CPU, that is not necessarily more rigor: it can be just an expensive way of ignoring what was learned in previous evaluations.
+{% include post-takeaway.html
+  lang="en"
+  gloss_hint=true
+  lead="Testing settings blindly explodes compute—from 2,000 models to 10,000 fits under 5-fold cross-validation—while ignoring every prior run. Bayesian optimization adds statistical memory to the search, yet only pays off when the predictive question and validation design are solid."
+  c1="**Two ranking problems:** ordering households by relative vulnerability with EBM (excluding direct income to prevent leakage) and prioritizing ecommerce customers with H2O XGBoost (keeping propensity separate from causal uplift)."
+  c2="**Experiment before algorithm:** lock unit, target, instability-penalized metric, out-of-sample split, and budget first, then benchmark Bayesian search in Optuna against random search."
+  c3="**Hybrid workflow:** an LLM can suggest sensible search ranges and audit failed trials alongside Bayesian optimization, while out-of-sample validation remains the final court."
+%}
+
+Imagine a tabular model with 10 values of <span class="text-nowrap">learn_rate</span>, 8 of <span class="text-nowrap">max_depth</span>, 5 of <span class="text-nowrap">sample_rate</span> and 5 of <span class="text-nowrap">col_sample_rate</span>. A Cartesian grid would train **2,000 models**. With 5-fold {% include gloss-term.html lang="en" term="cross-validation" def="A procedure that splits the data into several folds, trains the model while holding out one fold at a time, and averages performance to gauge how well it generalizes." example="Under 5-fold cross-validation, each setting is trained and scored 5 separate times before being ranked." %}, the operational count rises to **10,000 internal fits**. On a machine with limited RAM, VRAM or CPU, that is not necessarily more rigor: it can be just an expensive way of ignoring what was learned in previous evaluations.
 {: .text-justify}
 
-This post proposes using Bayesian optimization (BO) as an external decision layer in Python. It does not always win. It wins when the problem looks like this: an expensive objective function, a bounded search space, a reasonably stable metric and a limited budget.
+This post proposes using {% include gloss-term.html lang="en" term="Bayesian optimization" def="A sequential search strategy that fits a probabilistic surrogate to prior trials so it can choose the most promising hyperparameter configuration to evaluate next." example="Instead of testing 2,000 points blindly, it evaluates a few dozen guided by regions where the metric improved." %} (BO) as an external decision layer in Python. It does not always win. It wins when the problem looks like this: an expensive objective function, a bounded search space, a reasonably stable metric and a limited budget.
 {: .text-justify}
 
 
 **Three ideas to start with:**
 
-- **BO does not assume that the hyperparameter follows a particular distribution.** In the classic case with Gaussian processes, what is modeled probabilistically is the objective function evaluated at different points of the hyperparameter space.
+- **BO does not assume that the hyperparameter follows a particular distribution.** In the classic case with {% include gloss-term.html lang="en" term="Gaussian processes" def="A probabilistic surrogate model that predicts both the expected score of an untested setting and the uncertainty around that prediction." example="After testing tree depths 4 and 10, it estimates an expected metric and an uncertainty band for depth 7 before training it." %}, what is modeled probabilistically is the objective function evaluated at different points of the hyperparameter space.
 - **Random search is still a serious baseline.** Bergstra and Bengio (2012[^bergstra2012]) showed that it can be far more efficient than a grid when not all hyperparameters matter equally. BO starts from there and adds statistical memory.
 - **Optimizing hyperparameters does not fix a bad objective function.** In RSH, for example, one could model a circularity (what is now called "information leakage" 🌊). In ecommerce — not my field (comments welcome) — it would be confusing propensity with causality. In both cases, BO can find a solution faster if the predictive design is well posed.
 
@@ -80,7 +89,7 @@ This post does not yet compare empirical results (the second leg), but I have te
 I want to use two examples with equal weight. One comes from the public world: ranking households by relative vulnerability using a public RSH sample (on the territorial reading of social data in Chile I wrote earlier in [CASEN 2024 in 3 spoonfuls]({{ "/datos/politica-publica/julia/casen/casen2024-julia-waffles-politica-publica/" | relative_url }})). The other comes from the private world: ranking customers, sessions or contacts by the expected value of a commercial action in ecommerce.
 {: .text-justify}
 
-They are not equivalent in substance. The first has consequences for public legitimacy; the second, for commercial efficiency. But both share the same statistical question: if what matters is ordering cases well, how do I search for hyperparameters that improve that order without spending compute on uninformative combinations?
+They are not equivalent in substance. The first has consequences for public legitimacy; the second, for commercial efficiency. But both share the same statistical question: if what matters is ordering cases well, how do I search for {% include gloss-term.html lang="en" term="hyperparameters" def="Configuration knobs set before training that control a model's complexity or learning behavior, rather than weights learned from the data." example="Maximum tree depth (max_depth) and learning rate (learn_rate) are chosen ahead of training." %} that improve that order without spending compute on uninformative combinations?
 {: .text-justify}
 
 {: .table-caption}
@@ -117,7 +126,7 @@ $$
 where $s_i$ is the household's vulnerability score, $X_i$ contains indirect signals and $\theta$ represents the model's hyperparameters. Direct income stays out of $X_i$. Variables that are an administrative copy too close to the target should also be left out.
 {: .text-justify}
 
-In an EBM, the score has an important advantage: it can be decomposed into per-variable effects and bounded interactions (Caruana et al. 2015[^caruana2015]).
+In an {% include gloss-term.html lang="en" term="EBM" def="Explainable Boosting Machine: an additive tree-based tabular model that combines strong predictive accuracy with auditable per-feature curves and bounded pairwise interactions." example="You can directly inspect how a household's vulnerability score shifts across schooling or overcrowding levels." %}, the score has an important advantage: it can be decomposed into per-variable effects and bounded interactions (Caruana et al. 2015[^caruana2015]).
 {: .text-justify}
 
 $$
@@ -203,7 +212,7 @@ $$
 The intuition: if deeper trees are allowed, it may be necessary to demand more minimum observations per leaf to avoid overly specific rules. Another frequent pair is <span class="text-nowrap">max_depth</span> with <span class="text-nowrap">learn_rate</span>: more complex trees with high learning rates can overfit quickly; lower rates may need more trees and more time.
 {: .text-justify}
 
-That is where BO makes practical sense. Not because "Bayes is better" by definition, but because a Cartesian grid grows fast. If you try 8 depth values, 8 of <span class="text-nowrap">min_rows</span>, 6 of <span class="text-nowrap">learn_rate</span>, 5 of <span class="text-nowrap">sample_rate</span> and 5 of <span class="text-nowrap">col_sample_rate</span>, that is already 9,600 combinations before thinking about cross-validation or temporal windows. Random search reduces the cost; BO tries to reduce it by learning from each evaluation.
+That is where BO makes practical sense. Not because "Bayes is better" by definition, but because a Cartesian grid grows fast. If you try 8 depth values, 8 of <span class="text-nowrap">min_rows</span>, 6 of <span class="text-nowrap">learn_rate</span>, 5 of <span class="text-nowrap">sample_rate</span> and 5 of <span class="text-nowrap">col_sample_rate</span>, that is already 9,600 combinations before thinking about cross-validation or temporal windows. {% include gloss-term.html lang="en" term="Random search" def="A search baseline that samples hyperparameter combinations at random across the space rather than walking a rigid grid, often beating grids when only a few knobs matter." example="Thirty random trials probe 30 distinct values of a key knob, whereas a small grid may only touch 5." %} reduces the cost; BO tries to reduce it by learning from each evaluation.
 {: .text-justify}
 
 The underlying idea for both examples is the same:

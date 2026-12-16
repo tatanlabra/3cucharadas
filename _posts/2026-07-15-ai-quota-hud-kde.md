@@ -37,10 +37,22 @@ ai_disclosure:
     hero: generated
 ---
 
+{% include post-takeaway.html
+  lang="es"
+  gloss_hint=true
+  lead="Un plasmoide local para KDE Plasma 6 reúne en cinco anillos cuánto margen les queda a Claude, Codex, Gemini, Copilot y DeepSeek y cuándo renueva cada cuota, sin abrir otra pestaña ni consultar en vivo a cada clic."
+  c1_label="Qué resuelve"
+  c1="Traduce cinco esquemas de cuota distintos —ventanas de horas o días, conteos locales, solicitudes premium y saldo monetario— a una lectura única en la barra del escritorio."
+  c2_label="Cómo funciona"
+  c2="Un temporizador de `systemd` actualiza cada cinco minutos un `status.json` local (`0600`) desde *helpers* aislados; tanto el plasmoide QML como un servidor MCP leen exactamente el mismo archivo."
+  c3_label="Qué corrigió el uso"
+  c3="Tras un cambio de esquema de Codex, las ventanas pasaron a identificarse por duración real y no por posición; las actualizaciones de septiembre sumaron a Copilot, traducción vía `gettext` y capturas por GPU sin ventana."
+%}
+
 Actualmente ocupo Claude Code, Codex, Gemini (vía agy en CLI) y DeepSeek desde Arch Linux con KDE Plasma 6. Y como a muchos el problema está siendo saber cuál tiene cuota disponible, sobre todo en una tarea que ya tiene harto contexto, archivos revisados y hora de iteración.
 {: .text-justify}
 
-Así terminé armando un visor o HUD en el panel/barra de KDE: cinco indicadores que muestran cuánto margen le queda a cada agente y cuándo debería reiniciarse. Sin otra pestaña, sin otro tablero y, sobre todo, sin sorprenderme que se acabó en medio del remate de una tarea o un `git rebase` 😱.
+Así terminé armando un visor o {% include gloss-term.html lang="es" term="HUD" def="interfaz visual superpuesta (Head-Up Display) que muestra indicadores clave de un vistazo sin obligarte a cambiar de ventana ni interrumpir lo que haces." example="los cinco anillos fijos en el panel de KDE permiten ver la cuota restante mientras editas código en la terminal." %} en el panel/barra de KDE: cinco indicadores que muestran cuánto margen le queda a cada agente y cuándo debería reiniciarse. Sin otra pestaña, sin otro tablero y, sobre todo, sin sorprenderme que se acabó en medio del remate de una tarea o un `git rebase` 😱.
 {: .text-justify}
 
 ## Primera cucharada: la semana-token
@@ -107,7 +119,7 @@ La respuesta cruda contenía una sola ventana:
 Eso equivale a siete días.
 {: .text-justify}
 
-Codex había dejado de informar la ventana corta, pero mi código seguía llamando "5 h" a cualquier cosa que apareciera primero. Al mismo tiempo, la antigua ventana semanal permanecía congelada en la caché, porque la lógica de "conservar el último valor bueno" no sabía distinguir entre una consulta fallida y una ventana que había dejado de existir. 👻
+Codex había dejado de informar la ventana corta, pero mi código seguía llamando "5 h" a cualquier cosa que apareciera primero. Al mismo tiempo, la antigua ventana semanal permanecía congelada en la {% include gloss-term.html lang="es" term="caché" def="copia local temporal de un dato consultado previamente para leerlo rápido y no depender de una nueva consulta en vivo ante fallos o límites de frecuencia." example="si una API devuelve error 429, el monitor conserva temporalmente el último porcentaje válido guardado en caché y lo marca como tal." %}, porque la lógica de "conservar el último valor bueno" no sabía distinguir entre una consulta fallida y una ventana que había dejado de existir. 👻
 {: .text-justify}
 
 La corrección tuvo dos partes.
@@ -169,10 +181,10 @@ Los *helpers* son el único componente que toca credenciales. Entregan JSON sane
 El monitor en Python consulta, valida y fusiona la información. Si aparece un `timeout`, una credencial expirada o un error `429`, conserva el último valor conocido y lo marca como caché.
 {: .text-justify}
 
-El temporizador de `systemd` ejecuta la actualización cada cinco minutos. El plasmoide no consulta directamente a los proveedores; solo lee un archivo local con permisos `0600`. Así evito provocar un *rate limit* por consultar demasiado el *rate limit*, que sería una forma especialmente elegante de cerrar el círculo. 🫠
+El {% include gloss-term.html lang="es" term="temporizador" def="tarea programada de systemd (systemd timer) que ejecuta un script automáticamente en un intervalo fijo, similar a cron pero integrado al gestor de servicios del usuario." example="en este monitor, el temporizador corre cada cinco minutos en segundo plano y renueva el archivo local de cuotas." %} de `systemd` ejecuta la actualización cada cinco minutos. El plasmoide no consulta directamente a los proveedores; solo lee un archivo local con permisos `0600`. Así evito provocar un *rate limit* por consultar demasiado el *rate limit*, que sería una forma especialmente elegante de cerrar el círculo. 🫠
 {: .text-justify}
 
-El mismo `status.json` puede ser leído por un servidor MCP. De este modo, un agente puede preguntar qué proveedor tiene cuota antes de delegar una tarea. La barra del escritorio y el orquestador reciben exactamente el mismo estado.
+El mismo `status.json` puede ser leído por un {% include gloss-term.html lang="es" term="servidor MCP" def="proceso local que expone datos o herramientas bajo el protocolo estándar Model Context Protocol para que distintos agentes de IA los consulten de forma uniforme." example="antes de delegar una tarea pesada, un agente consulta al servidor MCP qué proveedor todavía tiene margen disponible." %}. De este modo, un agente puede preguntar qué proveedor tiene cuota antes de delegar una tarea. La barra del escritorio y el orquestador reciben exactamente el mismo estado.
 {: .text-justify}
 
 ## Cierre
