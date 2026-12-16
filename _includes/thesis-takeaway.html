@@ -1,54 +1,17 @@
-{% assign ta_lang = include.lang | default: page.lang | default: site.active_lang | default: 'es' %}
-{% if ta_lang == 'en' %}
-  {% assign ta_default_title = 'The takeaway before reading' %}
-  {% assign ta_c1_label = 'Spoonful 1' %}
-  {% assign ta_c2_label = 'Spoonful 2' %}
-  {% assign ta_c3_label = 'Spoonful 3' %}
-  {% assign ta_status_prefix = 'Evidence status' %}
-  {% assign ta_default_annex = 'Methodological annex' %}
-  {% assign ta_default_viewer = 'Interactive viewer' %}
-  {% assign ta_gloss_hint = 'Tip: click any term marked with ⓘ to read a plain-language definition and example.' %}
-{% else %}
-  {% assign ta_default_title = 'Lo esencial antes de leer' %}
-  {% assign ta_c1_label = 'Cucharada 1' %}
-  {% assign ta_c2_label = 'Cucharada 2' %}
-  {% assign ta_c3_label = 'Cucharada 3' %}
-  {% assign ta_status_prefix = 'Estado de la evidencia' %}
-  {% assign ta_default_annex = 'Anexo metodológico' %}
-  {% assign ta_default_viewer = 'Visor interactivo' %}
-  {% assign ta_gloss_hint = 'Sugerencia: haz clic en cualquier término subrayado con ⓘ para ver su definición y un ejemplo.' %}
-{% endif %}
-{% assign ta_title = include.title | default: ta_default_title %}
-{% assign ta_heading_id = include.heading_id | default: 'thesis-takeaway-heading' %}
-<section class="notice--info thesis-takeaway" aria-labelledby="{{ ta_heading_id }}">
-  <p id="{{ ta_heading_id }}" class="thesis-takeaway__title" role="heading" aria-level="2">{{ ta_title }}</p>
-  {% if include.lead %}
-  <div class="thesis-takeaway__lead">{{ include.lead | markdownify }}</div>
-  {% endif %}
-  {% if include.c1 or include.c2 or include.c3 %}
-  <ul class="thesis-takeaway__map">
-    {% if include.c1 %}<li><strong>{{ ta_c1_label }}:</strong> {{ include.c1 | markdownify | replace: '<p>', '' | replace: '</p>', '' | strip }}</li>{% endif %}
-    {% if include.c2 %}<li><strong>{{ ta_c2_label }}:</strong> {{ include.c2 | markdownify | replace: '<p>', '' | replace: '</p>', '' | strip }}</li>{% endif %}
-    {% if include.c3 %}<li><strong>{{ ta_c3_label }}:</strong> {{ include.c3 | markdownify | replace: '<p>', '' | replace: '</p>', '' | strip }}</li>{% endif %}
-  </ul>
-  {% endif %}
-  {% if include.status or include.limit or include.annex_url or include.viewer_url %}
-  <div class="thesis-takeaway__meta">
-    {% if include.status %}
-    <p class="thesis-takeaway__status"><span class="thesis-takeaway__badge">{{ ta_status_prefix }}: {{ include.status }}</span>{% if include.limit %} {{ include.limit | markdownify | replace: '<p>', '' | replace: '</p>', '' | strip }}{% endif %}</p>
-    {% elsif include.limit %}
-    <p class="thesis-takeaway__status">{{ include.limit | markdownify | replace: '<p>', '' | replace: '</p>', '' | strip }}</p>
-    {% endif %}
-    {% if include.annex_url or include.viewer_url %}
-    <p class="thesis-takeaway__links">
-      {% if include.annex_url %}<a href="{{ include.annex_url | relative_url }}">{{ include.annex_label | default: ta_default_annex }}</a>{% endif %}
-      {% if include.annex_url and include.viewer_url %}<span aria-hidden="true"> · </span>{% endif %}
-      {% if include.viewer_url %}{% assign v_first = include.viewer_url | slice: 0, 1 %}<a href="{% if v_first == '#' %}{{ include.viewer_url }}{% else %}{{ include.viewer_url | relative_url }}{% endif %}">{{ include.viewer_label | default: ta_default_viewer }}</a>{% endif %}
-    </p>
-    {% endif %}
-  </div>
-  {% endif %}
-</section>
-{% if include.gloss_hint == true or include.gloss_hint == 'true' %}
-<p class="fc-gloss-hint small">{{ ta_gloss_hint }}</p>
-{% endif %}
+{% include post-takeaway.html
+  lang=include.lang
+  title=include.title
+  heading_id=include.heading_id
+  lead=include.lead
+  c1=include.c1
+  c2=include.c2
+  c3=include.c3
+  c1_label=include.c1_label
+  c2_label=include.c2_label
+  c3_label=include.c3_label
+  annex_url=include.annex_url
+  annex_label=include.annex_label
+  viewer_url=include.viewer_url
+  viewer_label=include.viewer_label
+  gloss_hint=include.gloss_hint
+%}

@@ -1,0 +1,6 @@
+{%- assign gh_lang = include.lang | default: page.lang | default: site.active_lang | default: 'es' -%}
+{%- if gh_lang == 'en' -%}
+<p class="fc-gloss-hint small">Tip: tap or click any term marked with ⓘ to read a plain-language definition and example.</p>
+{%- else -%}
+<p class="fc-gloss-hint small">Sugerencia: pulsa o haz clic en cualquier término subrayado con ⓘ para ver su definición y un ejemplo.</p>
+{%- endif -%}

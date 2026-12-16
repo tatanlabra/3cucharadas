@@ -23,8 +23,8 @@
 
   var lang = (document.documentElement.getAttribute("lang") || "es").slice(0, 2);
   var t = lang === "en"
-    ? { permalink: "Permalink", copy: "Copy code", copied: "Copied", close: "Close", prev: "Previous image", next: "Next image", of: "of" }
-    : { permalink: "Enlace permanente", copy: "Copiar código", copied: "Copiado", close: "Cerrar", prev: "Imagen anterior", next: "Imagen siguiente", of: "de" };
+    ? { permalink: "Permalink", copy: "Copy code", copied: "Copied", close: "Close", prev: "Previous image", next: "Next image", of: "of", swipe: "Swipe →" }
+    : { permalink: "Enlace permanente", copy: "Copiar código", copied: "Copiado", close: "Cerrar", prev: "Imagen anterior", next: "Imagen siguiente", of: "de", swipe: "Desliza →" };
 
   function ready(fn) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
@@ -37,6 +37,8 @@
     tocSpy();
     headingAnchors();
     copyButtons();
+    citationCopyButtons();
+    tableScrollHints();
     lightbox();
   });
 
@@ -169,8 +171,80 @@
     });
   }
 
+  function citationCopyButtons() {
+    document.querySelectorAll(".como-citar .como-citar__copy").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var box = button.closest(".como-citar");
+        var target = box && box.querySelector(".como-citar__text");
+        var status = box && box.querySelector(".como-citar__status");
+        if (!target) return;
+        var text = target.innerText.replace(/\s+/g, " ").trim();
+        var defaultLabel = button.getAttribute("data-copy-label") || button.textContent;
+        var copiedLabel = button.getAttribute("data-copied-label") || t.copied;
+        var failedLabel = button.getAttribute("data-failed-label") || defaultLabel;
+        var resetTimer = null;
+        var announce = function (msg, ok) {
+          if (resetTimer) window.clearTimeout(resetTimer);
+          button.classList.toggle("is-copied", ok);
+          button.textContent = msg;
+          if (status) {
+            status.textContent = "";
+            window.setTimeout(function () { status.textContent = msg; }, 20);
+          }
+          resetTimer = window.setTimeout(function () {
+            button.classList.remove("is-copied");
+            button.textContent = defaultLabel;
+          }, 1800);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            function () { announce(copiedLabel, true); },
+            function () { announce(failedLabel, false); }
+          );
+        } else {
+          var area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          var copied = false;
+          try { copied = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(area);
+          button.focus();
+          announce(copied ? copiedLabel : failedLabel, copied);
+        }
+      });
+    });
+  }
+
+  function tableScrollHints() {
+    document.querySelectorAll(".page__content .tabla-desliza").forEach(function (box) {
+      if (box.previousElementSibling && box.previousElementSibling.classList.contains("tabla-desliza__hint")) return;
+      var hint = document.createElement("p");
+      hint.className = "tabla-desliza__hint";
+      hint.setAttribute("aria-hidden", "true");
+      hint.textContent = t.swipe;
+      box.parentNode.insertBefore(hint, box);
+      var dismissed = false;
+      function sync() {
+        if (dismissed) return;
+        hint.classList.toggle("is-visible", box.scrollWidth > box.clientWidth + 4);
+      }
+      box.addEventListener("scroll", function () {
+        if (Math.abs(box.scrollLeft) > 8) {
+          dismissed = true;
+          hint.classList.remove("is-visible");
+        }
+      }, { passive: true });
+      window.addEventListener("resize", sync, { passive: true });
+      sync();
+    });
+  }
+
   function lightbox() {
-    var selector = "a[href$='.jpg'],a[href$='.jpeg'],a[href$='.JPG'],a[href$='.png'],a[href$='.gif'],a[href$='.webp']";
+    var selector = "a[href$='.jpg'],a[href$='.jpeg'],a[href$='.JPG'],a[href$='.png'],a[href$='.gif'],a[href$='.webp'],a[href$='.svg']";
     document.querySelectorAll(selector).forEach(function (a) {
       if (a.querySelector(":scope > img")) a.classList.add("image-popup");
     });

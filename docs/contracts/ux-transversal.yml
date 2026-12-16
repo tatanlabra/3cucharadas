@@ -141,3 +141,18 @@ invariants:
   - id: foco-unico
     rule: Un solo anillo de teclado en todo el sitio. La única regla que dibuja el anillo es `:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring) !important; outline-offset: var(--focus-ring-offset) !important }`; ninguna otra regla con :focus-visible declara outline, y las de :focus (confirmación al pulsar) solo usan los tokens. --focus-ring es el navy de la identidad en claro (C5) y el acento neón en oscuro y en superficies oscuras (portada con imagen, pie de página, visor ampliado, grafo, código); el ancho es de al menos 2 px y el anillo tiene 3:1 sobre el papel claro, el fondo nocturno y la sombra de la portada. Ninguna transición anima el anillo (sin `all` ni `outline` en transition): llega asentado.
     why: convivían 20 estilos de foco en claro y 15 en oscuro (anillos auto del navegador y del tema, literales #0b62b4, #ffdb7d, #ffd166, #3e7e9e, #d5ddff, blanco y negro), y en producción 25 paradas de foco quedaban bajo el 3:1 de WCAG 1.4.11; los botones del contrato de fase 4 perdían su anillo en oscuro frente al blanco global.
+  - id: citas-objetivos-tactiles
+    rule: Los enlaces de nota al pie (`a.footnote`) y de retorno (`a.reversefootnote`) garantizan objetivos táctiles de al menos 24 px (WCAG 2.5.8) en el CSS compilado y separan `↩` del enlace previo, conservando el resalte `:target` en ambos temas.
+    why: en la auditoría Playwright 2026-12-16, `a.footnote` medía 6x14 px en móvil y `a.reversefootnote` 13x18 px pegado a «Scholar».
+  - id: capsulas-didacticas-accesibles
+    rule: Las cápsulas `.fc-gloss` usan un único controlador global (`gloss-terms.js`, ningún post declara `window.__fcGlossInit` inline ni duplica `outline` en `.fc-term:focus-visible`), cada burbuja se muestra fuera del flujo del párrafo (popover flotante en escritorio y lámina inferior en móvil, 0 px de salto en `<p>`), ofrece botón explícito de cierre `×` (>= 32 px), cierra en `pointerdown` externo y restaura foco al `.fc-term` al pulsar Escape.
+    why: las burbujas inline estiraban el párrafo +145 a +292 px creando ríos en `.text-justify`, carecían de botón `×` en móvil, y `fronteras-chile` sombreaba `gloss-terms.js` con un script/CSS inline duplicado.
+  - id: toc-nocturno-identidad
+    rule: En `academic-night`, el ítem activo del índice (`--night-toc-active-*`) abandona el rosado heredado (`#f2c7cc`, `#ff8a99`) y usa la paleta nocturna de interfaz con contraste >= 4,5:1 entre texto y fondo activo.
+    why: el índice lateral nocturno seguía resaltando la sección activa en rosado pastel `#f2c7cc` de la skin roja anterior (verificado en Post III y IV el 2026-12-16).
+  - id: como-citar-copiable
+    rule: El bloque `.como-citar` alinea sus párrafos al inicio (`text-align: start`, sin ríos ante la URL) e incluye un botón píldora accesible para copiar la cita en un clic (ES y EN), gobernado por `site-core.js`.
+    why: el bloque heredaba justificación produciendo ríos de espacio antes de la URL y obligaba a seleccionar texto a mano en 19/19 posts.
+  - id: lightbox-svg-y-nocturno
+    rule: El visor nativo `<dialog class="lightbox">` en `site-core.js` adjunta automáticamente enlaces `.svg` (además de formatos raster) y su imagen usa superficie nocturna (`var(--ui-surface)`) bajo `academic-night`, no un fondo `#fff` fijo.
+    why: en Avalúos II (6 SVGs) y Penta-Agent IV (1 SVG) las figuras quedaban sin zoom, y `.lightbox__img` pintaba blanco fijo sobre gráficos oscuros.

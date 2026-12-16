@@ -21,9 +21,21 @@
     {%- assign cite_url = site.url | append: site.baseurl | append: page.permalink -%}
   {%- endif -%}
   {%- assign cite_label = "Cómo citar" -%}
-  {%- if page.lang == "en" -%}{%- assign cite_label = "How to cite" -%}{%- endif -%}
+  {%- assign cite_copy = "Copiar cita" -%}
+  {%- assign cite_copied = "Cita copiada" -%}
+  {%- assign cite_failed = "No se pudo copiar la cita" -%}
+  {%- if page.lang == "en" -%}
+    {%- assign cite_label = "How to cite" -%}
+    {%- assign cite_copy = "Copy citation" -%}
+    {%- assign cite_copied = "Citation copied" -%}
+    {%- assign cite_failed = "Could not copy citation" -%}
+  {%- endif -%}
 <div class="notice como-citar">
-  <p><strong>{{ cite_label }}</strong></p>
-  <p>{{ cite_author_name }} ({{ cite_year }}). <em>{{ page.title | strip_html }}</em>. 3 Cucharadas. <a href="{{ cite_url }}">{{ cite_url }}</a></p>
+  <div class="como-citar__head">
+    <p><strong>{{ cite_label }}</strong></p>
+    <button type="button" class="como-citar__copy" aria-label="{{ cite_copy }}" data-copy-label="{{ cite_copy }}" data-copied-label="{{ cite_copied }}" data-failed-label="{{ cite_failed }}">{{ cite_copy }}</button>
+    <span class="sr-only como-citar__status" role="status" aria-live="polite"></span>
+  </div>
+  <p class="como-citar__text">{{ cite_author_name }} ({{ cite_year }}). <em>{{ page.title | strip_html }}</em>. 3 Cucharadas. <a href="{{ cite_url }}">{{ cite_url }}</a></p>
 </div>
 {%- endif -%}

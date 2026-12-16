@@ -15,7 +15,7 @@
 (function () {
   "use strict";
 
-  var DESKTOP = "(min-width: 48em)";
+  var DESKTOP = "(min-width: 64em)";
 
   var nav = document.getElementById("site-nav");
   var toggle = nav && nav.querySelector(".masthead__nav-toggle");
@@ -79,7 +79,17 @@
   function syncTableOfContents(matches) {
     var panels = document.querySelectorAll(".toc__details");
     for (var i = 0; i < panels.length; i += 1) {
-      panels[i].open = matches;
+      var panel = panels[i];
+      var focusedSummary = document.activeElement === panel.querySelector(".toc__summary");
+      var focusedInsideNav = !focusedSummary && panel.contains(document.activeElement);
+      panel.open = matches;
+      if (!matches && focusedInsideNav) {
+        var summary = panel.querySelector(".toc__summary");
+        if (summary) summary.focus();
+      } else if (matches && focusedSummary) {
+        var firstLink = panel.querySelector("nav.toc a");
+        if (firstLink) firstLink.focus();
+      }
     }
   }
 

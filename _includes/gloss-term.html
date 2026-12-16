@@ -1,11 +1,13 @@
 {%- assign gt_lang = include.lang | default: page.lang | default: site.active_lang | default: 'es' -%}
 {%- assign gt_aria_prefix = 'Ver explicación de ' -%}
 {%- assign gt_example_label = 'Ejemplo:' -%}
+{%- assign gt_close_label = 'Cerrar explicación' -%}
 {%- if gt_lang == 'en' -%}
   {%- assign gt_aria_prefix = 'View explanation of ' -%}
   {%- assign gt_example_label = 'Example:' -%}
+  {%- assign gt_close_label = 'Close explanation' -%}
 {%- endif -%}
 {%- assign gt_slug = include.term | slugify -%}
 {%- capture gt_idx -%}{% increment fc_gloss_uid %}{%- endcapture -%}
 {%- assign gt_id = 'fc-gloss-' | append: gt_idx | append: '-' | append: gt_slug -%}
-<span class="fc-gloss"><button type="button" class="fc-term" aria-expanded="false" aria-controls="{{ gt_id }}" aria-label="{{ gt_aria_prefix }}{{ include.term | escape }}">{{ include.term }}</button><span class="fc-bubble" id="{{ gt_id }}" role="note">{{ include.def }}{% if include.example %} <strong>{{ gt_example_label }}</strong> {{ include.example }}{% endif %}</span></span>
+<span class="fc-gloss"><button type="button" class="fc-term" aria-expanded="false" aria-controls="{{ gt_id }}" aria-label="{{ gt_aria_prefix }}{{ include.term | escape }}">{{ include.term }}</button><span class="fc-bubble" id="{{ gt_id }}" role="note" data-term="{{ include.term | escape }}"><span class="fc-bubble__head"><strong class="fc-bubble__title">{{ include.term }}</strong><button type="button" class="fc-bubble__close" aria-label="{{ gt_close_label }}">×</button></span><span class="fc-bubble__body">{{ include.def }}{% if include.example %} <strong>{{ gt_example_label }}</strong> {{ include.example }}{% endif %}</span></span></span>

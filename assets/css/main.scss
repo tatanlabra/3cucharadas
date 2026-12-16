@@ -302,6 +302,36 @@ html[data-theme="academic-night"] body.thesis-extension-post .territorial-eviden
   text-underline-offset: 0.16em;
 }
 
+.page__content a.footnote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  padding: 0 0.25rem;
+  margin-block: -0.35rem;
+  margin-inline: 0.05rem;
+  vertical-align: baseline;
+}
+
+.page__content .reversefootnote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  padding: 0 0.35rem;
+  margin-inline-start: 0.45rem;
+  border-radius: 999px;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.page__content .reversefootnote:hover {
+  background: var(--ui-tint);
+}
+
 html[data-theme="academic-night"] .page__content .footnotes,
 html[data-theme="academic-night"] .page__content .footnotes p,
 html[data-theme="academic-night"] .page__content .post-references,
@@ -441,9 +471,9 @@ pre,
   --night-link-hover: #ffffff;
   --night-action: #393939;
   --night-action-hover: #525252;
-  --night-toc-active-bg: #f2c7cc;
-  --night-toc-active-text: #161616;
-  --night-toc-active-border: #ff8a99;
+  --night-toc-active-bg: #243b3b;
+  --night-toc-active-text: #f4f4f4;
+  --night-toc-active-border: #3ddbd9;
   --night-purple: #be95ff;
   --night-green: #42be65;
   --night-yellow: #f1c21b;
@@ -2169,14 +2199,17 @@ html[data-theme="academic-night"] .tabla-desliza {
 
 /* Guía compacta de las cinco entregas, compartida por artículos y anexos I–V. */
 .page__content .thesis-series-nav {
-  inline-size: min(100%, var(--measure));
-  margin-block: 1.5rem 1.25rem;
-  padding-block: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 1.25rem 0 1.15rem;
+  padding: 0.7rem 0;
   border-block: 1px solid var(--c3-viz-grid, #cbd3d9);
 }
 
 .page__content .thesis-series-nav__title {
   margin: 0 0 0.4rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--text, inherit);
 }
@@ -2188,6 +2221,7 @@ html[data-theme="academic-night"] .tabla-desliza {
   margin: 0;
   padding: 0;
   list-style: none;
+  font-size: 0.92rem;
 }
 
 .page__content .thesis-series-nav a {
@@ -2202,67 +2236,118 @@ html[data-theme="academic-night"] .tabla-desliza {
 }
 
 /* Recuadro inicial de conclusiones sobre .notice--info nativo de Minimal Mistakes
-   (sin <aside>, compatible con todos los gates y con paridad claro / academic-night). */
-.page__content .thesis-takeaway {
-  inline-size: min(100%, var(--measure));
-  margin: 1.25rem 0 1.75rem;
-  padding: 1rem 1.2rem;
+   (sin <aside>, alineado a --measure en 1rem para igualar el ancho exacto de la prosa). */
+.page__content .notice--info.thesis-takeaway {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 1.1rem 0 1.35rem;
+  padding: 1.05rem 1.3rem;
+  font-family: inherit;
+  font-size: 1em !important;
+  line-height: 1.55;
+}
+
+.page__content .thesis-takeaway > * {
+  font-family: $sans-serif;
 }
 
 .page__content .thesis-takeaway p,
 .page__content .thesis-takeaway li,
 .thesis-extension-post.post3-evidence .page__content .thesis-takeaway p,
 .thesis-extension-post.post3-evidence .page__content .thesis-takeaway li {
+  max-width: none;
   text-align: start;
   hyphens: none;
 }
 
 .page__content .thesis-takeaway__title {
   margin: 0 0 0.5rem;
-  font-size: 0.85em;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--accent-info);
 }
 
 .page__content .thesis-takeaway__lead p {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.7rem;
+  font-size: 0.96em;
+  line-height: 1.55;
 }
 
 .page__content .thesis-takeaway__map {
-  margin: 0.35rem 0 0.75rem;
+  margin: 0.35rem 0 0.7rem;
   padding-inline-start: 1.2rem;
+  font-size: 0.93em;
+  line-height: 1.5;
 }
 
 .page__content .thesis-takeaway__map li {
-  margin-block: 0.25rem;
+  margin-block: 0.3rem;
 }
 
 .page__content .thesis-takeaway__meta {
-  margin-top: 0.75rem;
-  padding-top: 0.6rem;
+  margin-top: 0.7rem;
+  padding-top: 0.55rem;
   border-top: 1px solid var(--callout-line);
-  font-size: 0.92em;
-}
-
-.page__content .thesis-takeaway__status {
-  margin: 0 0 0.35rem;
-}
-
-.page__content .thesis-takeaway__badge {
-  display: inline-block;
-  padding: 0.1rem 0.45rem;
-  margin-inline-end: 0.3rem;
-  border: 1px solid var(--callout-line);
-  border-radius: 0.25rem;
-  font-weight: 700;
-  font-size: 0.92em;
+  font-size: 0.88em;
 }
 
 .page__content .thesis-takeaway__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.65rem;
   margin: 0;
   font-weight: 600;
+}
+
+.page__content .thesis-takeaway__links a {
+  display: inline-block;
+  padding-block: 0.15rem;
+}
+
+.page__content .thesis-takeaway__sep {
+  opacity: 0.55;
+}
+
+@media (max-width: 47.99em) {
+  .page__content .thesis-series-nav {
+    margin: 1rem 0;
+    padding: 0.6rem 0;
+  }
+
+  .page__content .thesis-series-nav ol {
+    gap: 0.3rem 0.75rem;
+    font-size: 0.88rem;
+  }
+
+  .page__content .thesis-takeaway {
+    margin: 0.95rem 0 1.2rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .page__content .thesis-takeaway__lead p {
+    font-size: 0.94em;
+  }
+
+  .page__content .thesis-takeaway__map {
+    padding-inline-start: 1.05rem;
+    font-size: 0.91em;
+  }
+
+  .page__content .thesis-takeaway__links {
+    gap: 0.2rem 1rem;
+  }
+
+  .page__content .thesis-takeaway__links a {
+    padding-block: 0.25rem;
+  }
+
+  .page__content .thesis-takeaway__sep {
+    display: none;
+  }
 }
 
 /* Relato y anexos I–V: párrafos justificados con partición por idioma;
@@ -2340,19 +2425,94 @@ html[data-theme="academic-night"] {
 
 .page__content .fc-gloss.is-open .fc-bubble {
   display: block;
-  margin: 0.5rem 0 0.7rem;
-  padding: 0.65rem 0.9rem;
-  border-radius: 8px;
+  position: fixed;
+  z-index: 95;
+  top: var(--fc-top, 50%);
+  left: var(--fc-left, 50%);
+  inline-size: min(24rem, 480px, calc(100vw - 2rem));
+  max-block-size: min(65vh, 26rem);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.75rem 0.95rem 0.85rem;
+  border-radius: 10px;
   background: var(--fc-bubble-bg);
   border: 1px solid var(--fc-bubble-border);
   border-left: 3.5px solid var(--fc-teal);
   color: var(--fc-bubble-ink);
-  font-size: 0.89rem;
+  font-size: 0.9rem;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.52;
   text-align: start;
   hyphens: none;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+}
+
+html[data-theme="academic-night"] .page__content .fc-gloss.is-open .fc-bubble {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+}
+
+.page__content .fc-bubble__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.page__content .fc-bubble__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--fc-teal);
+  padding-top: 0.2rem;
+  overflow-wrap: anywhere;
+}
+
+.page__content .fc-bubble__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 32px;
+  min-block-size: 32px;
+  padding: 0;
+  margin: -0.2rem -0.25rem 0 0;
+  border: 1px solid var(--fc-bubble-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fc-bubble-ink);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.page__content .fc-bubble__close:hover {
+  border-color: var(--fc-teal);
+  color: var(--fc-teal);
+}
+
+.page__content .fc-bubble__body {
+  display: block;
+}
+
+@media (max-width: 47.99em) {
+  html.has-fc-gloss-open .cucharadas {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 140%);
+  }
+
+  .page__content .fc-gloss.is-open .fc-bubble {
+    top: auto;
+    bottom: var(--fc-sheet-bottom, max(0.75rem, env(safe-area-inset-bottom)));
+    left: 0.75rem;
+    right: 0.75rem;
+    inline-size: auto;
+    max-block-size: 56vh;
+    border-radius: 12px;
+    padding: 0.85rem 1rem 0.95rem;
+  }
 }
 
 .page__content .fc-gloss-hint,
@@ -4643,6 +4803,65 @@ html:not([data-theme="academic-night"]) .archive__item-title a:focus-visible {
   hyphens: manual;
 }
 
+.page__content .tabla-desliza__hint {
+  display: none;
+  margin: 0.25rem 0 -0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ui-muted);
+  text-align: end;
+  hyphens: none;
+}
+
+@media (max-width: 47.99em) {
+  .page__content .tabla-desliza__hint.is-visible {
+    display: block;
+  }
+}
+
+.page__content .como-citar__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.page__content .como-citar__head p {
+  margin: 0;
+}
+
+.page__content .como-citar p,
+.thesis-extension-post .page__content .notice.como-citar p {
+  text-align: start;
+  hyphens: none;
+  overflow-wrap: anywhere;
+}
+
+.page__content .como-citar__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 32px;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--ui-line);
+  border-radius: 999px;
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.page__content .como-citar__copy:hover,
+.page__content .como-citar__copy.is-copied {
+  border-color: var(--ui-link);
+  background: var(--ui-tint);
+  color: var(--ui-ink);
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    ANATOMÍA DEL POST EN ESCRITORIO (D2, auditoría UX 2026-10-17)
 
@@ -5241,6 +5460,10 @@ html {
   border-radius: 0.4rem;
   background: #fff;
   cursor: zoom-out;
+}
+
+html[data-theme="academic-night"] .lightbox__img {
+  background: var(--ui-surface);
 }
 
 .lightbox__caption {

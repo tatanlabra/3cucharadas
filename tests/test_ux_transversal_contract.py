@@ -1123,6 +1123,88 @@ class UxTransversalContract(unittest.TestCase):
         for surface in (".page__hero--overlay", ".page__footer", ".lightbox", "pre", "html[data-theme=academic-night]"):
             self.assertIn(surface, joined, f"superficie oscura sin el anillo neón: {surface}")
 
+    def test_citas_objetivos_tactiles(self) -> None:
+        rules = css_rules_in_context(css())
+        px_re = r"(?:2[4-9]|[3-9]\d)px|(?:1\.[5-9]|[2-9](?:\.\d+)?)rem"
+        targets = {".page__content a.footnote": False, ".page__content .reversefootnote": False}
+        for _, sel, body in rules:
+            parts = set(selector_parts(sel))
+            has_w = bool(re.search(rf"min-(?:inline-size|width):\s*(?:{px_re})\b", body))
+            has_h = bool(re.search(rf"min-(?:block-size|height):\s*(?:{px_re})\b", body))
+            if not (has_w and has_h):
+                continue
+            for key in list(targets):
+                if key in parts:
+                    targets[key] = True
+        for key, ok in targets.items():
+            self.assertTrue(ok, f"{key}: sin objetivo táctil mínimo >= 24 px (WCAG 2.5.8)")
+
+    def test_capsulas_didacticas_accesibles(self) -> None:
+        js = re.sub(r"/\*.*?\*/|//[^\n]*", "", rendered("assets/js/gloss-terms.js"), flags=re.S)
+        for token in ("pointerdown", "focusin", "visualViewport", "fc-bubble__close", ".focus()", "aria-controls"):
+            self.assertIn(token, js, f"gloss-terms.js sin soporte para {token}")
+        rules = css_rules_in_context(css())
+        last_pos = None
+        for media, sel, body in rules:
+            if not media and ".page__content .fc-gloss.is-open .fc-bubble" in selector_parts(sel):
+                m = re.search(r"position:\s*([a-z-]+)", body)
+                if m:
+                    last_pos = m.group(1)
+        self.assertEqual(last_pos, "fixed", ".fc-bubble abierta debe terminar con position: fixed fuera del flujo")
+        close_btn_sized = any(
+            ".fc-bubble__close" in sel
+            and re.search(r"min-(?:inline-size|width):\s*(?:3[2-9]|[4-9]\d)px\b", body)
+            and re.search(r"min-(?:block-size|height):\s*(?:3[2-9]|[4-9]\d)px\b", body)
+            for _, sel, body in rules
+        )
+        self.assertTrue(close_btn_sized, ".fc-bubble__close debe medir al menos 32x32 px")
+        for page in SITE.rglob("index.html"):
+            text = page.read_text(encoding="utf-8")
+            self.assertNotIn("window.__fcGlossInit", text, f"{page}: script inline duplicado sombrea gloss-terms.js")
+
+    def test_toc_nocturno_identidad(self) -> None:
+        rules = css_rules_in_context(css())
+        tokens = theme_tokens(rules)["oscuro"]
+        bg_hex = resolve_token(tokens, "--night-toc-active-bg")
+        text_hex = resolve_token(tokens, "--night-toc-active-text")
+        border_hex = resolve_token(tokens, "--night-toc-active-border")
+        layer_hex = resolve_token(tokens, "--night-layer")
+        self.assertNotIn(bg_hex.lower(), {"#f2c7cc", "#ff8a99"}, "TOC nocturno conserva fondo rosado de la skin roja")
+        self.assertNotIn(border_hex.lower(), {"#f2c7cc", "#ff8a99"}, "TOC nocturno conserva borde rosado de la skin roja")
+        self.assertGreaterEqual(contrast(text_hex, bg_hex), 4.5, f"TOC nocturno texto {text_hex} sobre {bg_hex}")
+        self.assertGreaterEqual(contrast(border_hex, layer_hex), 3.0, f"TOC nocturno borde {border_hex} sobre {layer_hex}")
+        toc_wired = any(
+            "academic-night" in sel and ".toc" in sel and "active" in sel
+            and "var(--night-toc-active-bg)" in body and "var(--night-toc-active-text)" in body
+            for _, sel, body in rules
+        )
+        self.assertTrue(toc_wired, "el selector activo del TOC nocturno no consume --night-toc-active-bg/text")
+
+    def test_como_citar_copiable(self) -> None:
+        rules = css_rules_in_context(css())
+        aligned = any(
+            ".como-citar p" in sel and re.search(r"text-align:\s*(?:start|left)\b", body)
+            for _, sel, body in rules
+        )
+        self.assertTrue(aligned, ".como-citar p debe alinear al inicio para evitar ríos ante la URL")
+        core = re.sub(r"/\*.*?\*/|//[^\n]*", "", rendered("assets/js/site-core.js"), flags=re.S)
+        self.assertIn("como-citar__copy", core, "site-core.js debe gestionar el botón de copia de .como-citar")
+        self.assertIn("como-citar__status", core, "site-core.js debe anunciar estado accesible (WCAG 4.1.3)")
+        sample = rendered("datos/educacion/politica-publica/extender-tesis-no-es-agregar-anos/index.html")
+        self.assertIn('class="como-citar__copy"', sample, "Post II renderizado sin botón de copia en .como-citar")
+        self.assertIn('role="status"', sample, "Post II renderizado sin región aria-live status en .como-citar")
+
+    def test_lightbox_svg_y_nocturno(self) -> None:
+        core = re.sub(r"/\*.*?\*/|//[^\n]*", "", rendered("assets/js/site-core.js"), flags=re.S)
+        self.assertIn("a[href$='.svg']", core, "site-core.js lightbox() debe incluir enlaces a[href$='.svg']")
+        rules = css_rules_in_context(css())
+        dark_img = any(
+            "academic-night" in sel and ".lightbox__img" in sel
+            and re.search(r"background(?:-color)?:\s*var\(--ui-surface\)", body)
+            for _, sel, body in rules
+        )
+        self.assertTrue(dark_img, ".lightbox__img debe usar background: var(--ui-surface) en academic-night")
+
 
 if __name__ == "__main__":
     unittest.main(argv=[sys.argv[0]], verbosity=2)

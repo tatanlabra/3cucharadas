@@ -57,12 +57,10 @@ ai_disclosure:
 {% include thesis-takeaway.html
   lang="es"
   gloss_hint=true
-  lead="Al auditar mi tesis de 2014 sobre escuelas chilenas (1992–2012), la historia central resistió: el sector municipal se contrajo, el particular subvencionado creció y salieron colegios más vulnerables. Los 34 juicios quedaron cerrados con fuentes primarias: 18 respaldados, 15 errores o matices de 2014 corregidos, 1 escala compartida corregida, 0 errores abiertos hoy y 0 inconclusos."
-  c1="qué sobrevivió de 1992–2012: 2.168 entradas, 2.069 salidas, mayor vulnerabilidad en quienes salen en Santiago y 18 juicios respaldados."
-  c2="qué corrigió la evidencia: transcripciones, truncamiento a tres decimales, varianzas cruzadas, escala del índice de concentración, matices en figuras y caída previa de alumnos por docente."
-  c3="qué pasa a la extensión: alerta útil para priorizar con calibración pendiente, frontera no causal y definición operativa de cierres."
-  status="Réplica crítica y evidencia asociacional (1992–2012)"
-  limit="Ningún hallazgo de esta entrega identifica efectos causales ni es una réplica independiente: la tesis y su auditoría son de mi autoría."
+  lead="Al auditar mi tesis de 2014 (1992–2012), la historia central resistió: bajó el sector municipal, creció el subvencionado y cerraron colegios más vulnerables. Los 34 juicios quedaron cerrados sin errores abiertos."
+  c1="**Qué sobrevivió:** 2.168 entradas, 2.069 salidas, mayor vulnerabilidad en quienes salen y 18 juicios respaldados."
+  c2="**Qué se corrigió:** transcripciones, truncamiento a tres decimales, varianzas cruzadas y escala del índice de concentración."
+  c3="**Qué pasa a la serie:** alerta útil para priorizar, frontera no causal y definición operativa de cierres."
   annex_url="/datos/educacion/politica-publica/replica-tesis-establecimientos-educacionales/anexo-metodologico/"
   annex_label="Anexo metodológico I"
 %}

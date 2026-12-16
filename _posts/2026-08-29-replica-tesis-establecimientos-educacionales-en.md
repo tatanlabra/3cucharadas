@@ -45,12 +45,10 @@ ai_disclosure:
 {% include thesis-takeaway.html
   lang="en"
   gloss_hint=true
-  lead="Auditing my 2014 thesis on Chilean schools (1992–2012) confirmed the central story: the municipal sector shrank, the subsidised private sector grew, and more vulnerable schools exited. All 34 judgements are now closed against primary sources: 18 supported, 15 corrected 2014 errors or nuances, 1 corrected shared scale error, 0 open errors today, and 0 inconclusive judgements."
-  c1="what survived from 1992–2012: 2,168 entries, 2,069 exits, higher vulnerability among exiting schools in Santiago, and 18 supported judgements."
-  c2="what the evidence corrected: transcription slips, three-decimal truncation, crossed variances, the concentration-index scale, figure nuances, and the prior decline in pupils per teacher."
-  c3="what carries over to the extension: a prioritisation alert pending calibration, a non-causal boundary, and an operational definition of closures."
-  status="Critical replication and associational evidence (1992–2012)"
-  limit="No finding in this instalment identifies causal effects, nor is it an independent replication: both the thesis and its audit are my own work."
+  lead="Auditing my 2014 thesis (1992–2012) confirmed the central story: municipal schools shrank, subsidised private schools grew, and more vulnerable schools exited. All 34 judgements are now closed with zero open errors."
+  c1="**What survived:** 2,168 entries, 2,069 exits, higher vulnerability among exiting schools, and 18 supported judgements."
+  c2="**What was corrected:** transcription slips, three-decimal truncation, crossed variances, and the concentration-index scale."
+  c3="**What carries over:** a prioritisation alert, a non-causal boundary, and an operational definition of closures."
   annex_url="/datos/educacion/politica-publica/replica-tesis-establecimientos-educacionales/anexo-metodologico/"
   annex_label="Methodological annex I"
 %}
