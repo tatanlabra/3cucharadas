@@ -53,7 +53,7 @@ function paginasConTabla(dir, salida = []) {
   for (const entrada of readdirSync(dir)) {
     const ruta = join(dir, entrada);
     if (statSync(ruta).isDirectory()) {
-      if (['assets', 'catastro_sii_brecha', 'vendor', 'node_modules'].includes(entrada)) continue;
+      if (['assets', 'catastro_sii_brecha', 'vaciamiento_escolar_cuidados', 'vendor', 'node_modules'].includes(entrada)) continue;
       paginasConTabla(ruta, salida);
     } else if (entrada === 'index.html' && readFileSync(ruta, 'utf8').includes('class="tabla-desliza"')) {
       salida.push('/' + relative(RAIZ, ruta).replace(/index\.html$/, ''));

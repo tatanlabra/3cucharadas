@@ -1,0 +1,92 @@
+{%- assign p5_lang = page.lang | default: site.active_lang | default: 'es' -%}
+{%- if p5_lang == 'en' -%}
+  {%- assign p5_base_url = '/vaciamiento_escolar_cuidados/?lang=en' | relative_url -%}
+  {%- assign p5_r2_url = '/vaciamiento_escolar_cuidados/?lang=en&ruta=r2' | relative_url -%}
+  {%- assign p5_desert_url = '/vaciamiento_escolar_cuidados/?lang=en&gap=desert' | relative_url -%}
+  {%- assign p5_s5_url = '/vaciamiento_escolar_cuidados/?lang=en&preset=s5' | relative_url -%}
+  {%- assign p5_rural_url = '/vaciamiento_escolar_cuidados/?lang=en&ruta=rural' | relative_url -%}
+{%- else -%}
+  {%- assign p5_base_url = '/vaciamiento_escolar_cuidados/' | relative_url -%}
+  {%- assign p5_r2_url = '/vaciamiento_escolar_cuidados/?ruta=r2' | relative_url -%}
+  {%- assign p5_desert_url = '/vaciamiento_escolar_cuidados/?gap=desert' | relative_url -%}
+  {%- assign p5_s5_url = '/vaciamiento_escolar_cuidados/?preset=s5' | relative_url -%}
+  {%- assign p5_rural_url = '/vaciamiento_escolar_cuidados/?ruta=rural' | relative_url -%}
+{%- endif -%}
+
+<section id="visor-reconversion" class="post5-launch-card" aria-label="{% if p5_lang == 'en' %}Standalone territorial explorer of public schools with enrollment decline and care supply{% else %}Explorador territorial independiente de escuelas públicas con baja de matrícula y oferta de cuidados{% endif %}">
+  <div class="post5-launch-card__top">
+    <span class="post5-launch-card__eyebrow">
+      {% if p5_lang == 'en' %}Standalone Territorial Explorer · Full Screen{% else %}Explorador territorial independiente · Pantalla completa{% endif %}
+    </span>
+    <span class="post5-launch-card__chip">MINEDUC 2026 · Valhalla · 2023–2024</span>
+  </div>
+
+  <h3 class="post5-launch-card__title">
+    {% if p5_lang == 'en' %}
+      Interactive map of 154 public schools, Valhalla routes, and Chile's care network
+    {% else %}
+      Mapa interactivo de las 154 escuelas públicas, rutas Valhalla y red de cuidados
+    {% endif %}
+  </h3>
+
+  <p class="post5-launch-card__desc">
+    {% if p5_lang == 'en' %}
+      Open the dedicated wide-format viewer to inspect all 345 Chilean municipalities, filter by region, municipality, Valhalla pathway, or operating care gap, toggle CEDIAM (127), ELEAM (729), and pipeline CCCP (34) layers, inspect each campus profile, and export any filtered subset to CSV. Descriptive screening only—never a closure mandate.
+    {% else %}
+      Abre el visor dedicado a pantalla completa para explorar las 345 comunas de Chile, filtrar por región, comuna, ruta Valhalla o brecha operativa de cuidados, encender capas de CEDIAM (127), ELEAM (729) y CCCP en cartera (34), revisar cada ficha escolar y exportar cualquier selección a CSV. Tamizaje descriptivo: no constituye una orden de cierre.
+    {% endif %}
+  </p>
+
+  <div class="post5-launch-card__kpis">
+    <div class="post5-launch-card__kpi">
+      <strong>154</strong>
+      <span>{% if p5_lang == 'en' %}shortlisted schools · 34,138 proxy seats{% else %}escuelas priorizadas · 34.138 cupos proxy{% endif %}</span>
+    </div>
+    <div class="post5-launch-card__kpi">
+      <strong>72</strong>
+      <span>{% if p5_lang == 'en' %}without nearby day-care coverage (43 in Chile Cuida 140){% else %}sin cobertura diurna cercana (43 en Chile Cuida 140){% endif %}</span>
+    </div>
+    <div class="post5-launch-card__kpi">
+      <strong>17</strong>
+      <span>{% if p5_lang == 'en' %}S5 public receivers without safeguard{% else %}S5 receptora pública sin resguardo{% endif %}</span>
+    </div>
+    <div class="post5-launch-card__kpi">
+      <strong>890</strong>
+      <span>{% if p5_lang == 'en' %}care records (127 CEDIAM · 729 ELEAM · 34 CCCP){% else %}puntos de cuidados (127 CEDIAM · 729 ELEAM · 34 CCCP){% endif %}</span>
+    </div>
+  </div>
+
+  <div class="post5-launch-card__bar-wrap" aria-label="{% if p5_lang == 'en' %}Distribution across the 5 Valhalla pathways{% else %}Distribución en las 5 rutas indicativas Valhalla{% endif %}">
+    <div class="post5-launch-card__bar">
+      <span class="seg--r2" style="width:43.5%;" title="Ruta 2: 67"></span>
+      <span class="seg--r3" style="width:18.8%;" title="Ruta 3: 29"></span>
+      <span class="seg--r1" style="width:16.9%;" title="Ruta 1: 26"></span>
+      <span class="seg--rural" style="width:16.2%;" title="Protección rural: 25"></span>
+      <span class="seg--eval" style="width:4.6%;" title="Evaluación técnica: 7"></span>
+    </div>
+    <div class="post5-launch-card__bar-legend">
+      <span><i class="dot--r2"></i>{% if p5_lang == 'en' %}Co-use 67{% else %}Co-uso 67{% endif %}</span>
+      <span><i class="dot--r3"></i>{% if p5_lang == 'en' %}Assess reuse 29{% else %}Evaluar reconversión 29{% endif %}</span>
+      <span><i class="dot--r1"></i>{% if p5_lang == 'en' %}Transfer 26{% else %}Traslado 26{% endif %}</span>
+      <span><i class="dot--rural"></i>{% if p5_lang == 'en' %}Rural prot. 25{% else %}Prot. rural 25{% endif %}</span>
+      <span><i class="dot--eval"></i>{% if p5_lang == 'en' %}Tech. review 7{% else %}Eval. técnica 7{% endif %}</span>
+    </div>
+  </div>
+
+  <div class="post5-launch-card__actions">
+    <a class="post5-launch-card__cta" href="{{ p5_base_url }}">
+      {% if p5_lang == 'en' %}Open full-screen territorial explorer →{% else %}Abrir explorador territorial a pantalla completa →{% endif %}
+    </a>
+    <a class="post5-launch-card__csv" href="{{ '/assets/data/tesis-post5/post5_regional_shortlist.csv' | relative_url }}">
+      {% if p5_lang == 'en' %}Download open CSV (154 RBD){% else %}Descargar CSV abierto (154 RBD){% endif %}
+    </a>
+  </div>
+
+  <div class="post5-launch-card__shortcuts">
+    <span class="post5-launch-card__shortcuts-label">{% if p5_lang == 'en' %}Direct views:{% else %}Accesos directos:{% endif %}</span>
+    <a href="{{ p5_r2_url }}">{% if p5_lang == 'en' %}Route 2 · Shared co-use (67){% else %}Ruta 2 · Co-uso compartido (67){% endif %}</a>
+    <a href="{{ p5_desert_url }}">{% if p5_lang == 'en' %}No nearby day-care (72){% else %}Sin cobertura diurna (72){% endif %}</a>
+    <a href="{{ p5_s5_url }}">{% if p5_lang == 'en' %}S5 public without safeguard (17){% else %}S5 pública sin resguardo (17){% endif %}</a>
+    <a href="{{ p5_rural_url }}">{% if p5_lang == 'en' %}Rural protection (25){% else %}Protección rural (25){% endif %}</a>
+  </div>
+</section>

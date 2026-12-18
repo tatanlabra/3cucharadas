@@ -1,0 +1,212 @@
+{
+  "schema_version": "post5_audit_anchors_v1",
+  "generated_at_utc": "2026-12-11T01:46:37Z",
+  "regions_count": 16,
+  "region_codes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "by_region_shortlist_counts": {
+    "15": 4,
+    "1": 0,
+    "2": 5,
+    "3": 5,
+    "4": 7,
+    "5": 18,
+    "13": 33,
+    "6": 10,
+    "7": 15,
+    "16": 5,
+    "8": 17,
+    "9": 10,
+    "14": 5,
+    "10": 10,
+    "11": 5,
+    "12": 5
+  },
+  "national": {
+    "public_eligible": 3342,
+    "public_critical": 331,
+    "public_critical_pct": 9.9,
+    "public_proxy_seats": 62789,
+    "private_sub_eligible": 2917,
+    "private_sub_critical": 174,
+    "private_sub_critical_pct": 6.0,
+    "private_sub_proxy_seats": 33001,
+    "afp01_public_guarded": 839,
+    "afp01_all_guarded": 1432,
+    "shortlist_total": 154,
+    "shortlist_proxy_seats": 34138,
+    "casen_dep_65_median_pct": 17.4,
+    "censo_ratio_65_median": 0.922,
+    "parv_cov_0_3_median_pct": 47.19
+  },
+  "valhalla": {
+    "routed_count": 149,
+    "reclassified_count": 22,
+    "reclassified_pct": 14.3,
+    "receivers_switched": 40,
+    "circuity_median": 1.39,
+    "circuity_p90": 1.87,
+    "pathway_counts": {
+      "Ruta 2: Co-uso compartido (escuela-complejo)": 67,
+      "Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta)": 29,
+      "Ruta 1: Traslado voluntario a RBD receptor cercano": 26,
+      "Protección Rural / Co-uso comunitario": 25,
+      "Evaluación técnica en terreno sin ruta preasignada": 7
+    },
+    "near_distance_threshold_count": 13,
+    "transfer_receivers_by_depe": {
+      "Particular Subvencionado": 24,
+      "SLEP": 19,
+      "Municipal DAEM": 9,
+      "Corp. Municipal": 2,
+      "Admin. Delegada": 1
+    }
+  },
+  "sensitivities": {
+    "S1_equal_weights": {
+      "jaccard_global": 0.741,
+      "spearman": 0.993,
+      "overlap": 63
+    },
+    "S2_window_2018_2026": {
+      "jaccard_global": 0.701,
+      "spearman": 0.891,
+      "overlap": 61
+    },
+    "S3_hours_only_teacher": {
+      "jaccard_global": 0.701,
+      "spearman": 0.964,
+      "overlap": 61
+    },
+    "S4_scale_weighted": {
+      "jaccard_global": 0.741,
+      "spearman": 0.988,
+      "overlap": 63
+    },
+    "S5_public_receivers_only": {
+      "transfer_routes_total": 55,
+      "strictly_public_total": 30,
+      "strictly_public_pct": 54.5,
+      "non_public_total": 25,
+      "non_public_pct": 45.5,
+      "private_sub_total": 24,
+      "private_sub_pct": 43.6,
+      "admin_delegada_total": 1,
+      "admin_delegada_pct": 1.8,
+      "by_route": {
+        "ruta_1": {
+          "total": 26,
+          "strictly_public": 18,
+          "non_public_to_couse_or_eval": 8,
+          "private_sub": 8,
+          "admin_delegada": 0,
+          "by_depe": {
+            "SLEP": 11,
+            "Particular Subvencionado": 8,
+            "Municipal DAEM": 6,
+            "Corp. Municipal": 1
+          }
+        },
+        "ruta_3": {
+          "total": 29,
+          "strictly_public": 12,
+          "non_public_to_couse_or_eval": 17,
+          "private_sub": 16,
+          "admin_delegada": 1,
+          "by_depe": {
+            "Particular Subvencionado": 16,
+            "SLEP": 8,
+            "Municipal DAEM": 3,
+            "Corp. Municipal": 1,
+            "Admin. Delegada": 1
+          }
+        }
+      }
+    }
+  },
+  "care_supply": {
+    "cutoff": "2023-2024",
+    "eleam_points": 729,
+    "cediam_points": 127,
+    "cccp_valid_points": 34,
+    "cccp_valid_status_counts": {
+      "Inicio de Obras": 26,
+      "Calificado": 7,
+      "En evaluación": 1
+    },
+    "no_eleam_comuna_n": 43,
+    "no_cediam_comuna_n": 52,
+    "gt_5km_cccp_n": 131,
+    "in_chile_cuida_140_n": 116,
+    "programa_4a7_overlap_count": 16,
+    "care_gap_tier_counts": {
+      "Oferta operativa parcial o distante": 52,
+      "Sin cobertura diurna cercana en Chile Cuida 140": 43,
+      "Oferta operativa cercana (≤ 2 km)": 30,
+      "Sin cobertura diurna cercana fuera de Chile Cuida 140": 29
+    },
+    "operating_close_and_cccp_5km_n": 9,
+    "median_cccp_km": 26.9
+  },
+  "community_safeguards": {
+    "criteria": [
+      "has_programa_4a7_on_rbd == True",
+      "share_pie_2026_pct >= 40.0",
+      "hollowing_tier == 'Crítico (planta fija)'"
+    ],
+    "shortlist_all_154": {
+      "total": 154,
+      "programa_4a7": 16,
+      "pie_ge_40": 51,
+      "planta_fija": 4,
+      "any_safeguard_unique": 64,
+      "no_safeguard": 90
+    },
+    "transfer_routes_55": {
+      "total": 55,
+      "programa_4a7": 7,
+      "pie_ge_40": 27,
+      "planta_fija": 3,
+      "any_safeguard_unique": 30,
+      "no_safeguard": 25,
+      "strictly_public_and_no_safeguard": 17,
+      "any_safeguard_pct": 54.5,
+      "by_route": {
+        "ruta_1": {
+          "total": 26,
+          "programa_4a7": 4,
+          "pie_ge_40": 7,
+          "planta_fija": 2,
+          "any_safeguard_unique": 9,
+          "no_safeguard": 17,
+          "strictly_public_and_no_safeguard": 12
+        },
+        "ruta_3": {
+          "total": 29,
+          "programa_4a7": 3,
+          "pie_ge_40": 20,
+          "planta_fija": 1,
+          "any_safeguard_unique": 21,
+          "no_safeguard": 8,
+          "strictly_public_and_no_safeguard": 5
+        }
+      }
+    }
+  }
+}

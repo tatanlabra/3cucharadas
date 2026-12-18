@@ -13,6 +13,6 @@
     <li>{% if part_two %}<a href="{{ part_two.url | relative_url }}"{% if include.current == 2 %} aria-current="{% if current_is_annex %}step{% else %}page{% endif %}"{% endif %}>{% if series_lang == 'en' %}II · Which schools closed{% else %}II · Qué escuelas cerraron{% endif %}</a>{% endif %}</li>
     <li>{% if part_three %}<a href="{{ part_three.url | relative_url }}"{% if include.current == 3 %} aria-current="{% if current_is_annex %}step{% else %}page{% endif %}"{% endif %}>{% if series_lang == 'en' %}III · School trajectories{% else %}III · Trayectorias escolares{% endif %}</a>{% endif %}</li>
     <li>{% if part_four %}<a href="{{ part_four.url | relative_url }}"{% if include.current == 4 %} aria-current="{% if current_is_annex %}step{% else %}page{% endif %}"{% endif %}>{% if series_lang == 'en' %}IV · Higher education{% else %}IV · Educación superior{% endif %}</a>{% endif %}</li>
-    {% if part_five %}<li><a href="{{ part_five.url | relative_url }}"{% if include.current == 5 %} aria-current="{% if current_is_annex %}step{% else %}page{% endif %}"{% endif %}>{% if series_lang == 'en' %}V · Hollowing & care reuse{% else %}V · Vaciamiento y cuidados{% endif %}</a></li>{% endif %}
+    {% if part_five %}<li><a href="{{ part_five.url | relative_url }}"{% if include.current == 5 %} aria-current="{% if current_is_annex %}step{% else %}page{% endif %}"{% endif %}>{% if series_lang == 'en' %}V · Enrollment decline & care{% else %}V · Baja de matrícula y cuidados{% endif %}</a></li>{% endif %}
   </ol>
 </nav>

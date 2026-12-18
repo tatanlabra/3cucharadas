@@ -8,6 +8,7 @@ sitemap: false
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>{{ base }}/catastro_sii_brecha/</loc></url>
   <url><loc>{{ base }}/catastro_sii_brecha/metodologia.html</loc></url>
+  <url><loc>{{ base }}/vaciamiento_escolar_cuidados/</loc></url>
 {%- comment -%}
   Posts (cada uno con su par ES/EN bajo el mismo permalink, salvo que
   declare `lang-exclusive` restringiendo a un solo idioma — entonces

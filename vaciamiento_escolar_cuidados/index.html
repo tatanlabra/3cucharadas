@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Escuelas públicas con baja de matrícula y cuidados en Chile · 3 Cucharadas</title>
+  <meta name="description" content="Visor territorial abierto de 154 escuelas públicas priorizadas por baja sostenida de matrícula (MINEDUC 2026), ruteo vial Valhalla, marco Ley SNAC 21.805 y oferta operativa de cuidados (CEDIAM, ELEAM y CCCP, corte 2023–2024).">
+  <link rel="canonical" href="https://3cucharadas.cl/vaciamiento_escolar_cuidados/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#10172b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="3 Cucharadas">
+  <meta property="og:title" content="Escuelas públicas con baja de matrícula y cuidados en Chile · Visor territorial">
+  <meta property="og:description" content="154 escuelas públicas priorizadas (34.138 cupos proxy), rutas viales Valhalla, marco Ley SNAC 21.805 y brechas frente a 127 CEDIAM, 729 ELEAM y 34 CCCP en las 16 regiones de Chile.">
+  <meta property="og:url" content="https://3cucharadas.cl/vaciamiento_escolar_cuidados/">
+  <meta property="og:image" content="https://3cucharadas.cl/assets/images/heroes-v2/vaciamiento-escolar-reconversion-cuidados/og-1200x630.webp">
+  <meta property="og:image:alt" content="Visor territorial de escuelas públicas con baja de matrícula y brechas de cuidados en Chile.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/images/favicons/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/favicons/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Escuelas públicas con baja de matrícula y cuidados en Chile","url":"https://3cucharadas.cl/vaciamiento_escolar_cuidados/","applicationCategory":"DataVisualization","inLanguage":"es-CL","creator":{"@type":"Organization","name":"3 Cucharadas"}}</script>
+  <script>
+    try {
+      var saved = localStorage.getItem("vaciamiento-cuidados-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.dataset.theme = saved;
+      }
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("lang") === "en") {
+        document.documentElement.lang = "en";
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al visor</a>
+
+  <header class="hero">
+    <span class="grain" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="hero-top">
+        <a class="brand" href="../" aria-label="Volver a 3 Cucharadas">
+          <span class="brand-mark"><img src="../assets/images/favicons/favicon-96x96.png" width="22" height="22" alt=""></span>
+          <span data-i18n="brand">3 Cucharadas · Explorador territorial</span>
+        </a>
+        <div class="hero-tools">
+          <a class="hero-nav-link" id="back-article-link" href="../datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/" data-i18n="back_article">← Leer Parte V</a>
+          <span class="status-chip"><span class="dot" aria-hidden="true"></span><span data-i18n="cutoff_chip">MINEDUC 2026 · Mapa de Cuidados 2023–2024 · Ley SNAC 21.805</span></span>
+          <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Cambiar idioma a inglés">EN</button>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar apariencia" title="Cambiar apariencia"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+        </div>
+      </div>
+
+      <p class="kicker" data-i18n="hero_kicker">Serie Cierres Escolares · Parte V · Infraestructura pública y cuidados (SNAC)</p>
+      <h1 data-i18n-html="hero_title">Escuelas públicas y<br><span class="accent-word">cuidados en Chile.</span></h1>
+      <p class="sub" data-i18n-html="hero_sub">De <strong>3.342 escuelas públicas elegibles</strong>, 331 presentan caída crítica de matrícula y <strong>154 conforman la cartera priorizada</strong> en las 16 regiones (34.138 cupos proxy). Este visor cruza cada establecimiento con <strong>ruteo vial real Valhalla</strong>, resguardos comunitarios y la oferta operativa del <strong>Mapa de Cuidados (corte 2023–2024)</strong>.</p>
+      <p class="disclaimer" data-i18n-html="hero_disclaimer"><strong>Tamizaje administrativo descriptivo de 3 Cucharadas.</strong> No constituye una orden de cierre ni mide efectos causales; ordena prioridades para evaluación en terreno, diálogo comunitario y verificación normativa (Ley SNAC 21.805 y Ley SLEP 21.040) antes de cualquier intervención.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#seccion-mapa" data-i18n-html="cta_map">Explorar mapa territorial <span aria-hidden="true">↓</span></a>
+        <a class="btn secondary" href="#seccion-tabla" data-i18n="cta_table">Tabla de 154 escuelas</a>
+        <a class="btn secondary" id="hero-annex-link" href="../datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/anexo-metodologico/" data-i18n="cta_annex">Anexo metodológico V</a>
+      </div>
+      <p class="hint" data-i18n="hero_hint">El recorrido va de lo nacional a cada establecimiento: revisa el contrato de lectura, pulsa cualquier icono ⓘ para ver definiciones y ejemplos, filtra por región, comuna, ruta Valhalla o brecha de cuidados y abre la ficha detallada.</p>
+    </div>
+  </header>
+
+  <main class="wrap" id="contenido" data-thesis-post5-explorer data-standalone="true" data-data-url="../assets/data/tesis-post5/viewer_data.json" data-comunas-url="../assets/data/tesis-post5/chile_comunas_basemap.geojson" data-regiones-url="../assets/data/tesis-post5/chile_regiones_basemap.geojson" data-selector-url="../catastro_sii_brecha/data/chile-selector.json" data-dist-url="../assets/dist/thesis_post5_map/">
+    <noscript>
+      <section class="card" style="border-left:5px solid var(--yellow);">
+        <h2>Datos abiertos, exploración interactiva con JavaScript</h2>
+        <p>Sin JavaScript puedes descargar igualmente el listado completo de las 154 escuelas públicas priorizadas en formato abierto: <a href="../assets/data/tesis-post5/post5_regional_shortlist.csv">post5_regional_shortlist.csv</a>.</p>
+      </section>
+    </noscript>
+
+    <section class="card intro-card" id="contrato" aria-labelledby="contrato-title">
+      <span class="section-eyebrow" data-i18n="contract_eyebrow">Contrato de lectura y marco SNAC</span>
+      <h2 id="contrato-title" data-i18n-html="contract_title">Qué mide y qué <span class="lead-accent">no mide</span> este visor</h2>
+      <p class="big" data-i18n-html="contract_lead">Cada escuela pública priorizada se evalúa según su <strong>Índice de Vaciamiento y Capacidad Ociosa (IVCO)</strong> <button type="button" class="vc-gloss-btn" data-vc-gloss="ivco" aria-controls="vc-gloss-popover" aria-label="Definición de IVCO" aria-expanded="false">ⓘ</button> con guarda anti-falsos positivos <code>AFP-01</code> (relación estudiantes por docente), asignación secuencial de vacantes por camino real (<strong>Valhalla</strong>, circuidad mediana 1,39×) y distancia en línea recta a <strong>127 CEDIAM</strong>, <strong>729 ELEAM</strong> y <strong>34 CCCP en cartera</strong>, en el marco de la <strong>Ley SNAC N.º 21.805</strong> y la <strong>Ley SLEP N.º 21.040</strong> <button type="button" class="vc-gloss-btn" data-vc-gloss="snac-slep" aria-controls="vc-gloss-popover" aria-label="Definición de Ley SNAC 21.805 y traba SLEP" aria-expanded="false">ⓘ</button>.</p>
+      <div class="contract-grid" role="group" aria-label="Alcance y límites del visor">
+        <article class="contract-does">
+          <h3 data-i18n="does_title">Lo que mide</h3>
+          <ul>
+            <li data-i18n="does_1">Caída sostenida de matrícula frente al promedio Top-3 histórico, cupos proxy y guarda docente AFP-01.</li>
+            <li data-i18n="does_2">Rutas indicativas Valhalla (uso compartido, evaluar reconversión, traslado cercano o protección rural) y resguardo comunitario (Programa 4 a 7, PIE ≥ 40 % y planta fija).</li>
+            <li data-i18n="does_3">Brechas operativas de cuidados (sin cobertura diurna cercana, comunas Chile Cuida 140 y cercanía a CEDIAM, ELEAM y CCCP al corte 2023–2024).</li>
+          </ul>
+        </article>
+        <article class="contract-doesnt">
+          <h3 data-i18n="doesnt_title">Lo que no mide</h3>
+          <ul>
+            <li data-i18n="doesnt_1">Efectos causales de cerrar escuelas ni recomendaciones automáticas de clausura; tampoco reemplaza auditar primero los 92 registros de salida recientes (2025–2026) en titularidad y ocupación.</li>
+            <li data-i18n="doesnt_2">Estado estructural, norma de evacuación, ascensores o costos de obra mayor (DS N.º 20/2021 MINSAL vigente desde oct. 2025, OGUC y Ley 20.422), ni distinción entre plazas públicas y privadas dentro de los ELEAM.</li>
+            <li data-i18n="doesnt_3">Pertinencia territorial, transporte escolar efectivo, convenios DEP–SLEP–MDSF ni procesos de consulta comunitaria o indígena (Convenio 169).</li>
+          </ul>
+        </article>
+      </div>
+
+      <details class="vc-glossary" id="vc-glossary">
+        <summary>
+          <span class="vc-glossary__icon" aria-hidden="true">ⓘ</span>
+          <span data-i18n="gloss_summary">Glosario rápido de conceptos, siglas y normativa (14 términos)</span>
+          <span class="vc-glossary__chev" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="vc-glossary__body" data-vc-glossary-list></div>
+      </details>
+
+      <div class="steps">
+        <article class="step"><span class="n">1</span><h3 data-i18n="step1_t">Filtra el territorio</h3><p data-i18n="step1_p">Elige región, comuna, ruta Valhalla o brecha operativa; todos los indicadores se recalculan en vivo.</p></article>
+        <article class="step"><span class="n">2</span><h3 data-i18n="step2_t">Inspecciona el mapa</h3><p data-i18n="step2_p">Enciende CEDIAM, ELEAM, CCCP y arcos a escuelas receptoras (≤ 5 km) sobre las comunas de Chile.</p></article>
+        <article class="step"><span class="n">3</span><h3 data-i18n="step3_t">Verifica cada ficha</h3><p data-i18n="step3_p">Revisa matrícula, receptor público o subvencionado, resguardos comunitarios y exporta tu selección en CSV.</p></article>
+      </div>
+    </section>
+
+    <section class="metric-section" id="indicadores" aria-labelledby="metricas-title">
+      <div class="section-head metric-head">
+        <div>
+          <span class="section-eyebrow" data-i18n="kpi_eyebrow">Resumen dinámico de la selección</span>
+          <h2 id="metricas-title" data-i18n="kpi_title">Indicadores de matrícula escolar y cuidados</h2>
+          <p class="metric-scope-badge" data-p5-scope-badge role="status">Nivel nacional · 16 regiones (15 con casos)</p>
+        </div>
+        <p class="hint" data-i18n="kpi_hint">Cada tarjeta se recalcula automáticamente al cambiar región, comuna, ruta Valhalla, brecha operativa o filtro rápido.</p>
+      </div>
+      <div class="metric-grid" role="group" aria-live="polite" aria-labelledby="metricas-title">
+        <article class="metric-chip primary">
+          <span data-i18n="kpi_schools">Escuelas públicas en selección</span>
+          <strong data-p5-kpi="schools">154</strong>
+          <small data-p5-kpi-sub="schools">de 154 priorizadas · 15 de 16 regiones con casos</small>
+        </article>
+        <article class="metric-chip accent-cyan">
+          <span class="metric-label-row"><span data-i18n="kpi_seats">Cupos proxy (alumnos ausentes)</span><button type="button" class="vc-gloss-btn" data-vc-gloss="cupos-proxy" aria-controls="vc-gloss-popover" aria-label="Definición de cupos proxy" aria-expanded="false">ⓘ</button></span>
+          <strong data-p5-kpi="seats">34.138</strong>
+          <small data-i18n="kpi_seats_sub">frente a media Top-3 histórica</small>
+        </article>
+        <article class="metric-chip">
+          <span data-i18n="kpi_r2">Ruta 2 · Uso compartido</span>
+          <strong data-p5-kpi="r2">67</strong>
+          <small data-p5-kpi-sub="r2">43,5 % · escuela-complejo</small>
+        </article>
+        <article class="metric-chip">
+          <span data-i18n="kpi_transfer">Rutas 1 y 3 · Evaluar traslado</span>
+          <strong data-p5-kpi="transfer">55</strong>
+          <small data-p5-kpi-sub="transfer">26 Ruta 1 · 29 Ruta 3</small>
+        </article>
+        <article class="metric-chip">
+          <span data-i18n="kpi_rural">Protección rural</span>
+          <strong data-p5-kpi="rural">25</strong>
+          <small data-p5-kpi-sub="rural">16,2 % · uso compartido comunitario</small>
+        </article>
+        <article class="metric-chip caution">
+          <span class="metric-label-row"><span data-i18n="kpi_desert">Sin cobertura diurna cercana</span><button type="button" class="vc-gloss-btn" data-vc-gloss="cobertura-diurna" aria-controls="vc-gloss-popover" aria-label="Definición de sin cobertura diurna cercana" aria-expanded="false">ⓘ</button></span>
+          <strong data-p5-kpi="desert">72</strong>
+          <small data-p5-kpi-sub="desert">43 en Chile Cuida 140 · 29 fuera</small>
+        </article>
+        <article class="metric-chip">
+          <span class="metric-label-row"><span data-i18n="kpi_s5">Receptora pública sin resguardo (S5)</span><button type="button" class="vc-gloss-btn" data-vc-gloss="s5-resguardo" aria-controls="vc-gloss-popover" aria-label="Definición de S5 y resguardo comunitario" aria-expanded="false">ⓘ</button></span>
+          <strong data-p5-kpi="s5">17</strong>
+          <small data-p5-kpi-sub="s5">de 55 en Rutas 1 y 3 (12 R1 · 5 R3)</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="card finder-card" id="explorar" aria-labelledby="explorar-title">
+      <div class="finder-top">
+        <div class="finder-copy">
+          <span class="section-eyebrow" data-i18n="finder_eyebrow">Baja a tu territorio</span>
+          <h2 id="explorar-title" data-i18n-html="finder_title">Filtra por <span class="lead-accent">región, comuna</span> o ruta</h2>
+          <p data-i18n="finder_desc">Usa la franja de comunas de Chile o los selectores para enfocar el mapa, las métricas y la tabla sobre un territorio o un escenario operativo específico.</p>
+          <p class="selection-context"><span class="selection-dot" aria-hidden="true"></span><span data-p5-count role="status">154 de 154 escuelas · 34.138 cupos proxy</span></p>
+        </div>
+        <div class="chile-strip-wrap">
+          <div class="chile-strip-head">
+            <span class="chile-strip-label" data-i18n="strip_label">Selector gráfico de comunas (norte → sur)</span>
+            <span class="chile-strip-status" data-p5-strip-status>Haz clic en una comuna coloreada</span>
+          </div>
+          <div class="chile-selector-scroll" tabindex="0" role="region" aria-label="Selector gráfico de comunas de Chile" data-p5-chile-strip>
+            <p class="hint" style="margin:0;" data-i18n="strip_loading">Cargando silueta comunal de Chile…</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="finder-grid" role="group" aria-label="Filtros del explorador territorial">
+        <div class="finder-field">
+          <label class="field-label" for="p5-reg-sel" data-i18n="f_reg">01 · Región</label>
+          <span class="select-wrap"><select id="p5-reg-sel" data-p5-reg></select></span>
+        </div>
+        <div class="finder-field">
+          <label class="field-label" for="p5-com-sel" data-i18n="f_com">02 · Comuna</label>
+          <span class="select-wrap"><select id="p5-com-sel" data-p5-com></select></span>
+        </div>
+        <div class="finder-field">
+          <div class="field-label-row">
+            <label class="field-label" for="p5-ruta-sel" data-i18n="f_ruta">03 · Ruta Valhalla</label>
+            <button type="button" class="vc-gloss-btn" data-vc-gloss="ruta-valhalla" aria-controls="vc-gloss-popover" aria-label="Definición de Ruta Valhalla" aria-expanded="false">ⓘ</button>
+          </div>
+          <span class="select-wrap"><select id="p5-ruta-sel" data-p5-ruta></select></span>
+        </div>
+        <div class="finder-field">
+          <div class="field-label-row">
+            <label class="field-label" for="p5-gap-sel" data-i18n="f_gap">04 · Brecha de cuidados</label>
+            <button type="button" class="vc-gloss-btn" data-vc-gloss="cobertura-diurna" aria-controls="vc-gloss-popover" aria-label="Definición de brecha operativa de cuidados" aria-expanded="false">ⓘ</button>
+          </div>
+          <span class="select-wrap"><select id="p5-gap-sel" data-p5-gap></select></span>
+        </div>
+        <div class="finder-field">
+          <label class="field-label" for="p5-search-in" data-i18n="f_search">05 · Escuela, RBD o comuna</label>
+          <input id="p5-search-in" type="search" data-p5-search placeholder="Ej. Cañete, 8488, Valdivia…">
+        </div>
+      </div>
+
+      <div class="preset-bar" role="group" aria-label="Filtros rápidos">
+        <button type="button" class="preset-pill" data-p5-preset="all" aria-pressed="true" data-i18n="pre_all">Todas (154)</button>
+        <button type="button" class="preset-pill" data-p5-preset="desert" aria-pressed="false" data-i18n="pre_desert">Sin cobertura diurna (72)</button>
+        <button type="button" class="preset-pill" data-p5-preset="s5" aria-pressed="false" data-i18n="pre_s5">Receptora pública sin resguardo · S5 (17)</button>
+        <button type="button" class="preset-pill" data-p5-preset="p4a7" aria-pressed="false" data-i18n="pre_p4a7">Con Programa 4 a 7 (16)</button>
+        <button type="button" class="preset-pill" data-p5-preset="rural" aria-pressed="false" data-i18n="pre_rural">Protección rural (25)</button>
+        <button type="button" class="preset-pill" data-p5-preset="noced" aria-pressed="false" data-i18n="pre_noced">Sin CEDIAM comunal (52)</button>
+        <button type="button" class="preset-pill preset-reset" data-p5-reset hidden data-i18n="reset_btn">Restablecer filtros</button>
+      </div>
+    </section>
+
+    <nav class="story-tabs" aria-label="Secciones del visor" data-p5-story-tabs>
+      <a href="#contrato" data-tab-target="contrato" data-i18n="tab_contract">01 · Contrato y reglas</a>
+      <a href="#seccion-mapa" class="is-active" aria-current="location" data-tab-target="seccion-mapa" data-i18n="tab_map">02 · Mapa territorial y ficha</a>
+      <a href="#seccion-tabla" data-tab-target="seccion-tabla" data-i18n="tab_table">03 · Tabla completa (154)</a>
+      <a href="#seccion-datos" data-tab-target="seccion-datos" data-i18n="tab_data">04 · Datos abiertos y anexo</a>
+    </nav>
+
+    <section class="card map-card" id="seccion-mapa" aria-labelledby="mapa-title">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow" data-i18n="map_eyebrow">Cartografía interactiva · DPA 2023 + MapLibre</span>
+          <h2 id="mapa-title" data-i18n-html="map_title">Escuelas priorizadas y <span class="lead-accent">red de cuidados</span></h2>
+        </div>
+        <p class="hint" style="margin:0;max-width:44ch;" data-i18n="map_hint">Haz clic en cualquier círculo escolar para centrar el mapa y ver su ficha completa, su escuela receptora Valhalla y los centros de cuidados cercanos.</p>
+      </div>
+
+      <div class="map-toolbar">
+        <div class="layer-toggles" role="group" aria-label="Capas cartográficas">
+          <label class="layer-toggle"><input type="checkbox" data-p5-layer="arcs" checked><span class="line-swatch"></span><span data-i18n="ly_arcs">Arcos a receptora (≤ 5 km)</span></label>
+          <span class="layer-toggle-wrap">
+            <label class="layer-toggle"><input type="checkbox" data-p5-layer="cediam" checked><span class="swatch swatch--cediam"></span><span>CEDIAM (127)</span></label>
+            <button type="button" class="vc-gloss-btn" data-vc-gloss="cediam" aria-controls="vc-gloss-popover" aria-label="Definición de CEDIAM" aria-expanded="false">ⓘ</button>
+          </span>
+          <span class="layer-toggle-wrap">
+            <label class="layer-toggle"><input type="checkbox" data-p5-layer="eleam"><span class="swatch swatch--eleam"></span><span>ELEAM (729)</span></label>
+            <button type="button" class="vc-gloss-btn" data-vc-gloss="eleam" aria-controls="vc-gloss-popover" aria-label="Definición de ELEAM" aria-expanded="false">ⓘ</button>
+          </span>
+          <span class="layer-toggle-wrap">
+            <label class="layer-toggle"><input type="checkbox" data-p5-layer="cccp" checked><span class="swatch swatch--cccp"></span><span data-i18n="ly_cccp">CCCP cartera (34)</span></label>
+            <button type="button" class="vc-gloss-btn" data-vc-gloss="cccp" aria-controls="vc-gloss-popover" aria-label="Definición de CCCP" aria-expanded="false">ⓘ</button>
+          </span>
+          <span class="layer-toggle-wrap">
+            <label class="layer-toggle"><input type="checkbox" data-p5-layer="cc140" checked><span class="swatch swatch--cc140"></span><span data-i18n="ly_cc140">Comunas Chile Cuida 140</span></label>
+            <button type="button" class="vc-gloss-btn" data-vc-gloss="chile-cuida-140" aria-controls="vc-gloss-popover" aria-label="Definición de Chile Cuida 140" aria-expanded="false">ⓘ</button>
+          </span>
+        </div>
+        <div class="map-actions">
+          <button type="button" class="map-btn" data-p5-fit-selection data-i18n="btn_fit">Ajustar a selección</button>
+          <button type="button" class="map-btn" data-p5-fit-chile data-i18n="btn_national">Vista nacional</button>
+        </div>
+      </div>
+
+      <div class="explorer-stage">
+        <div class="map-canvas-shell">
+          <div class="vc-map-hud" data-p5-hud>Chile · 345 comunas · 154 escuelas priorizadas</div>
+          <div class="map-canvas" data-p5-map role="region" aria-label="Mapa interactivo de escuelas públicas con baja de matrícula y oferta de cuidados"></div>
+        </div>
+        <aside class="detail-panel" data-p5-detail aria-live="polite" aria-label="Ficha detallada de la escuela seleccionada">
+          <p class="hint" style="margin:0;">Cargando ficha territorial…</p>
+        </aside>
+      </div>
+
+      <div class="legend-strip" aria-label="Leyenda del mapa">
+        <span class="legend-item"><span class="swatch swatch--r2"></span><span data-i18n="leg_r2">Ruta 2 · Uso compartido (67)</span></span>
+        <span class="legend-item"><span class="swatch swatch--r3"></span><span data-i18n="leg_r3">Ruta 3 · Evaluar reconversión (29)</span></span>
+        <span class="legend-item"><span class="swatch swatch--r1"></span><span data-i18n="leg_r1">Ruta 1 · Traslado cercano (26)</span></span>
+        <span class="legend-item"><span class="swatch swatch--rural"></span><span data-i18n="leg_rural">Protección rural (25)</span></span>
+        <span class="legend-item"><span class="swatch swatch--eval"></span><span data-i18n="leg_eval">Evaluación técnica (7)</span></span>
+        <span class="legend-item"><span class="swatch swatch--rec"></span><span data-i18n="leg_rec">Receptora seleccionada</span></span>
+        <span class="legend-item" style="margin-left:auto;color:var(--muted);" data-i18n="leg_radius">Radio del círculo = cupos proxy</span>
+      </div>
+    </section>
+
+    <section class="card table-card" id="seccion-tabla" aria-labelledby="tabla-title">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow" data-i18n="tbl_eyebrow">Listado auditable de prioridades</span>
+          <h2 id="tabla-title" data-i18n-html="tbl_title">Las 154 escuelas <span class="lead-accent">ordenadas</span></h2>
+        </div>
+        <div class="table-head-actions">
+          <span class="table-count-pill" data-p5-table-count>154 filas</span>
+          <button type="button" class="map-btn" data-p5-export-csv data-i18n="btn_export">Exportar selección (CSV)</button>
+        </div>
+      </div>
+
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Tabla ordenable de escuelas priorizadas">
+        <table class="vc-table">
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-p5-sort="nom"><span data-i18n="th_school">Escuela (RBD)</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-p5-sort="com"><span data-i18n="th_com">Comuna / Región</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" class="is-num" aria-sort="none"><button type="button" class="sort-btn" data-p5-sort="ivco">IVCO<span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" class="is-num" aria-sort="none"><button type="button" class="sort-btn" data-p5-sort="seats"><span data-i18n="th_seats">Cupos</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" class="is-num" aria-sort="none"><button type="button" class="sort-btn" data-p5-sort="mat_26"><span data-i18n="th_mat">Mat. 2026</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" class="no-sort" data-i18n="th_ruta">Ruta Valhalla</th>
+              <th scope="col" class="is-num" aria-sort="none"><button type="button" class="sort-btn" data-p5-sort="d_cediam"><span data-i18n="th_cediam">CEDIAM (km)</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" class="is-num" aria-sort="none"><button type="button" class="sort-btn" data-p5-sort="d_eleam"><span data-i18n="th_eleam">ELEAM (km)</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" class="no-sort" data-i18n="th_cc140">Chile Cuida</th>
+            </tr>
+          </thead>
+          <tbody data-p5-tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" data-p5-caveat></p>
+    </section>
+
+    <section class="card sources-card" id="seccion-datos" aria-labelledby="datos-title">
+      <span class="section-eyebrow" data-i18n="src_eyebrow">Datos abiertos y trazabilidad</span>
+      <h2 id="datos-title" data-i18n-html="src_title">Descargas y <span class="lead-accent">documentación</span></h2>
+      <p class="hint" style="margin-top:6px;" data-i18n="src_desc">Todos los registros públicos del visor están disponibles sin agregaciones privadas ni datos personales de estudiantes.</p>
+      <div class="link-cards">
+        <a class="link-card" href="../assets/data/tesis-post5/post5_regional_shortlist.csv">
+          <span class="lc-ic" aria-hidden="true">CSV</span>
+          <span>
+            <strong data-i18n="lc_csv_t">Listado priorizado de 154 escuelas</strong>
+            <small data-i18n="lc_csv_s">IVCO, rutas Valhalla, resguardos comunitarios y distancias a oferta de cuidados</small>
+          </span>
+          <span class="lc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link-card" href="../assets/data/tesis-post5/viewer_data.json">
+          <span class="lc-ic" aria-hidden="true">JSON</span>
+          <span>
+            <strong data-i18n="lc_json_t">Base completa de datos del visor (JSON)</strong>
+            <small data-i18n="lc_json_s">154 escuelas + 127 CEDIAM + 729 ELEAM + 34 CCCP validados</small>
+          </span>
+          <span class="lc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link-card" id="footer-article-link" href="../datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/">
+          <span class="lc-ic" aria-hidden="true">V</span>
+          <span>
+            <strong data-i18n="lc_post_t">Leer artículo completo · Parte V</strong>
+            <small data-i18n="lc_post_s">Relato principal, las 4 figuras y anclaje en la Ley SNAC (21.805) y SLEP</small>
+          </span>
+          <span class="lc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="link-card" id="footer-annex-link" href="../datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/anexo-metodologico/">
+          <span class="lc-ic" aria-hidden="true">§</span>
+          <span>
+            <strong data-i18n="lc_annex_t">Anexo metodológico V</strong>
+            <small data-i18n="lc_annex_s">Fórmula IVCO, guarda AFP-01, sensibilidades S1–S5 y corte del Mapa de Cuidados</small>
+          </span>
+          <span class="lc-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong data-i18n="foot_title">3 Cucharadas · Explorador territorial de matrícula escolar y cuidados</strong></p>
+      <p class="small" data-i18n="foot_sources">Fuentes: Matrícula y Directorio Oficial MINEDUC (2015–2026), Mapa de Cuidados (IDE Chile / Ministerio de Bienes Nacionales, corte 2023–2024), Censo 2024 (INE), CASEN 2024 (MDSF), Ley N.º 21.805 (SNAC), Ley N.º 21.040 (SLEP), DS N.º 20/2021 (MINSAL), División Político Administrativa DPA 2023 (INE/IDE Chile) y ruteo vial Valhalla sobre OpenStreetMap.</p>
+    </div>
+  </footer>
+
+  <div class="vc-gloss-backdrop" id="vc-gloss-backdrop" hidden></div>
+  <div class="vc-gloss-popover" id="vc-gloss-popover" role="dialog" aria-modal="false" aria-labelledby="vc-gloss-title" tabindex="-1" hidden>
+    <div class="vc-gloss-popover__head">
+      <strong class="vc-gloss-popover__title" id="vc-gloss-title"></strong>
+      <button type="button" class="vc-gloss-popover__close" id="vc-gloss-close" aria-label="Cerrar definición">×</button>
+    </div>
+    <p class="vc-gloss-popover__def" id="vc-gloss-def"></p>
+    <p class="vc-gloss-popover__ex" id="vc-gloss-ex"></p>
+  </div>
+
+  <script src="../assets/js/thesis-post5-map-loader.js" defer></script>
+</body>
+</html>

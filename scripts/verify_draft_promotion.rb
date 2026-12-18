@@ -34,7 +34,7 @@ module DraftPromotionCheck
   module_function
 
   EDITORIAL_CUTOFF_DATE = Date.new(2026, 10, 31)
-  THESIS_JUSTIFIED_REFS = %w[costos-cierre-escolar-trayectorias cierre-escolar-educacion-superior-causal-ml].freeze
+  THESIS_JUSTIFIED_REFS = %w[costos-cierre-escolar-trayectorias cierre-escolar-educacion-superior-causal-ml vaciamiento-escolar-reconversion-cuidados].freeze
   REQUIRED_FRONT_KEYS = %w[
     layout title subtitle date categories tags description excerpt
     author lang ref permalink toc ai_disclosure

@@ -1,0 +1,155 @@
+rbd,cod_region,region_name,nom_comuna,ruta_indicativa,d_eleam_km,d_cediam_km,d_cccp_km,com_has_eleam,com_has_cediam,in_chile_cuida_140,has_programa_4a7_on_rbd,care_gap_tier
+10,15,Arica y Parinacota,ARICA,Ruta 1: Traslado voluntario a RBD receptor cercano,1.46,1.01,0.57,True,True,True,True,Oferta operativa cercana (≤ 2 km)
+19,15,Arica y Parinacota,ARICA,Ruta 2: Co-uso compartido (escuela-complejo),1.24,1.91,2.22,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+11,15,Arica y Parinacota,ARICA,Ruta 2: Co-uso compartido (escuela-complejo),0.51,0.87,1.26,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+20,15,Arica y Parinacota,ARICA,Evaluación técnica en terreno sin ruta preasignada,0.57,1.74,1.81,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+288,2,Antofagasta,ANTOFAGASTA,Ruta 2: Co-uso compartido (escuela-complejo),1.91,6.35,371.87,True,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+373,2,Antofagasta,TALTAL,Ruta 2: Co-uso compartido (escuela-complejo),0.8,1.18,513.11,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+372,2,Antofagasta,TALTAL,Ruta 2: Co-uso compartido (escuela-complejo),0.67,0.41,513.77,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+203,2,Antofagasta,TOCOPILLA,Evaluación técnica en terreno sin ruta preasignada,167.56,0.18,200.06,False,True,True,False,Oferta operativa parcial o distante
+298,2,Antofagasta,ANTOFAGASTA,Ruta 2: Co-uso compartido (escuela-complejo),0.58,10.42,375.86,True,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+459,3,Atacama,VALLENAR,Ruta 2: Co-uso compartido (escuela-complejo),32.84,47.42,164.32,False,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+419,3,Atacama,COPIAPÓ,Ruta 2: Co-uso compartido (escuela-complejo),8.9,65.65,301.46,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+418,3,Atacama,COPIAPÓ,Ruta 2: Co-uso compartido (escuela-complejo),3.96,60.75,303.49,True,False,True,True,Sin cobertura diurna cercana en Chile Cuida 140
+441,3,Atacama,TIERRA AMARILLA,Evaluación técnica en terreno sin ruta preasignada,56.88,109.39,265.27,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+403,3,Atacama,COPIAPÓ,Ruta 2: Co-uso compartido (escuela-complejo),3.55,60.22,304.6,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+641,4,Coquimbo,COQUIMBO,Protección Rural / Co-uso comunitario,33.97,16.82,36.48,True,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+13463,4,Coquimbo,LA SERENA,Ruta 2: Co-uso compartido (escuela-complejo),2.0,3.59,13.74,True,True,False,True,Oferta operativa parcial o distante
+707,4,Coquimbo,OVALLE,Ruta 2: Co-uso compartido (escuela-complejo),0.2,0.66,37.47,True,True,False,False,Oferta operativa cercana (≤ 2 km)
+729,4,Coquimbo,OVALLE,Ruta 1: Traslado voluntario a RBD receptor cercano,22.79,23.19,60.22,True,True,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+13512,4,Coquimbo,VICUÑA,Evaluación técnica en terreno sin ruta preasignada,51.2,0.48,60.12,False,True,False,True,Oferta operativa parcial o distante
+556,4,Coquimbo,LA SERENA,Protección Rural / Co-uso comunitario,7.83,10.68,20.55,True,True,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+1017,4,Coquimbo,SALAMANCA,Protección Rural / Co-uso comunitario,20.85,55.82,59.08,False,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+1533,5,Valparaíso,VALPARAÍSO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.65,2.66,18.29,True,True,True,False,Oferta operativa parcial o distante
+1707,5,Valparaíso,VIÑA DEL MAR,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.36,2.13,23.29,True,True,True,False,Oferta operativa parcial o distante
+1176,5,Valparaíso,CABILDO,Protección Rural / Co-uso comunitario,38.4,38.41,12.56,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+1283,5,Valparaíso,SAN FELIPE,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),3.34,4.27,49.34,True,True,True,False,Oferta operativa parcial o distante
+1571,5,Valparaíso,VALPARAÍSO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),1.39,4.88,18.03,True,True,True,False,Oferta operativa parcial o distante
+1536,5,Valparaíso,VALPARAÍSO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.85,6.7,20.05,True,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+1537,5,Valparaíso,VALPARAÍSO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.54,3.11,18.28,True,True,True,False,Oferta operativa parcial o distante
+1682,5,Valparaíso,VIÑA DEL MAR,Ruta 2: Co-uso compartido (escuela-complejo),0.63,3.06,21.65,True,True,True,False,Oferta operativa parcial o distante
+1556,5,Valparaíso,VALPARAÍSO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),1.19,2.0,15.99,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+1553,5,Valparaíso,VALPARAÍSO,Ruta 2: Co-uso compartido (escuela-complejo),0.49,3.67,17.88,True,True,True,True,Oferta operativa parcial o distante
+1268,5,Valparaíso,SAN FELIPE,Ruta 2: Co-uso compartido (escuela-complejo),0.38,0.4,53.24,True,True,True,True,Oferta operativa cercana (≤ 2 km)
+1716,5,Valparaíso,VIÑA DEL MAR,Ruta 2: Co-uso compartido (escuela-complejo),1.37,3.8,22.3,True,True,True,False,Oferta operativa parcial o distante
+1518,5,Valparaíso,VALPARAÍSO,Ruta 1: Traslado voluntario a RBD receptor cercano,0.28,6.35,21.16,True,True,True,True,Sin cobertura diurna cercana en Chile Cuida 140
+1570,5,Valparaíso,VALPARAÍSO,Ruta 2: Co-uso compartido (escuela-complejo),1.54,1.16,17.43,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+1717,5,Valparaíso,VIÑA DEL MAR,Ruta 1: Traslado voluntario a RBD receptor cercano,0.49,2.5,19.47,True,True,True,False,Oferta operativa parcial o distante
+1684,5,Valparaíso,VIÑA DEL MAR,Ruta 2: Co-uso compartido (escuela-complejo),0.63,0.76,20.5,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+1502,5,Valparaíso,VALPARAÍSO,Ruta 2: Co-uso compartido (escuela-complejo),0.5,2.47,18.03,True,True,True,False,Oferta operativa parcial o distante
+1567,5,Valparaíso,VALPARAÍSO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.46,2.87,17.26,True,True,True,False,Oferta operativa parcial o distante
+8488,13,Metropolitana,SANTIAGO,Ruta 2: Co-uso compartido (escuela-complejo),1.13,3.28,6.2,True,True,True,False,Oferta operativa parcial o distante
+10546,13,Metropolitana,SAN BERNARDO,Ruta 2: Co-uso compartido (escuela-complejo),0.49,0.4,8.17,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+25247,13,Metropolitana,PEÑALOLÉN,Ruta 1: Traslado voluntario a RBD receptor cercano,1.09,2.02,7.23,True,True,True,False,Oferta operativa parcial o distante
+8931,13,Metropolitana,PROVIDENCIA,Ruta 2: Co-uso compartido (escuela-complejo),0.12,3.09,6.62,True,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+10462,13,Metropolitana,PUENTE ALTO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.19,2.36,14.16,True,True,True,False,Oferta operativa parcial o distante
+8499,13,Metropolitana,SANTIAGO,Ruta 2: Co-uso compartido (escuela-complejo),0.69,2.68,5.6,True,True,True,False,Oferta operativa parcial o distante
+8491,13,Metropolitana,SANTIAGO,Ruta 2: Co-uso compartido (escuela-complejo),0.67,2.96,5.52,True,True,True,False,Oferta operativa parcial o distante
+8492,13,Metropolitana,SANTIAGO,Ruta 2: Co-uso compartido (escuela-complejo),0.32,1.49,2.67,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+10267,13,Metropolitana,RECOLETA,Ruta 1: Traslado voluntario a RBD receptor cercano,1.89,2.86,9.25,True,True,True,False,Oferta operativa parcial o distante
+9738,13,Metropolitana,PEDRO AGUIRRE CERDA,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),1.77,0.35,2.18,True,False,True,False,Oferta operativa cercana (≤ 2 km)
+10262,13,Metropolitana,RECOLETA,Ruta 2: Co-uso compartido (escuela-complejo),1.26,3.62,9.68,True,True,True,False,Oferta operativa parcial o distante
+10270,13,Metropolitana,RECOLETA,Ruta 2: Co-uso compartido (escuela-complejo),1.41,2.61,9.76,True,True,True,False,Oferta operativa parcial o distante
+9098,13,Metropolitana,PEÑALOLÉN,Ruta 1: Traslado voluntario a RBD receptor cercano,1.12,0.53,9.11,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+10266,13,Metropolitana,CONCHALÍ,Ruta 1: Traslado voluntario a RBD receptor cercano,1.46,3.22,8.72,True,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+9720,13,Metropolitana,LO ESPEJO,Ruta 2: Co-uso compartido (escuela-complejo),2.77,1.83,0.6,False,True,True,False,Oferta operativa parcial o distante
+10556,13,Metropolitana,SAN BERNARDO,Ruta 1: Traslado voluntario a RBD receptor cercano,0.34,1.1,6.71,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+10564,13,Metropolitana,SAN BERNARDO,Ruta 2: Co-uso compartido (escuela-complejo),0.99,1.41,9.17,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+10306,13,Metropolitana,RECOLETA,Ruta 1: Traslado voluntario a RBD receptor cercano,1.39,2.81,10.24,True,True,True,False,Oferta operativa parcial o distante
+10474,13,Metropolitana,PUENTE ALTO,Ruta 2: Co-uso compartido (escuela-complejo),0.54,0.33,12.16,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+24716,13,Metropolitana,LA FLORIDA,Ruta 1: Traslado voluntario a RBD receptor cercano,2.12,3.02,9.18,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+9618,13,Metropolitana,LA GRANJA,Ruta 2: Co-uso compartido (escuela-complejo),2.33,2.35,6.72,True,True,True,False,Oferta operativa parcial o distante
+10737,13,Metropolitana,EL MONTE,Ruta 2: Co-uso compartido (escuela-complejo),0.58,14.34,11.42,True,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+10571,13,Metropolitana,SAN BERNARDO,Ruta 2: Co-uso compartido (escuela-complejo),0.71,1.62,9.48,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+9629,13,Metropolitana,SAN RAMÓN,Ruta 1: Traslado voluntario a RBD receptor cercano,1.28,3.16,5.33,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+9625,13,Metropolitana,SAN RAMÓN,Ruta 1: Traslado voluntario a RBD receptor cercano,2.21,2.69,6.49,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+24520,13,Metropolitana,QUILICURA,Ruta 2: Co-uso compartido (escuela-complejo),2.28,5.62,6.28,True,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+25186,13,Metropolitana,MAIPÚ,Ruta 2: Co-uso compartido (escuela-complejo),1.95,2.94,9.84,True,True,True,False,Oferta operativa parcial o distante
+8495,13,Metropolitana,SANTIAGO,Ruta 2: Co-uso compartido (escuela-complejo),0.8,2.58,4.07,True,True,True,False,Oferta operativa parcial o distante
+10754,13,Metropolitana,PEÑAFLOR,Ruta 2: Co-uso compartido (escuela-complejo),0.55,5.72,18.75,True,False,False,True,Sin cobertura diurna cercana fuera de Chile Cuida 140
+10452,13,Metropolitana,PUENTE ALTO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.2,2.64,14.02,True,True,True,False,Oferta operativa parcial o distante
+8489,13,Metropolitana,SANTIAGO,Ruta 2: Co-uso compartido (escuela-complejo),0.37,0.99,2.16,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+12251,13,Metropolitana,EL BOSQUE,Ruta 2: Co-uso compartido (escuela-complejo),1.41,2.78,6.76,True,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+10301,13,Metropolitana,CONCHALÍ,Ruta 2: Co-uso compartido (escuela-complejo),1.66,2.77,6.88,True,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+2121,6,O'Higgins,RANCAGUA,Ruta 2: Co-uso compartido (escuela-complejo),0.39,2.15,0.68,True,True,True,False,Oferta operativa parcial o distante
+2112,6,O'Higgins,RANCAGUA,Ruta 2: Co-uso compartido (escuela-complejo),0.37,2.1,0.68,True,True,True,False,Oferta operativa parcial o distante
+2114,6,O'Higgins,RANCAGUA,Ruta 2: Co-uso compartido (escuela-complejo),0.35,2.79,0.88,True,True,True,False,Oferta operativa parcial o distante
+2223,6,O'Higgins,MOSTAZAL,Ruta 2: Co-uso compartido (escuela-complejo),0.39,0.08,21.44,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+2717,6,O'Higgins,PAREDONES,Protección Rural / Co-uso comunitario,24.61,48.46,102.93,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+15608,6,O'Higgins,SAN FERNANDO,Evaluación técnica en terreno sin ruta preasignada,2.01,24.9,23.29,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+2462,6,O'Higgins,SAN FERNANDO,Ruta 1: Traslado voluntario a RBD receptor cercano,0.21,26.63,24.48,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+15720,6,O'Higgins,MALLOA,Protección Rural / Co-uso comunitario,3.54,22.67,4.81,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+2116,6,O'Higgins,RANCAGUA,Ruta 2: Co-uso compartido (escuela-complejo),0.4,0.92,1.0,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+2379,6,O'Higgins,PEUMO,Ruta 2: Co-uso compartido (escuela-complejo),27.02,0.23,30.1,False,True,False,False,Oferta operativa parcial o distante
+3134,7,Maule,EMPEDRADO,Protección Rural / Co-uso comunitario,40.81,35.24,37.88,False,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+2738,7,Maule,CURICÓ,Ruta 1: Traslado voluntario a RBD receptor cercano,1.21,11.02,73.17,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+2736,7,Maule,CURICÓ,Ruta 2: Co-uso compartido (escuela-complejo),0.37,11.53,74.05,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+3371,7,Maule,LONGAVÍ,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),19.75,31.65,86.75,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+3169,7,Maule,CONSTITUCIÓN,Ruta 2: Co-uso compartido (escuela-complejo),55.98,1.26,52.62,False,True,False,False,Oferta operativa parcial o distante
+2748,7,Maule,CURICÓ,Ruta 1: Traslado voluntario a RBD receptor cercano,0.86,12.01,75.11,True,False,True,True,Sin cobertura diurna cercana en Chile Cuida 140
+3140,7,Maule,PENCAHUE,Protección Rural / Co-uso comunitario,15.85,8.56,74.1,False,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+2944,7,Maule,TALCA,Ruta 2: Co-uso compartido (escuela-complejo),1.09,4.49,94.06,True,True,True,False,Oferta operativa parcial o distante
+2957,7,Maule,TALCA,Ruta 2: Co-uso compartido (escuela-complejo),0.46,3.26,91.8,True,True,True,False,Oferta operativa parcial o distante
+2917,7,Maule,RAUCO,Ruta 2: Co-uso compartido (escuela-complejo),9.88,17.96,72.12,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+3253,7,Maule,LINARES,Ruta 1: Traslado voluntario a RBD receptor cercano,1.09,0.82,87.05,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+3462,7,Maule,VILLA ALEGRE,Ruta 2: Co-uso compartido (escuela-complejo),8.89,9.05,75.44,False,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+3261,7,Maule,LINARES,Ruta 1: Traslado voluntario a RBD receptor cercano,0.77,1.57,88.63,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+2947,7,Maule,TALCA,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.57,3.76,91.96,True,True,True,False,Oferta operativa parcial o distante
+2745,7,Maule,CURICÓ,Ruta 2: Co-uso compartido (escuela-complejo),0.5,11.25,74.34,True,False,True,True,Sin cobertura diurna cercana en Chile Cuida 140
+3899,16,Ñuble,SAN IGNACIO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),17.53,19.14,40.57,False,True,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+17698,16,Ñuble,CHILLÁN,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.9,2.47,32.63,True,True,True,True,Oferta operativa parcial o distante
+4134,16,Ñuble,NINHUE,Protección Rural / Co-uso comunitario,34.21,19.12,30.05,False,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+3704,16,Ñuble,CHILLÁN,Protección Rural / Co-uso comunitario,12.01,13.14,14.52,True,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+3657,16,Ñuble,CHILLÁN,Ruta 2: Co-uso compartido (escuela-complejo),0.72,2.0,32.11,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+5145,8,Biobío,CAÑETE,Protección Rural / Co-uso comunitario,65.02,5.63,40.81,False,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+4724,8,Biobío,TALCAHUANO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.38,0.21,64.35,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+4732,8,Biobío,TALCAHUANO,Ruta 2: Co-uso compartido (escuela-complejo),2.92,4.78,63.38,True,True,True,False,Oferta operativa parcial o distante
+4414,8,Biobío,MULCHÉN,Protección Rural / Co-uso comunitario,12.03,24.79,15.89,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+4357,8,Biobío,SANTA BÁRBARA,Protección Rural / Co-uso comunitario,38.93,18.22,39.58,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+4176,8,Biobío,LOS ÁNGELES,Ruta 2: Co-uso compartido (escuela-complejo),0.47,30.35,2.3,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+4754,8,Biobío,TALCAHUANO,Ruta 2: Co-uso compartido (escuela-complejo),1.1,1.43,65.53,True,True,True,True,Oferta operativa cercana (≤ 2 km)
+4728,8,Biobío,TALCAHUANO,Ruta 2: Co-uso compartido (escuela-complejo),2.75,4.79,64.0,True,True,True,False,Oferta operativa parcial o distante
+4714,8,Biobío,HUALPÉN,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.47,5.61,63.46,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+4717,8,Biobío,HUALPÉN,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),1.13,6.39,64.29,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+5035,8,Biobío,LEBU,Protección Rural / Co-uso comunitario,109.42,36.43,66.26,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+4723,8,Biobío,TALCAHUANO,Ruta 2: Co-uso compartido (escuela-complejo),0.44,0.22,64.31,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+5087,8,Biobío,CURANILAHUE,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),52.61,36.51,2.33,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+4168,8,Biobío,LOS ÁNGELES,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),1.32,29.81,1.97,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+4172,8,Biobío,LOS ÁNGELES,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),1.36,29.7,2.05,True,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+4553,8,Biobío,CONCEPCIÓN,Ruta 2: Co-uso compartido (escuela-complejo),0.77,1.42,56.84,True,True,False,False,Oferta operativa cercana (≤ 2 km)
+17709,8,Biobío,CHIGUAYANTE,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),2.12,12.89,44.51,True,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+5385,9,La Araucanía,ERCILLA,Protección Rural / Co-uso comunitario,28.51,15.56,42.77,False,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+5386,9,La Araucanía,ERCILLA,Protección Rural / Co-uso comunitario,26.55,15.07,39.85,False,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+6711,9,La Araucanía,GALVARINO,Protección Rural / Co-uso comunitario,21.25,14.57,24.28,False,True,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+5647,9,La Araucanía,TEMUCO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),13.13,16.86,16.25,True,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+6714,9,La Araucanía,GALVARINO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),26.97,8.61,30.1,False,True,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+5283,9,La Araucanía,COLLIPULLI,Ruta 2: Co-uso compartido (escuela-complejo),26.76,0.28,29.33,False,True,True,False,Oferta operativa parcial o distante
+6726,9,La Araucanía,GALVARINO,Protección Rural / Co-uso comunitario,23.08,14.45,32.14,False,True,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+6165,9,La Araucanía,FREIRE,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),9.55,0.12,14.43,True,True,False,False,Oferta operativa parcial o distante
+6587,9,La Araucanía,NUEVA IMPERIAL,Ruta 2: Co-uso compartido (escuela-complejo),26.41,0.44,0.93,False,True,False,True,Oferta operativa parcial o distante
+5341,9,La Araucanía,LONQUIMAY,Ruta 1: Traslado voluntario a RBD receptor cercano,80.46,43.55,113.66,False,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+6762,14,Los Ríos,VALDIVIA,Ruta 2: Co-uso compartido (escuela-complejo),0.52,0.93,1.42,True,True,True,False,Oferta operativa cercana (≤ 2 km)
+6886,14,Los Ríos,MARIQUINA,Ruta 1: Traslado voluntario a RBD receptor cercano,0.43,13.39,40.04,True,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+6780,14,Los Ríos,VALDIVIA,Ruta 1: Traslado voluntario a RBD receptor cercano,0.38,3.39,1.15,True,True,True,False,Oferta operativa parcial o distante
+6785,14,Los Ríos,VALDIVIA,Ruta 1: Traslado voluntario a RBD receptor cercano,0.83,4.28,0.96,True,True,True,False,Oferta operativa parcial o distante
+6932,14,Los Ríos,LOS LAGOS,Ruta 1: Traslado voluntario a RBD receptor cercano,13.73,1.05,35.04,False,True,True,False,Oferta operativa parcial o distante
+8186,10,Los Lagos,QUINCHAO,Protección Rural / Co-uso comunitario,118.46,16.35,81.83,False,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+8191,10,Los Lagos,QUINCHAO,Protección Rural / Co-uso comunitario,118.46,16.19,80.92,False,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+7785,10,Los Lagos,CALBUCO,Protección Rural / Co-uso comunitario,31.24,18.88,168.87,False,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+8046,10,Los Lagos,ANCUD,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),85.93,57.37,138.51,False,False,False,True,Sin cobertura diurna cercana fuera de Chile Cuida 140
+7348,10,Los Lagos,OSORNO,Ruta 1: Traslado voluntario a RBD receptor cercano,4.29,2.49,83.19,True,True,True,False,Oferta operativa parcial o distante
+8044,10,Los Lagos,ANCUD,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),85.62,58.14,139.33,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+8085,10,Los Lagos,ANCUD,Protección Rural / Co-uso comunitario,76.29,35.79,134.17,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+7341,10,Los Lagos,OSORNO,Ruta 1: Traslado voluntario a RBD receptor cercano,2.87,1.27,80.22,True,True,True,True,Oferta operativa parcial o distante
+7340,10,Los Lagos,OSORNO,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),2.25,0.48,81.83,True,True,True,True,Oferta operativa parcial o distante
+7346,10,Los Lagos,OSORNO,Ruta 2: Co-uso compartido (escuela-complejo),2.82,0.34,81.71,True,True,True,False,Oferta operativa parcial o distante
+8346,11,Aysén,COYHAIQUE,Ruta 1: Traslado voluntario a RBD receptor cercano,470.19,52.62,52.62,False,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+8371,11,Aysén,LAGO VERDE,Protección Rural / Co-uso comunitario,327.45,69.27,145.26,False,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+8375,11,Aysén,AYSÉN,Ruta 2: Co-uso compartido (escuela-complejo),446.54,0.76,0.79,False,True,False,False,Oferta operativa parcial o distante
+8390,11,Aysén,CISNES,Protección Rural / Co-uso comunitario,326.66,98.9,120.41,False,False,False,False,Sin cobertura diurna cercana fuera de Chile Cuida 140
+8349,11,Aysén,COYHAIQUE,Ruta 2: Co-uso compartido (escuela-complejo),468.82,51.47,51.48,False,False,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+8436,12,Magallanes,PUNTA ARENAS,Ruta 3 · Evaluar reconversión (sujeta a receptora y consulta),0.29,4.38,124.53,True,True,True,False,Oferta operativa parcial o distante
+8424,12,Magallanes,PUNTA ARENAS,Evaluación técnica en terreno sin ruta preasignada,0.41,4.18,124.79,True,True,True,False,Oferta operativa parcial o distante
+8450,12,Magallanes,PUNTA ARENAS,Evaluación técnica en terreno sin ruta preasignada,4.6,10.89,118.36,True,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+24316,12,Magallanes,PUNTA ARENAS,Ruta 2: Co-uso compartido (escuela-complejo),0.9,5.71,123.53,True,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140
+8452,12,Magallanes,PUNTA ARENAS,Protección Rural / Co-uso comunitario,80.3,60.42,176.54,True,True,True,False,Sin cobertura diurna cercana en Chile Cuida 140

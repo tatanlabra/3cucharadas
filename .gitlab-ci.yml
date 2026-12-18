@@ -75,6 +75,8 @@ build_site:
     - npm run test:catastro
     - npm run build:catastro
     - npm run build:thesis-post2-map
+    - npm run test:thesis-post5-map
+    - npm run build:thesis-post5-map
     - npm run build:fronteras-charts
     - npm run check:memoria-gobernada
     - npm run test:memoria-gobernada

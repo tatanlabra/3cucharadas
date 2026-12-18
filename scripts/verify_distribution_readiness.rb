@@ -37,7 +37,7 @@ post_pages = Dir.glob(File.join(site_dir, "**", "index.html")).select do |path|
   # Solo posts reales: excluye home, listados, tags/categorías y microsites ajenos.
   next false if relative == "index.html" || relative == "en/index.html"
   next false if relative.match?(%r{\A(en/)?(tags|categories|year-archive|search|sitemap|about)/})
-  next false if relative.start_with?("catastro_sii_brecha/")
+  next false if relative.start_with?("catastro_sii_brecha/", "vaciamiento_escolar_cuidados/")
 
   body = File.read(path)
   body.include?('itemprop="datePublished"')

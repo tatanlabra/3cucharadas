@@ -40,6 +40,10 @@ module DiffusionCoherence
     "cierre-escolar-educacion-superior-causal-ml" => {
       ref: "tesis-post4-anexo-metodologico",
       paths: { "es" => "_pages/tesis-post4-anexo-metodologico.md", "en" => "_pages/tesis-post4-anexo-metodologico-en.md" }
+    },
+    "vaciamiento-escolar-reconversion-cuidados" => {
+      ref: "tesis-post5-anexo-metodologico",
+      paths: { "es" => "_pages/tesis-post5-anexo-metodologico.md", "en" => "_pages/tesis-post5-anexo-metodologico-en.md" }
     }
   }.freeze
 

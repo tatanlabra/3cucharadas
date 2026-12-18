@@ -1,0 +1,104 @@
+slug: vaciamiento-escolar-reconversion-cuidados
+ref: vaciamiento-escolar-reconversion-cuidados
+piezas:
+- id: editorial-v2-hero
+  rol: hero
+  archivo: assets/images/heroes-v2/vaciamiento-escolar-reconversion-cuidados/hero-1600x900.webp
+  estado: publicable
+  origen: ia-integrada
+  ancho: 1600
+  alto: 900
+  bytes: 224936
+  sha256: 96bd22d57d7fc19b739a0414a330113a4b8bf588877158395d5338b0ce3cb844
+  alt: &id001
+    es: 'Ilustración conceptual nocturna de una escuela pública bajo la cordillera cuyos espacios se conectan en
+      tres halos cálidos: aula activa, sala cuna comunitaria y centro de día accesible para personas mayores.'
+    en: 'Conceptual night-time illustration of a public school beneath the Andes whose spaces connect into three
+      warm hubs: an active classroom, a community nursery, and an accessible day-care center for older adults.'
+  provenance:
+    status: generated_this_revision
+    source_sha256: 1e2f5e0c06557b149e8ed8cbdbe495e60ec963d00a092a090c64e901b1cf397e
+    note: &id002
+      es: Ilustración conceptual generada con ImageGen de OpenAI mediante Codex; no representa un establecimiento
+        real ni metros cuadrados medidos.
+      en: Conceptual illustration generated with OpenAI ImageGen through Codex; it does not depict a real school
+        or measured floor area.
+    encoding: WebP quality=84; Lanczos; deterministic derivative
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
+- id: editorial-v2-hero-mobile
+  rol: hero
+  archivo: assets/images/heroes-v2/vaciamiento-escolar-reconversion-cuidados/hero-mobile-800x450.webp
+  estado: publicable
+  origen: ia-integrada
+  ancho: 800
+  alto: 450
+  bytes: 85648
+  sha256: 00caaeafb32e750217de454f05b9c58aeaeaab8acec7b2d7f800ce7556dce2c8
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: 1e2f5e0c06557b149e8ed8cbdbe495e60ec963d00a092a090c64e901b1cf397e
+    note: *id002
+    encoding: WebP quality=88; Lanczos; deterministic derivative
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
+- id: editorial-v2-teaser
+  rol: teaser
+  archivo: assets/images/heroes-v2/vaciamiento-escolar-reconversion-cuidados/teaser-1280x720.webp
+  estado: publicable
+  origen: ia-integrada
+  ancho: 1280
+  alto: 720
+  bytes: 155338
+  sha256: ed5820f7d6b5a66b74e95277eccce493596aec484712460b4a2fb2ac21da240c
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: 1e2f5e0c06557b149e8ed8cbdbe495e60ec963d00a092a090c64e901b1cf397e
+    note: *id002
+    encoding: WebP quality=80; Lanczos; deterministic derivative
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
+- id: editorial-v2-teaser-mobile
+  rol: teaser
+  archivo: assets/images/heroes-v2/vaciamiento-escolar-reconversion-cuidados/teaser-mobile-640x360.webp
+  estado: publicable
+  origen: ia-integrada
+  ancho: 640
+  alto: 360
+  bytes: 65544
+  sha256: 9ea2b00b552ed9ab65973b3df5aeef666dccb41cdfd7ba37d9e6b8901e0655a6
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: 1e2f5e0c06557b149e8ed8cbdbe495e60ec963d00a092a090c64e901b1cf397e
+    note: *id002
+    encoding: WebP quality=88; Lanczos; deterministic derivative
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
+- id: editorial-v2-og
+  rol: og
+  archivo: assets/images/heroes-v2/vaciamiento-escolar-reconversion-cuidados/og-1200x630.webp
+  estado: publicable
+  origen: ia-integrada
+  ancho: 1200
+  alto: 630
+  bytes: 159248
+  sha256: a65d6f31cbdc9d0555f9ea457df66f01d627d1f7cc9a7031f955aff9ae8bd1c4
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: 1e2f5e0c06557b149e8ed8cbdbe495e60ec963d00a092a090c64e901b1cf397e
+    note: *id002
+    encoding: WebP quality=84; Lanczos; deterministic derivative
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
+posts:
+- _posts/2026-12-03-vaciamiento-escolar-reconversion-cuidados.md
+- _posts/2026-12-03-vaciamiento-escolar-reconversion-cuidados-en.md

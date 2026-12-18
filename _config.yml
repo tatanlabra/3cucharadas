@@ -226,6 +226,8 @@ exclude:
   - tsconfig.catastro.json
   - vite.catastro.config.ts
   - vite.fronteras-charts.config.ts
+  - vite.thesis-post2-map.config.ts
+  - vite.thesis-post5-map.config.ts
   - vitest.catastro.config.ts
   - assets/src
   # PMTiles de revisión local: se sirven en preview, pero su origen público es R2.
@@ -365,7 +367,7 @@ default_lang: "es"
 #     el hueco lo llenaría el sitemap generado por la gema —que es justo lo que
 #     este sitio evita—. Es lo que ya pasa con /en/robots.txt. Arreglarlo de
 #     raíz es sacar jekyll-sitemap del Gemfile.
-exclude_from_localization: ["assets", "javascript", "images", "favicon", "feed.xml", "feed-julia.xml", "feed-dev-en.xml", "feed-geo.xml", "feed-python.xml", "feed-r.xml", "robots.txt", "sitemap.xml", "cv", "public", "catastro_sii_brecha", "catastro_sii_brechas", "_pages/sitemap.xml"]
+exclude_from_localization: ["assets", "javascript", "images", "favicon", "feed.xml", "feed-julia.xml", "feed-dev-en.xml", "feed-geo.xml", "feed-python.xml", "feed-r.xml", "robots.txt", "sitemap.xml", "cv", "public", "catastro_sii_brecha", "catastro_sii_brechas", "vaciamiento_escolar_cuidados", "_pages/sitemap.xml"]
 parallel_localization: true
 
 # Archivos (categorías/tags por páginas dedicadas)

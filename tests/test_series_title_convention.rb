@@ -42,6 +42,10 @@ class SeriesTitleConventionTest < Minitest::Test
       'Extender mi tesis en 3 cucharadas (parte IV): matrícula superior después de la escuela de origen',
     '_posts/2026-11-04-cierre-escolar-educacion-superior-causal-ml-en.md' =>
       'Extending my thesis in 3 spoonfuls (part IV): higher education enrollment after the school of origin',
+    '_posts/2026-12-03-vaciamiento-escolar-reconversion-cuidados.md' =>
+      'Extender mi tesis en 3 cucharadas (parte V): escuelas públicas con baja de matrícula y reconversión hacia cuidados',
+    '_posts/2026-12-03-vaciamiento-escolar-reconversion-cuidados-en.md' =>
+      'Extending my thesis in 3 spoonfuls (part V): public school enrollment decline and adaptive reuse for care',
     '_posts/2026-10-31-multiagente-penta-agent-autopoiesis-parte-iv.md' =>
       'Multiagentes en 3 cucharadas (parte IV): del tridente en consola a un circuito de autopoiesis',
     '_posts/2026-10-31-multiagente-penta-agent-autopoiesis-parte-iv-en.md' =>
