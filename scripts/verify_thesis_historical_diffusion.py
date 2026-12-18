@@ -70,7 +70,13 @@ def check_current_package(repo: Path, slug: str, package: Path, historical: dict
             raise ValueError(f"fuente vigente modificada: {name}")
     if package.is_symlink() or any(p.is_symlink() for p in package.rglob("*")):
         raise ValueError(f"paquete vigente enlazado: {slug}")
-    actual = {p.relative_to(package).as_posix(): sha(p.read_bytes()) for p in package.rglob("*") if p.is_file()}
+    actual = {
+        p.relative_to(package).as_posix(): sha(p.read_bytes())
+        for p in package.rglob("*")
+        if p.is_file()
+        and not p.relative_to(package).as_posix().startswith("linkedin/out/")
+        and "__pycache__" not in p.parts
+    }
     if not actual or entry.get("artifacts") != actual:
         raise ValueError(f"inventario vigente vacío o modificado: {slug}")
     old_hashes = {h for item in historical.values() for h in (item["source_sha256"], item["archive_sha256"])}

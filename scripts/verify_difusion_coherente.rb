@@ -97,7 +97,7 @@ module DiffusionCoherence
     # Two-component software/protocol versions (RSS 2.0, QGIS 4.4) are version
     # identifiers, not Spanish decimals. Normalize them to the existing
     # literal-version branch so parity is still checked cleanly.
-    text = text.gsub(/\b(?:RSS|QGIS)\s+(\d+)\.(\d+)\b/i, '\\1.\\2.0')
+    text = text.gsub(/\b(?:RSS|QGIS|Python)\s+(\d+)\.(\d+)\b/i, '\\1.\\2.0')
     text.scan(/\d+(?:[.,]\d+)*(?:[\u00a0\u202f]\d{3})*/).map { |n| number(n, lang) }
         .reject { |n| n.match?(IGNORE) }.to_set
   end

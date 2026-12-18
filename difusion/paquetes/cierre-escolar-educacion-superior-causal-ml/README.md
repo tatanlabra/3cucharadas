@@ -17,3 +17,7 @@ Estado: campaña en curso. Mastodon/Bluesky corregidos y verificados. Spotify ac
 Paquetes editoriales III: después de difusión. No iniciar envíos académicos; el handoff autoriza únicamente preparación local.
 
 No reutilizar los carruseles ni los resultados del paquete histórico. Fuentes: revisión vigente del artículo y anexos. linkedin.md, x.md y medium.md son las piezas nuevas.
+
+## Nota de extensión 2026 (2026-12-03)
+
+Los posts canónicos ES/EN incorporaron la sección de actualización con **Matrícula Oficial MINEDUC 2026** (auditoría de supervivencia de controles 2025–2026: solo 11 de 3.153 liceos salieron, 0,35 %; contraste empírico de ingreso SIES año 1 = 49,75 % frente a 2 años = 71,19 %, +21,44 pp; calendario SIES vigente hasta 2026 sin cambios en ventanas maduras). Las conclusiones principales no cambian; las láminas del carrusel, el audio y el copy externo conservan el corte congelado previo hasta una renovación multimedia planificada.

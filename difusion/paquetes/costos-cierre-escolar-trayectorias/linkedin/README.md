@@ -27,3 +27,7 @@ Rollback: conservar salidas del piloto; ninguna plantilla antigua fue eliminada.
 ## Custodia del cierre
 
 `evidence/` conserva el snapshot de recibos de la versión entregada: build, QA, geometría, revisión visual, pruebas negativas y Telegram. Son evidencia histórica del hash indicado, no prueba automática del estado futuro. `out/` contiene el PDF y los artefactos locales regenerables. Commits locales autorizados el 2026-11-10; sin push.
+
+## Nota de extensión 2026 (2026-12-03)
+
+Los posts canónicos ES/EN incorporaron la sección de actualización con **Matrícula Oficial MINEDUC 2026** (que suma 29 cierres confirmados en `G = 2025`, extiende falta de progresión 2016–2025 a +5,92 pp y 2 años sin matrícula 2016–2024 a +1,26 pp, y documenta la tasa empírica de revinculación año 1→2 de 42,9 % histórico y 25,7 % moderno). La conclusión principal no cambia; las láminas visuales del carrusel y el audio conservan el corte congelado hasta 2025 hasta una futura renovación multimedia.

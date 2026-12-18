@@ -37,11 +37,11 @@ class SeriesTitleConventionTest < Minitest::Test
     '_posts/2026-10-23-costos-cierre-escolar-trayectorias.md' =>
       'Extender mi tesis en 3 cucharadas (parte III): seguir la trayectoria escolar después de perder la escuela',
     '_posts/2026-10-23-costos-cierre-escolar-trayectorias-en.md' =>
-      'Extending my thesis in 3 spoonfuls (part III): tracking school trajectories after a school loses provision',
+      'Extending my thesis in 3 spoonfuls (part III): tracking school trajectories after losing a school',
     '_posts/2026-11-04-cierre-escolar-educacion-superior-causal-ml.md' =>
       'Extender mi tesis en 3 cucharadas (parte IV): matrícula superior después de la escuela de origen',
     '_posts/2026-11-04-cierre-escolar-educacion-superior-causal-ml-en.md' =>
-      "Extending my thesis in 3 spoonfuls (part IV): higher education enrollment traced from students' school of origin",
+      'Extending my thesis in 3 spoonfuls (part IV): higher education enrollment after the school of origin',
     '_posts/2026-10-31-multiagente-penta-agent-autopoiesis-parte-iv.md' =>
       'Multiagentes en 3 cucharadas (parte IV): del tridente en consola a un circuito de autopoiesis',
     '_posts/2026-10-31-multiagente-penta-agent-autopoiesis-parte-iv-en.md' =>
