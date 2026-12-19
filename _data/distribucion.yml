@@ -516,31 +516,37 @@
 - slug: vaciamiento-escolar-reconversion-cuidados
   ref_interno: vaciamiento-escolar-reconversion-cuidados
   url_canonica: https://3cucharadas.cl/datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/
-  titulo_usado: 'Menos alumnos, más necesidad de cuidados: qué muestran los datos públicos sobre reconversión escolar en Chile'
+  titulo_usado: 'Menos alumnos, más necesidad de cuidados: qué muestran los datos
+    públicos sobre reconversión escolar en Chile'
   publicaciones:
   - plataforma: mastodon
     fecha: '2026-12-19'
     url_publicada: https://mastodon.social/@asiole/117814140513012543
     url_respuesta: https://mastodon.social/@asiole/117814140604035151
     estado: publicado
-    nota: 'Hilo 4+2 con carrusel Dark Cyberpunk (6 láminas PNG con alt-text); verificado vía API pública.'
+    nota: Hilo 4+2 con carrusel Dark Cyberpunk (6 láminas PNG con alt-text); verificado
+      vía API pública.
   - plataforma: bluesky
     fecha: '2026-12-19'
     url_publicada: https://bsky.app/profile/labra.bsky.social/post/3n4zztflzen2j
     url_respuesta: https://bsky.app/profile/labra.bsky.social/post/3n4zzth45id2g
     estado: publicado
-    nota: 'Hilo 4+2 con carrusel Dark Cyberpunk (6 láminas PNG con alt-text, @condatos.cl, #DatosAbiertos y facet clickable); verificado vía API pública.'
+    nota: 'Hilo 4+2 con carrusel Dark Cyberpunk (6 láminas PNG con alt-text, @condatos.cl,
+      #DatosAbiertos y facet clickable); verificado vía API pública.'
   - plataforma: x
     fecha: '2026-12-19'
     estado: publicado
-    nota: 'Hilo 4+2 con carrusel Dark Cyberpunk (6 láminas PNG); declarado por el autor (sin URL registrada).'
+    nota: Hilo 4+2 con carrusel Dark Cyberpunk (6 láminas PNG); declarado por el autor
+      (sin URL registrada).
   - plataforma: spotify
     fecha: '2026-12-19'
     url_publicada: https://open.spotify.com/episode/4Rw3HNBHzd0RpG8aK6IeKG
     estado: publicado
-    nota: 'Episodio 6 del programa (3.º de la serie de educación, Parte V), 18:35 (1115 s) con cortinas oficiales, -16,02 LUFS. Verificado HTTP 200 con UA navegador.'
+    nota: Episodio 6 del programa (3.º de la serie de educación, Parte V), 18:35 (1115
+      s) con cortinas oficiales, -16,02 LUFS. Verificado HTTP 200 con UA navegador.
   - plataforma: apple-podcasts
     fecha: '2026-12-19'
     url_publicada: https://podcasts.apple.com/cl/podcast/id6811713988
     estado: publicado
-    nota: 'Distribuido por el feed RSS de Spotify for Creators; URL canónica del programa verificada HTTP 200.'
+    nota: Distribuido por el feed RSS de Spotify for Creators; URL canónica del programa
+      verificada HTTP 200.
