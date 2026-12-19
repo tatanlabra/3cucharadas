@@ -1,0 +1,27 @@
+{
+  "frozen_at": "2026-12-19T16:44:55.201477+00:00",
+  "source": "_posts/2026-12-18-vaciamiento-escolar-reconversion-cuidados.md",
+  "source_sha256": "ea11754df2263f577656bb2646a664ff4945cb3d7a00712ca203c2b21fa7e026",
+  "content_sha256": "95254a31656249397b9fec4bd056cf06bc0a0a3794e24e4c1630730d7724169d",
+  "decisions": [
+    "6 láminas en dos ediciones completas: Editorial Claro (out/carrusel-linkedin.pdf) y Dark Cyberpunk (out/carrusel-linkedin-cyberpunk.pdf)",
+    "Menor aire blanco (márgenes ajustados, visuales y tipografía ampliados), 100 % primera persona singular (crucé, apliqué, audité, exijo) y 100 % ELI5 sin siglas internas",
+    "Auditoría completa de pines: 6/6 escuelas visibles etiquetadas en Valparaíso, 3/3 en Santiago Centro y 11/11 balizas despejadas en Blender 3D UV (0 pines sueltos)"
+  ],
+  "assets": {
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/valparaiso_uv_cover_hero.png": "b1ef8ac9b12545842f7428cf602cb18d1385f6f261815a01b01e7ae94bf38960",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/valparaiso_uv_cuidados_plate.png": "d5dbecd455453e3840c076425848d4d052dac46416369c2e1c53cd5ec8f9f7ae",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/valparaiso_uv_cover_cyberpunk.png": "7a9d0353d6314d42d53d7ae1f818b4ad8ccb0e4b37651e863ba6856f167e5055",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/valparaiso_uv_cuidados_cyberpunk.png": "f45708bcf2f76ae3918d9884f544276952a2def373e29c2ecc1ed78163ef435d",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/prettymaps_valparaiso_plan_cerros.png": "c964b70a025a42cca17a0ced00efeb40cffeda7dd068bdbe3d9bf7a2ce53f502",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/prettymaps_santiago_compartir.png": "3d81cd52dd05fdef9ead934d623332d034d685c822f454315605e3cc55ae4d9d",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/prettymaps_valparaiso_cyberpunk.png": "eaaf25c7af53f9a82cf1a6856c482705f9f0d10d7340ad6393a023ccb623bcd5",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/prettymaps_santiago_cyberpunk.png": "a5271453b75b0ab9e6fad69b815f47a8acbf8595a83cdc5b57674ec662360b06",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/FiraSans-Regular.ttf": "43c240a110cf888686d13cd17400fd0ca376ce55656150e52abff95f67a9532e",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/FiraSans-Medium.ttf": "7e7acee3fda79ae2cc3ec899f14f7a5b9e988b27a88f31a81a8ad4cb870b8987",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/FiraSans-SemiBold.ttf": "4509358c476fa900ad504a3fcd24d660e01e5bee977f6536eea0a7ac896f290d",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/FiraSans-Bold.ttf": "2c41b665c7e1c20a0fb3fce3aa09b464b7c9c253db965979c45a6e8ee6a41546",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/FiraSans-ExtraBold.ttf": "36aba5573a54c328268081b3093376cdad3dfa7c34f2c56053e7995217c88345",
+    "difusion/paquetes/vaciamiento-escolar-reconversion-cuidados/linkedin/assets/OFL-FiraSans.txt": "0f00200159149239638e56183cd73f345b202af97c4486787df148d656e52fd2"
+  }
+}

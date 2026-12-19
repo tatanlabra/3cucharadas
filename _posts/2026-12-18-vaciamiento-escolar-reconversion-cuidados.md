@@ -22,7 +22,8 @@ ai_disclosure:
   components:
     text: assisted
     hero: generated
-last_modified_at: 2026-12-18 19:30:00 -0300
+    audio: generated
+last_modified_at: 2026-12-19 18:45:00 -0300
 header:
   teaser: /assets/images/heroes-v2/vaciamiento-escolar-reconversion-cuidados/teaser-1280x720.webp
   og_image: /assets/images/heroes-v2/vaciamiento-escolar-reconversion-cuidados/og-1200x630.webp
@@ -38,7 +39,18 @@ table_contract: explicit-v1
 distribution:
   social: false
   republish: []
-  skip_reason: "Diffusion deferred by author."
+  skip_reason: "Diffusion published manually with custom Dark Cyberpunk carousel."
+audio:
+  duracion_s: 1115
+  fecha: "2026-12-19"
+  generador: NotebookLM (Google)
+  voces: 2
+  idioma: es
+  plataformas:
+    - nombre: Spotify
+      url: https://open.spotify.com/episode/4Rw3HNBHzd0RpG8aK6IeKG
+    - nombre: Apple Podcasts
+      url: https://podcasts.apple.com/cl/podcast/id6811713988
 published: true
 scientific_status: DESCRIPTIVE_ONLY
 readiness: READY_FOR_PUBLICATION
@@ -221,7 +233,7 @@ La verificación en terreno sigue siendo irremplazable: el ruteo vial Valhalla (
 
 Las cinco entregas recorren una transición: **de medir cierres pasados a anticipar el mapa que dejan casi 75.000 estudiantes menos en un año**. La lección prudente de Japón y Corea es ganar tiempo: **saber qué escuelas pierden escala, dónde faltan centros de cuidados y dónde evaluar uso compartido bajo el SNAC antes de un cierre desordenado**.
 
-*Nota de revisión (2026-12-19):* edición con Matrícula 2026, Mapa de Cuidados (WFS 2023–2024), sensibilidad de cartera BIP 2024–2027 (corte 30-11-2026), Valhalla, anclaje normativo en Ley SNAC 21.805, Res. N.º 2/2026 PRLAC y DS 20/2021 MINSAL, y revisión bibliográfica primaria ([anexo metodológico V]({{ '/datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/anexo-metodologico/' | relative_url }})).
+*Nota de revisión (2026-12-19):* edición con Matrícula 2026, Mapa de Cuidados (WFS 2023–2024), sensibilidad de cartera BIP 2024–2027 (corte 30-11-2026), Valhalla, anclaje normativo en Ley SNAC 21.805, Res. N.º 2/2026 PRLAC y DS 20/2021 MINSAL, revisión bibliográfica primaria ([anexo metodológico V]({{ '/datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/anexo-metodologico/' | relative_url }})) y cápsula de audio en [Spotify](https://open.spotify.com/episode/4Rw3HNBHzd0RpG8aK6IeKG) y [Apple Podcasts](https://podcasts.apple.com/cl/podcast/id6811713988).
 
 [^nota-ivco]: IVCO (0–100): matrícula (35 %), cursos (25 %), horas de aula y relación estudiantes por docente con AFP-01 (25 %), tendencia 2021–2026 y SAE (15 %). Cuantiles públicos: p50 = 12,76; p75 = 22,33; p95 = 39,69 (anexo §2).
 [^nota-jaccard]: Índice de coincidencia entre 0 y 1: Jaccard = coincidencias / unión = 63 / (74 + 74 − 63) = 0,741.

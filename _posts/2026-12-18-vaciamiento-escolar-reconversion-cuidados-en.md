@@ -22,7 +22,7 @@ ai_disclosure:
   components:
     text: assisted
     hero: generated
-last_modified_at: 2026-12-18 19:30:00 -0300
+last_modified_at: 2026-12-19 18:45:00 -0300
 header:
   teaser: /assets/images/heroes-v2/vaciamiento-escolar-reconversion-cuidados/teaser-1280x720.webp
   og_image: /assets/images/heroes-v2/vaciamiento-escolar-reconversion-cuidados/og-1200x630.webp
@@ -38,7 +38,7 @@ table_contract: explicit-v1
 distribution:
   social: false
   republish: []
-  skip_reason: "Diffusion deferred by author."
+  skip_reason: "Diffusion published manually with custom Dark Cyberpunk carousel."
 published: true
 scientific_status: DESCRIPTIVE_ONLY
 readiness: READY_FOR_PUBLICATION
@@ -213,7 +213,7 @@ Finally, on-site verification remains indispensable: Valhalla road routing (medi
 
 The five parts trace a transition: **from measuring past closures to anticipating the map left by nearly 75,000 fewer students in one year**. The prudent lesson from Japan and South Korea is buying time: **knowing which schools lose scale, where care centers are missing, and where shared use under SNAC warrants review before a disorderly closure**.
 
-*Revision note (2026-12-19):* edition built on 2026 Enrollment, the Care Map (2023–2024 WFS), the 2024–2027 BIP investment sensitivity (2026-11-30 cutoff), Valhalla, SNAC Law 21,805, PRLAC Resolution 2/2026, and MINSAL Decree 20/2021 anchoring, plus primary bibliographic verification ([Methodological annex V]({{ '/datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/anexo-metodologico/' | relative_url }})).
+*Revision note (2026-12-19):* edition built on 2026 Enrollment, the Care Map (2023–2024 WFS), the 2024–2027 BIP investment sensitivity (2026-11-30 cutoff), Valhalla, SNAC Law 21,805, PRLAC Resolution 2/2026, and MINSAL Decree 20/2021 anchoring, plus primary bibliographic verification ([Methodological annex V]({{ '/datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/anexo-metodologico/' | relative_url }})); the accompanying Spanish podcast ([Spotify](https://open.spotify.com/episode/4Rw3HNBHzd0RpG8aK6IeKG), [Apple Podcasts](https://podcasts.apple.com/cl/podcast/id6811713988)) covers this edition.
 
 [^nota-ivco]: IVCO (0–100): enrollment (35%), classes (25%), classroom hours and AFP-01 student-teacher ratio (25%), 2021–2026 slope and SAE (15%). Public quantiles: p50 = 12.76; p75 = 22.33; p95 = 39.69 (annex §2).
 [^nota-jaccard]: Overlap index from 0 to 1: Jaccard = matches / union = 63 / (74 + 74 − 63) = 0.741.

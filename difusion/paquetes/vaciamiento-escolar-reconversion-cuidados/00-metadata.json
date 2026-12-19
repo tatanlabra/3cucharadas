@@ -1,0 +1,46 @@
+{
+  "ref": "vaciamiento-escolar-reconversion-cuidados",
+  "estado": "preparacion_local",
+  "tipo": "datos_y_politica_publica",
+  "canonical": "https://3cucharadas.cl/datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/",
+  "canonical_en": "https://3cucharadas.cl/en/datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/",
+  "viewer_url": "https://3cucharadas.cl/vaciamiento_escolar_cuidados/",
+  "source_sha256": "ea11754df2263f577656bb2646a664ff4945cb3d7a00712ca203c2b21fa7e026",
+  "git_head": "71edd44f5ce85568f103074f8ea4868ef056be2c",
+  "fecha": "2026-12-19",
+  "envios_nuevos": 0,
+  "destinos_excluidos_por_autor": [
+    "devto",
+    "show_hn"
+  ],
+  "canales": {
+    "linkedin": "propuesta_local",
+    "x": "propuesta_local",
+    "bluesky": "propuesta_local",
+    "mastodon": "propuesta_local",
+    "medium": "propuesta_local",
+    "hackernews_normal": "propuesta_local_opcional",
+    "reddit_dataisbeautiful": "bloqueado_pendiente_reglas_subreddit",
+    "reddit_publicpolicy": "bloqueado_pendiente_reglas_subreddit",
+    "podcast_notebooklm": "paquete_preparado_paso_manual_pendiente"
+  },
+  "linkedin_carrusel": "validado_local_sin_publicar",
+  "linkedin_pdf_sha256": "2e9859d72aea995e516109eb8cdcac3cd96b039f20e34d058bb0c2f593d20d33",
+  "cadencia_propuesta": {
+    "D0": [
+      "blog_live_verificado",
+      "linkedin_nativo_y_carrusel"
+    ],
+    "D1": [
+      "reddit_dataisbeautiful_tras_leer_reglas"
+    ],
+    "D2": [
+      "bluesky_es_en",
+      "mastodon_es_en",
+      "x_hilo_es"
+    ],
+    "D10": [
+      "medium_en_con_canonico"
+    ]
+  }
+}

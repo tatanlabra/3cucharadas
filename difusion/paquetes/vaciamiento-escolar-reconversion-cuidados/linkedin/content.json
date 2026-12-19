@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "layout": "editorial-custom-6-slides-v2",
+  "variants": [
+    "out/carrusel-linkedin.pdf",
+    "out/carrusel-linkedin-cyberpunk.pdf"
+  ],
+  "title": "Menos alumnos, más necesidad de cuidados",
+  "lang": "es",
+  "voice": "primera-persona-singular-ELI5-sin-siglas",
+  "source": "_posts/2026-12-18-vaciamiento-escolar-reconversion-cuidados.md",
+  "url": "https://3cucharadas.cl/datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/?utm_source=linkedin&utm_medium=carousel&utm_campaign=tesis_post5",
+  "slides": [
+    {
+      "id": "01",
+      "kind": "cover",
+      "title": "74.816 alumnos menos en un año.",
+      "source_claims": [
+        "P5_NATIONAL"
+      ]
+    },
+    {
+      "id": "02",
+      "kind": "method",
+      "title": "Menos alumnos por profe no siempre significa escuela vacía",
+      "source_claims": [
+        "P5_AFP01",
+        "P5_GRADIENT"
+      ]
+    },
+    {
+      "id": "03",
+      "kind": "diagram",
+      "title": "Compartir el edificio gana lejos a cerrar",
+      "source_claims": [
+        "P5_PATHWAYS",
+        "P5_LIMITS"
+      ]
+    },
+    {
+      "id": "04",
+      "kind": "method",
+      "title": "Casi la mitad no tiene centro diurno cerca",
+      "source_claims": [
+        "P5_NATIONAL",
+        "P5_CARE_GAP"
+      ]
+    },
+    {
+      "id": "05",
+      "kind": "actions",
+      "title": "¿Y no lo resolvieron ya los proyectos aprobados?",
+      "source_claims": [
+        "P5_BIP_2026",
+        "P5_SNAC_SLEP"
+      ]
+    },
+    {
+      "id": "06",
+      "kind": "cta",
+      "title": "Los datos no cierran escuelas: compran tiempo para decidir bien",
+      "source_claims": [
+        "P5_LIMITS",
+        "P5_CARE_GAP"
+      ]
+    }
+  ]
+}

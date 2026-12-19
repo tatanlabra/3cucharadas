@@ -1,0 +1,37 @@
+ref: vaciamiento-escolar-reconversion-cuidados
+post_origen: _posts/2026-12-18-vaciamiento-escolar-reconversion-cuidados.md
+canonical: https://3cucharadas.cl/datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/
+fecha_preparacion: "2026-12-19"
+fecha_ensamblaje: "2026-12-19"
+estado: publicado_spotify
+motor: notebooklm
+formato: deep_dive
+longitud_interfaz: media
+idioma: es-CL
+voces: 2
+objetivo_segundos: 1200
+ventana_segundos: [600, 1800]
+master_local: /home/ende/.local/state/3cucharadas/renders/vaciamiento-escolar-reconversion-cuidados/capsula-es-master-estereo.m4a
+master_sha256: fcd6eee611d89a15e71af010860b079a3ee00cd74eb28f0a91953794c8bdcbca
+master_duracion_s: 1093.78
+ensamblado_local: /home/ende/.local/state/3cucharadas/renders/vaciamiento-escolar-reconversion-cuidados/capsula-es-con-cortinas.m4a
+ensamblado_preview: /home/ende/Descargas/cortinas-preview/con_cortinas/Escuelas_con_menos_alumnos_y_la_brecha_de_cuidados_en_Chile.m4a
+ensamblado_sha256: b2ac8e2c3d2af534fa7b400f1e9f54437fb9ab062f96a0f46252374bc38369ba
+duracion_medida_s: 1115
+loudness_lufs: -16.02
+true_peak_dbtp: -1.47
+recorte_notebooklm: null
+cortinas:
+  script: /home/ende/.local/state/3cucharadas/source-masters/podcast-cortinas/ensamblar.py
+  intro_s: 13
+  entrada_voces_s: 11
+  pausa_s: 0.5
+  outro_s: 10
+spotify_url: https://open.spotify.com/episode/4Rw3HNBHzd0RpG8aK6IeKG
+apple_url: https://podcasts.apple.com/cl/podcast/id6811713988
+escucha_humana_aprobada: true
+notas: >
+  Versión v2 regenerada en NotebookLM sin cortinas musicales propias; ensamblada directo con
+  las cortinas oficiales Lyria 3 sin recorte (1115,28 s = 18:35; -16,02 LUFS, -1,47 dBTP,
+  AAC 256k stereo +faststart). Publicada en Spotify for Creators el 2026-12-19 (HTTP 200
+  verificado con UA navegador) y registrada en el post ES y _data/distribucion.yml.
