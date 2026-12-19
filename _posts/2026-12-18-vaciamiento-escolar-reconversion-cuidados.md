@@ -3,7 +3,7 @@ layout: single
 classes: [thesis-extension-post, post3-evidence]
 title: "Extender mi tesis en 3 cucharadas (parte V): escuelas públicas con baja de matrícula y reconversión hacia cuidados"
 subtitle: "Un tamizaje nacional 2015–2026 identifica 331 escuelas públicas con caída crítica de matrícula, las cruza con el Mapa de Cuidados y ordena 154 prioridades en el marco de la Ley SNAC 21.805."
-date: 2026-12-03 18:00:00 -0300
+date: 2026-12-18 18:00:00 -0300
 categories: [datos, educacion, politica-publica]
 tags: [educacion, cierre-escolar, demografia, cuidados, politica-publica, datos-administrativos]
 description: "Diagnóstico 2015–2026 de escuelas públicas con baja sostenida de matrícula y dotación docente en las 16 regiones de Chile, cruce con oferta actual de cuidados (ELEAM, CEDIAM, Chile Cuida), anclaje en Ley SNAC 21.805 y visor territorial."
@@ -179,8 +179,15 @@ El cruce de las 154 escuelas (80 comunas) con el **Mapa de Cuidados** (corte 202
 Tres patrones destacan:
 
 - **Ausencia rural de centros diurnos:** en las 25 escuelas de Protección Rural, **21 (84,0 %)** están en comunas sin ELEAM y **las 25 (100 %)** superan 5 km al CEDIAM más cercano —un traslape observado entre aislamiento escolar y ausencia diurna— que refuerza evaluar uso compartido.
-- **Brecha operativa y gobernanza activa:** **43 (27,9 %)** están en comunas sin ELEAM y **52 (33,8 %)** sin CEDIAM. **72 escuelas (46,8 %)** quedan {% include gloss-term.html term="sin cobertura diurna cercana" def="Indicador de distancia física (> 5 km a un centro diurno CEDIAM, o comuna sin ninguno ni vecino a ≤ 2 km). Adapta la literatura de care/education deserts, pero aquí mide cercanía al recinto y no cupos por persona dependiente." example="Las 25 escuelas rurales protegidas clasifican aquí." %} (*desiertos de acceso*; Hillman 2016[^hillman2016]; Malik et al. 2018[^malik2018]), evitando el {% include gloss-term.html term="efecto borde (MAUP)" def="Distorsión por límites comunales cuando un centro queda cruzando la comuna vecina." example="Un centro diurno vecino a ≤ 2 km evita marcar falta de cobertura." %}: **43** en las 140 comunas priorizadas de *Chile Cuida* (*Chile Cuida 140*) y **29** fuera (corte 2023–2024). Entre las 82 restantes, **52 (33,8 %)** tienen oferta parcial o distante y **30 (19,5 %)** tienen ELEAM y CEDIAM a ≤ 2 km (solo **9** coinciden con un CCCP a ≤ 5 km; 131 superan 5 km, mediana 26,9 km). La mediana regional CASEN de dependencia en 65+ es **17,4 %**.
+- **Brecha operativa y gobernanza activa (corte WFS 2023–2024):** **43 (27,9 %)** están en comunas sin ELEAM (36 comunas) y **52 (33,8 %)** sin CEDIAM (37 comunas). **72 escuelas (46,8 %)** en 50 comunas quedan {% include gloss-term.html term="sin cobertura diurna cercana" def="Indicador de distancia física (> 5 km a un centro diurno CEDIAM, o comuna sin ninguno ni vecino a ≤ 2 km). Adapta la literatura de care/education deserts, pero aquí mide cercanía al recinto y no cupos por persona dependiente." example="Las 25 escuelas rurales protegidas clasifican aquí." %} (*desiertos de acceso*; Hillman 2016[^hillman2016]; Malik et al. 2018[^malik2018]), evitando el {% include gloss-term.html term="efecto borde (MAUP)" def="Distorsión por límites comunales cuando un centro queda cruzando la comuna vecina." example="Un centro diurno vecino a ≤ 2 km evita marcar falta de cobertura." %}: **43** en las 140 comunas priorizadas de *Chile Cuida* (*Chile Cuida 140*) y **29** fuera (corte 2023–2024). Entre las 82 restantes, **52 (33,8 %)** tienen oferta parcial o distante y **30 (19,5 %)** tienen ELEAM y CEDIAM a ≤ 2 km (solo **9** coinciden con un CCCP a ≤ 5 km; 131 superan 5 km, mediana 26,9 km). La mediana regional CASEN de dependencia en 65+ es **17,4 %**.
 - **Cuidado infantil ya alojado:** **16 de 154 escuelas** figuraban en 2023–2024 con el **Programa 4 a 7** del Servicio Nacional de la Mujer y la Equidad de Género (**SERNAMEG**) —como *Esc. República de Francia* (Arica, 48,8 % PIE y planta fija)—, exigiendo inspección antes de cualquier traslado.
+
+<!-- CLAIM: P5_BIP_2026 -->
+**¿Cierra esta brecha la inversión aprobada 2024–2027?** Para controlar el rezago del Mapa de Cuidados —cuya capa WFS oficial sigue congelada en 2023–2024— se cruzaron las 80 comunas contra el {% include gloss-term.html term="BIP (corte 30-11-2026)" def="Banco Integrado de Proyectos del MDSF (BIDAT); registra iniciativas públicas de inversión con recomendación técnica favorable (RS) o asignación vigente por comuna." example="Al 30-11-2026 suma 158 iniciativas de cuidados o primera infancia en 54 de las 80 comunas." %} (59.216 filas 2024–2027 en [post5_bip_care_2024_2027.csv]({{ '/assets/data/tesis-post5/post5_bip_care_2024_2027.csv' | relative_url }})) y la normativa SNAC 2026:
+
+- **Personas mayores (`ELEAM`/`CEDIAM`): el BIP no cierra la brecha.** En las 36 comunas sin ELEAM solo hay **2** iniciativas con `RS` o financiamiento (San Ignacio en ejecución y Coyhaique en diseño; ambas reposiciones, **0** recintos nuevos; 3 en las 80 comunas y 5 a nivel nacional). En las 37 comunas sin CEDIAM figura apenas **1** proyecto financiado (Villa Alegre) y **2** en las 50 comunas con escuelas sin cobertura diurna (Villa Alegre y Pencahue; 5 en 80 comunas y 22 nacional). Además existen **16** Condominios de Viviendas Tuteladas (CVT, 14 comunas; 34 nacional) y **3** centros comunales de adulto mayor (3 comunas; 6 nacional), apoyo habitacional/comunitario distinto de un centro diurno clínico o un ELEAM 24/7.
+- **Primera infancia (`JUNJI`/`Integra`/municipios): sí hay cartera relevante.** El BIP suma **131** iniciativas con `RS` o financiamiento en **46 de las 80 comunas** (112 escuelas; 281 nacional) —84 en ejecución en 36 comunas y **52 de nueva capacidad** (construcción, habilitación o ampliación) en **33 comunas** (77 escuelas), incluidas 13 en 6 de las 22 comunas rurales protegidas—. Antes de proyectar salas cuna en una escuela subutilizada, hay que verificar esta cartera para no duplicar inversión.
+- **Expansión 2025–2026 fuera del BIP (`PRLAC` y `CCCP`):** en el BIP figuran **0** CCCP financiados porque se ejecutan vía MINVU y convenios MDSF; los reportes oficiales superan **76** CCCP inaugurados en 2026 rumbo a la meta de **100**, aunque sin padrón georreferenciado abierto todavía. Por su parte, la **Resolución N.º 2 de enero de 2026** del MDSF[^res2prlac] amplió la Red Local (**PRLAC**) desde **215** comunas de continuidad (2025, cerca de 37.000 hogares) a una proyección de **309** comunas en 2026 (94 nuevas). Como PRLAC opera con atención domiciliaria y no construye recintos diurnos ni residenciales, **no cierra la brecha física de CEDIAM/ELEAM**, pero vuelve desactualizada la división binaria "en/fuera de Chile Cuida 140" al extender la contraparte municipal para evaluar uso compartido (anexo §5B).
 
 <figure class="post3-figure data-visualization" id="fig4-care-supply-gap">
   <a class="image-popup post3-theme-link" href="{{ '/assets/images/tesis-post5/fig4-care-supply-gap-es-light-desktop.svg' | relative_url }}" data-light-href="{{ '/assets/images/tesis-post5/fig4-care-supply-gap-es-light-desktop.svg' | relative_url }}" data-dark-href="{{ '/assets/images/tesis-post5/fig4-care-supply-gap-es-dark-desktop.svg' | relative_url }}">
@@ -196,7 +203,7 @@ Tres patrones destacan:
   </figcaption>
 </figure>
 
-El explorador territorial filtra las 154 escuelas por región, comuna, ruta o brecha, enciende ELEAM, CEDIAM y CCCP y abre cada ficha:
+El explorador territorial filtra las 154 escuelas por región, comuna, ruta, brecha o cartera BIP 2024–2027, enciende ELEAM, CEDIAM y CCCP y abre cada ficha:
 
 {% include thesis-post5-explorer.html %}
 
@@ -214,11 +221,11 @@ La verificación en terreno sigue siendo irremplazable: el ruteo vial Valhalla (
 
 Las cinco entregas recorren una transición: **de medir cierres pasados a anticipar el mapa que dejan casi 75.000 estudiantes menos en un año**. La lección prudente de Japón y Corea es ganar tiempo: **saber qué escuelas pierden escala, dónde faltan centros de cuidados y dónde evaluar uso compartido bajo el SNAC antes de un cierre desordenado**.
 
-*Nota de revisión (2026-12-18):* edición con Matrícula 2026, Mapa de Cuidados, Valhalla, anclaje normativo en Ley SNAC 21.805 y DS 20/2021 MINSAL, y revisión bibliográfica primaria ([anexo metodológico V]({{ '/datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/anexo-metodologico/' | relative_url }})).
+*Nota de revisión (2026-12-19):* edición con Matrícula 2026, Mapa de Cuidados (WFS 2023–2024), sensibilidad de cartera BIP 2024–2027 (corte 30-11-2026), Valhalla, anclaje normativo en Ley SNAC 21.805, Res. N.º 2/2026 PRLAC y DS 20/2021 MINSAL, y revisión bibliográfica primaria ([anexo metodológico V]({{ '/datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/anexo-metodologico/' | relative_url }})).
 
 [^nota-ivco]: IVCO (0–100): matrícula (35 %), cursos (25 %), horas de aula y relación estudiantes por docente con AFP-01 (25 %), tendencia 2021–2026 y SAE (15 %). Cuantiles públicos: p50 = 12,76; p75 = 22,33; p95 = 39,69 (anexo §2).
 [^nota-jaccard]: Índice de coincidencia entre 0 y 1: Jaccard = coincidencias / unión = 63 / (74 + 74 − 63) = 0,741.
-[^nota-mapa-cuidados]: Detalle de capas del Mapa de Cuidados (IDE Chile / Bienes Nacionales, corte 2023–2024) en el anexo §5; la expansión 2025 de la Red Local de Apoyos y Cuidados (PRLAC, 215 comunas) aún no figura.
+[^nota-mapa-cuidados]: Detalle de capas del Mapa de Cuidados (IDE Chile / Bienes Nacionales, corte 2023–2024) en el anexo §5; su contraste con la cartera BIP 2024–2027, la expansión PRLAC (215 a 309 comunas) y los CCCP 2026 figura en el anexo §5B.
 
 ## Referencias
 
@@ -255,6 +262,8 @@ Las cinco entregas recorren una transición: **de medir cierres pasados a antici
 [^malik2018]: Malik, Rasheed, Katie Hamm, Leila Schochet, Cristina Novoa, Simon Workman y Steven Jessen-Howard. 2018. ["America's Child Care Deserts in 2018."](https://www.americanprogress.org/article/americas-child-care-deserts-2018/) Center for American Progress. Informe de centro de estudios.
 
 [^mext2025]: Ministerio de Educación, Cultura, Deportes, Ciencia y Tecnología de Japón (MEXT). 2025. ["Encuesta sobre la situación de utilización de instalaciones de escuelas cerradas al 1 de mayo de 2024 (令和6年度 廃校施設活用状況実態調査)."](https://www.mext.go.jp/content/20250331-mxt_sisetujo-000012748_9.pdf) Portal *Minna no Haikō*: <https://www.mext.go.jp/a_menu/shotou/zyosei/1296809.htm>. Informe oficial de ministerio.
+
+[^res2prlac]: Subsecretaría de Servicios Sociales (Ministerio de Desarrollo Social y Familia). 2026. "Resolución N.º 2, de 30 de enero de 2026: Modifica Resolución N.º 5, de 2025, sobre ejecución, componentes y beneficiarios de la Asignación 24-03-351 Red Local de Apoyos y Cuidados (PRLAC)." Biblioteca del Congreso Nacional de Chile (BCN) / BIDAT BIP 2024–2027 (corte 30-11-2026): <https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/registro-de-proyectos-de-inversion>.
 
 [^schiltz2017]: Schiltz, Fritz y Kristof De Witte. 2017. ["Estimating Scale Economies and the Optimal Size of School Districts: A Flexible Form Approach."](https://doi.org/10.1002/berj.3312) *British Educational Research Journal* 43 (6): 1048–1067. [Scholar](https://scholar.google.com/scholar_lookup?title=Estimating+scale+economies+and+the+optimal+size+of+school+districts%3A+A+flexible+form+approach&doi=10.1002%2Fberj.3312)
 

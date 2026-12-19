@@ -131,7 +131,7 @@ const I18N: Record<"es" | "en", Record<string, string>> = {
     skip: "Saltar al visor",
     brand: "3 Cucharadas · Explorador territorial",
     back_article: "← Leer Parte V",
-    cutoff_chip: "MINEDUC 2026 · Mapa de Cuidados 2023–2024 · Ley SNAC 21.805",
+    cutoff_chip: "MINEDUC 2026 · Mapa de Cuidados 2023–2024 · BIP nov. 2026 · Ley SNAC 21.805",
     hero_kicker: "Serie Cierres Escolares · Parte V · Infraestructura pública y cuidados (SNAC)",
     hero_title: 'Escuelas públicas y<br><span class="accent-word">cuidados en Chile.</span>',
     hero_sub:
@@ -147,13 +147,13 @@ const I18N: Record<"es" | "en", Record<string, string>> = {
     contract_title: 'Qué mide y qué <span class="lead-accent">no mide</span> este visor',
     contract_lead:
       'Cada escuela pública priorizada se evalúa según su <strong>Índice de Vaciamiento y Capacidad Ociosa (IVCO)</strong> <button type="button" class="vc-gloss-btn" data-vc-gloss="ivco" aria-controls="vc-gloss-popover" aria-label="Definición de IVCO" aria-expanded="false">ⓘ</button> con guarda anti-falsos positivos <code>AFP-01</code> (relación estudiantes por docente), asignación secuencial de vacantes por camino real (<strong>Valhalla</strong>, circuidad mediana 1,39×) y distancia en línea recta a <strong>127 CEDIAM</strong>, <strong>729 ELEAM</strong> y <strong>34 CCCP en cartera</strong>, en el marco de la <strong>Ley SNAC N.º 21.805</strong> y la <strong>Ley SLEP N.º 21.040</strong> <button type="button" class="vc-gloss-btn" data-vc-gloss="snac-slep" aria-controls="vc-gloss-popover" aria-label="Definición de Ley SNAC 21.805 y traba SLEP" aria-expanded="false">ⓘ</button>.',
-    gloss_summary: "Glosario rápido de conceptos, siglas y normativa (14 términos)",
+    gloss_summary: "Glosario rápido de conceptos, siglas y normativa (15 términos)",
     does_title: "Lo que mide",
     does_1: "Caída sostenida de matrícula frente al promedio Top-3 histórico, cupos proxy y guarda docente AFP-01.",
     does_2:
       "Rutas indicativas Valhalla (uso compartido, evaluar reconversión, traslado cercano o protección rural) y resguardo comunitario (Programa 4 a 7, PIE ≥ 40 % y planta fija).",
     does_3:
-      "Brechas operativas de cuidados (sin cobertura diurna cercana, comunas Chile Cuida 140 y cercanía a CEDIAM, ELEAM y CCCP al corte 2023–2024).",
+      "Brechas operativas de cuidados del WFS 2023–2024 (sin cobertura diurna cercana, Chile Cuida 140, CEDIAM, ELEAM y CCCP) más la cartera comunal BIP 2024–2027 (corte 30-11-2026).",
     doesnt_title: "Lo que no mide",
     doesnt_1:
       "Efectos causales de cerrar escuelas ni recomendaciones automáticas de clausura; tampoco reemplaza auditar primero los 92 registros de salida recientes (2025–2026) en titularidad y ocupación.",
@@ -196,6 +196,7 @@ const I18N: Record<"es" | "en", Record<string, string>> = {
     pre_p4a7: "Con Programa 4 a 7 (16)",
     pre_rural: "Protección rural (25)",
     pre_noced: "Sin CEDIAM comunal (52)",
+    pre_bip: "Con cartera BIP 2024–2027 (121)",
     reset_btn: "Restablecer filtros",
     tab_contract: "01 · Contrato y reglas",
     tab_map: "02 · Mapa territorial y ficha",
@@ -233,21 +234,23 @@ const I18N: Record<"es" | "en", Record<string, string>> = {
     src_desc: "Todos los registros públicos del visor están disponibles sin agregaciones privadas ni datos personales de estudiantes.",
     lc_csv_t: "Listado priorizado de 154 escuelas",
     lc_csv_s: "IVCO, rutas Valhalla, resguardos comunitarios y distancias a oferta de cuidados",
+    lc_bip_t: "Cartera BIP 2024–2027 (158 IDIs)",
+    lc_bip_s: "Cruce BIDAT al 30-11-2026 por comuna: ELEAM, CEDIAM, CVT y jardines RS/financiados",
     lc_json_t: "Base completa de datos del visor (JSON)",
-    lc_json_s: "154 escuelas + 127 CEDIAM + 729 ELEAM + 34 CCCP validados",
+    lc_json_s: "154 escuelas + 127 CEDIAM + 729 ELEAM + 34 CCCP + cartera BIP nov. 2026",
     lc_post_t: "Leer artículo completo · Parte V",
     lc_post_s: "Relato principal, las 4 figuras y anclaje en la Ley SNAC (21.805) y SLEP",
     lc_annex_t: "Anexo metodológico V",
-    lc_annex_s: "Fórmula IVCO, guarda AFP-01, sensibilidades S1–S5 y corte del Mapa de Cuidados",
+    lc_annex_s: "Fórmula IVCO, guarda AFP-01, sensibilidades S1–S5 y cruce BIP 2024–2027",
     foot_title: "3 Cucharadas · Explorador territorial de matrícula escolar y cuidados",
     foot_sources:
-      "Fuentes: Matrícula y Directorio Oficial MINEDUC (2015–2026), Mapa de Cuidados (IDE Chile / Ministerio de Bienes Nacionales, corte 2023–2024), Censo 2024 (INE), CASEN 2024 (MDSF), Ley N.º 21.805 (SNAC), Ley N.º 21.040 (SLEP), DS N.º 20/2021 (MINSAL), División Político Administrativa DPA 2023 (INE/IDE Chile) y ruteo vial Valhalla sobre OpenStreetMap."
+      "Fuentes: Matrícula y Directorio Oficial MINEDUC (2015–2026), Mapa de Cuidados (IDE Chile / Ministerio de Bienes Nacionales, corte WFS 2023–2024), Banco Integrado de Proyectos BIP 2024–2027 (BIDAT/MDSF, corte 30-11-2026), Censo 2024 (INE), CASEN 2024 (MDSF), Ley N.º 21.805 (SNAC), Res. N.º 2/2026 (PRLAC), Ley N.º 21.040 (SLEP), DS N.º 20/2021 (MINSAL), División Político Administrativa DPA 2023 (INE/IDE Chile) y ruteo vial Valhalla sobre OpenStreetMap."
   },
   en: {
     skip: "Skip to explorer",
     brand: "3 Cucharadas · Territorial explorer",
     back_article: "← Read Part V",
-    cutoff_chip: "MINEDUC 2026 · Care Map 2023–2024 · SNAC Law 21,805",
+    cutoff_chip: "MINEDUC 2026 · Care Map 2023–2024 · BIP Nov. 2026 · SNAC Law 21,805",
     hero_kicker: "School Closures Series · Part V · Public infrastructure & care (SNAC)",
     hero_title: 'Public schools and<br><span class="accent-word">care supply in Chile.</span>',
     hero_sub:
@@ -263,13 +266,13 @@ const I18N: Record<"es" | "en", Record<string, string>> = {
     contract_title: 'What this explorer <span class="lead-accent">measures and does not</span>',
     contract_lead:
       'Each prioritized public school is scored using the <strong>Idle Capacity and Enrollment Contraction Index (IVCO)</strong> <button type="button" class="vc-gloss-btn" data-vc-gloss="ivco" aria-controls="vc-gloss-popover" aria-label="IVCO definition" aria-expanded="false">ⓘ</button> with the <code>AFP-01</code> (student-teacher ratio) guard, sequential seat allocation over real roads (<strong>Valhalla</strong>, median circuity 1.39×), and straight-line distance to <strong>127 CEDIAM</strong>, <strong>729 ELEAM</strong>, and <strong>34 pipeline CCCP</strong> facilities under <strong>SNAC Law 21,805</strong> and <strong>SLEP Law 21,040</strong> <button type="button" class="vc-gloss-btn" data-vc-gloss="snac-slep" aria-controls="vc-gloss-popover" aria-label="SNAC Law 21,805 and SLEP asset lock definition" aria-expanded="false">ⓘ</button>.',
-    gloss_summary: "Quick glossary of concepts, acronyms, and statutory rules (14 terms)",
+    gloss_summary: "Quick glossary of concepts, acronyms, and statutory rules (15 terms)",
     does_title: "What it measures",
     does_1: "Sustained enrollment decline vs. historical Top-3 mean, proxy seats, and AFP-01 staffing guard.",
     does_2:
       "Valhalla indicative pathways (shared co-use, reuse assessment, nearby transfer, or rural protection) and community safeguards (4-to-7 Program, PIE ≥ 40%, fixed staff).",
     does_3:
-      "Operating care-supply gaps (no nearby day-care coverage, Chile Cuida 140 municipalities, and proximity to CEDIAM, ELEAM, and CCCP as of 2023–2024).",
+      "Operating care-supply gaps from the 2023–2024 WFS (no nearby day-care coverage, Chile Cuida 140, CEDIAM, ELEAM, and CCCP) plus the 2024–2027 municipal BIP pipeline (cutoff Nov. 30, 2026).",
     doesnt_title: "What it does not measure",
     doesnt_1:
       "Causal effects of closing schools or automated closure recommendations; nor does it replace auditing the 92 recent exit records (2025–2026) for title and actual occupancy first.",
@@ -312,6 +315,7 @@ const I18N: Record<"es" | "en", Record<string, string>> = {
     pre_p4a7: "4-to-7 Program hosted (16)",
     pre_rural: "Rural protection (25)",
     pre_noced: "No-CEDIAM communes (52)",
+    pre_bip: "With 2024–2027 BIP pipeline (121)",
     reset_btn: "Reset filters",
     tab_contract: "01 · Reading contract",
     tab_map: "02 · Territorial map & profile",
@@ -349,15 +353,17 @@ const I18N: Record<"es" | "en", Record<string, string>> = {
     src_desc: "All public datasets behind this explorer are openly downloadable without private aggregates or personal student data.",
     lc_csv_t: "Prioritized 154-school shortlist",
     lc_csv_s: "IVCO, Valhalla routes, community safeguards, and care-supply distances",
+    lc_bip_t: "2024–2027 BIP investment pipeline (158 IDIs)",
+    lc_bip_s: "BIDAT municipal overlay (cutoff Nov. 30, 2026): ELEAM, CEDIAM, CVT & RS/funded nurseries",
     lc_json_t: "Full territorial explorer payload",
-    lc_json_s: "154 schools + 127 CEDIAM + 729 ELEAM + 34 validated CCCPs",
+    lc_json_s: "154 schools + 127 CEDIAM + 729 ELEAM + 34 CCCPs + Nov. 2026 BIP pipeline",
     lc_post_t: "Read full article · Part V",
     lc_post_s: "Main narrative, all 4 figures, and SNAC Law 21,805 / SLEP governance",
     lc_annex_t: "Methodological annex V",
-    lc_annex_s: "IVCO formula, AFP-01 guard, S1–S5 sensitivities, and Care Map cutoff",
+    lc_annex_s: "IVCO formula, AFP-01 guard, S1–S5 sensitivities, and 2024–2027 BIP overlay",
     foot_title: "3 Cucharadas · Territorial explorer of school enrollment and care supply",
     foot_sources:
-      "Sources: MINEDUC Official Enrollment & Directory (2015–2026), Care Map (IDE Chile / Ministry of National Assets, 2023–2024 cutoff), 2024 Census (INE), CASEN 2024 (MDSF), Law 21,805 (SNAC), Law 21,040 (SLEP), Supreme Decree 20/2021 (MINSAL), Official Administrative Boundaries DPA 2023 (INE/IDE Chile), and Valhalla road routing over OpenStreetMap."
+      "Sources: MINEDUC Official Enrollment & Directory (2015–2026), Care Map (IDE Chile / Ministry of National Assets, 2023–2024 WFS cutoff), Integrated Project Bank BIP 2024–2027 (BIDAT/MDSF, cutoff Nov. 30, 2026), 2024 Census (INE), CASEN 2024 (MDSF), Law 21,805 (SNAC), Res. 2/2026 (PRLAC), Law 21,040 (SLEP), Supreme Decree 20/2021 (MINSAL), Official Administrative Boundaries DPA 2023 (INE/IDE Chile), and Valhalla road routing over OpenStreetMap."
   }
 };
 
@@ -472,12 +478,26 @@ const GLOSSARY: Record<string, GlossEntry> = {
       en: "CCCP · Community Care & Protection Center"
     },
     def: {
-      es: "Dispositivo territorial del Sistema Nacional de Apoyos y Cuidados (SNAC) y Chile Cuida orientado a personas cuidadoras y personas que requieren apoyos. En el Mapa de Cuidados (corte 2023–2024) figura como cartera proyectada o en obras, por lo que se reporta separado de la oferta ya operativa.",
-      en: "Territorial hub under Chile's National System of Supports and Care (SNAC) and Chile Cuida supporting caregivers and care recipients. In the 2023–2024 Care Map it represents pipeline or under-construction sites, kept separate from operating supply."
+      es: "Dispositivo territorial del Sistema Nacional de Apoyos y Cuidados (SNAC) y Chile Cuida orientado a personas cuidadoras y personas que requieren apoyos. El WFS oficial del Mapa de Cuidados sigue congelado en el corte 2023–2024 (34 validados), mientras reportes oficiales MINVU/MDSF superan 76 centros inaugurados en 2026 rumbo a la meta de 100 (sin padrón georreferenciado abierto aún).",
+      en: "Territorial hub under Chile's National System of Supports and Care (SNAC) and Chile Cuida supporting caregivers and care recipients. The official Care Map WFS remains frozen at its 2023–2024 cutoff (34 validated sites), while official MINVU/MDSF reports exceed 76 inaugurated centers in 2026 toward a 100-center target (no open georeferenced 2026 registry yet)."
     },
     ex: {
-      es: "Ejemplo: 34 CCCP validados espacialmente (26 en inicio de obras, 7 calificados, 1 en evaluación; mediana a 26,9 km).",
-      en: "Example: 34 spatially validated CCCPs (26 under construction, 7 qualified, 1 evaluation; median 26.9 km away)."
+      es: "Ejemplo: en el mapa se muestran los 34 CCCP validados del WFS 2023–2024 (26 en inicio de obras, 7 calificados, 1 en evaluación; mediana a 26,9 km).",
+      en: "Example: the map plots the 34 spatially validated 2023–2024 WFS CCCPs (26 under construction, 7 qualified, 1 evaluation; median 26.9 km away)."
+    }
+  },
+  "bip-2026": {
+    title: {
+      es: "BIP · Banco Integrado de Proyectos (corte 30-11-2026)",
+      en: "BIP · Integrated Project Bank (cutoff Nov. 30, 2026)"
+    },
+    def: {
+      es: "Registro oficial de inversión pública del MDSF (BIDAT). El cruce 2024–2027 sobre las 80 comunas suma 158 iniciativas con recomendación RS o presupuesto vigente: 131 de jardines infantiles/salas cuna (52 de nueva capacidad en 33 comunas), 16 Condominios de Viviendas Tuteladas, 3 Centros AM, 5 CEDIAM y 3 ELEAM (0 nuevos en las 36 comunas sin ELEAM; 0 CCCP, pues estos se financian vía MINVU).",
+      en: "Official MDSF public investment registry (BIDAT). The 2024–2027 overlay across the 80 municipalities identifies 158 RS-approved or funded initiatives: 131 nurseries/kindergartens (52 new capacity across 33 municipalities), 16 Tutored Housing Condominiums, 3 senior centers, 5 CEDIAMs, and 3 ELEAMs (0 new builds in the 36 no-ELEAM communes; 0 CCCPs, which run via MINVU)."
+    },
+    ex: {
+      es: "Ejemplo: el BIP no cierra la brecha de ELEAM ni CEDIAM, pero obliga a verificar obras nuevas JUNJI/Integra antes de proyectar salas cuna en escuelas subutilizadas.",
+      en: "Example: BIP does not close the ELEAM or CEDIAM gap, yet planners must check new JUNJI/Integra works before proposing nurseries in underused schools."
     }
   },
   "snac-slep": {
@@ -496,16 +516,16 @@ const GLOSSARY: Record<string, GlossEntry> = {
   },
   "chile-cuida-140": {
     title: {
-      es: "Comunas Chile Cuida 140 y Red Local (PRLAC)",
-      en: "Chile Cuida 140 Municipalities & Local Care Network (PRLAC)"
+      es: "Comunas Chile Cuida 140 y Red Local (PRLAC 2025–2026)",
+      en: "Chile Cuida 140 & Local Care Network (PRLAC 2025–2026)"
     },
     def: {
-      es: "Las 140 comunas priorizadas en el corte 2023–2024 del Mapa de Cuidados para desplegar el Programa Red Local de Apoyos y Cuidados (PRLAC) y dispositivos Chile Cuida. La expansión 2025 a 215 comunas aún no está publicada en esa capa WFS.",
-      en: "The 140 municipalities prioritized in the 2023–2024 Care Map cutoff to roll out Chile's Local Supports and Care Network (PRLAC) and Chile Cuida hubs. The 2025 expansion to 215 municipalities is not yet in that WFS layer."
+      es: "Las 140 comunas priorizadas en el corte WFS 2023–2024 del Mapa de Cuidados. La Resolución N.º 2 de enero de 2026 del MDSF amplió PRLAC desde 215 comunas de continuidad (2025) a 309 proyectadas en 2026, aún sin capa WFS abierta. Como PRLAC es atención domiciliaria, amplía la gobernanza municipal para co-uso pero no reemplaza recintos físicos CEDIAM ni ELEAM.",
+      en: "The 140 municipalities prioritized in the 2023–2024 Care Map WFS cutoff. MDSF Resolution 2 (Jan. 2026) expanded PRLAC from 215 continuing municipalities (2025) to 309 projected in 2026 (no open WFS layer yet). Because PRLAC provides home-based care, it widens municipal counterparts for co-use without replacing physical CEDIAM or ELEAM centers."
     },
     ex: {
-      es: "Ejemplo: 116 de las 154 escuelas priorizadas (75,3 %) están en comunas Chile Cuida 140, y 43 de ellas carecen de cobertura diurna cercana.",
-      en: "Example: 116 of 154 shortlisted schools (75.3%) sit inside Chile Cuida 140 municipalities, and 43 of them lack nearby day-care coverage."
+      es: "Ejemplo: 116 de las 154 escuelas (75,3 %) están en Chile Cuida 140 (corte 2023–2024); 43 de ellas carecen de cobertura diurna cercana.",
+      en: "Example: 116 of 154 schools (75.3%) sit inside Chile Cuida 140 (2023–2024 cutoff); 43 of them lack nearby day-care coverage."
     }
   },
   rbd: {
@@ -1545,6 +1565,31 @@ async function initStandalone(root: HTMLElement): Promise<void> {
           <dd>${fmtNum(s.d_cccp, lang, 1)} km${s.com_cccp > 0 ? ` (${s.com_cccp} ${esc(t("en comuna", "in mun."))})` : ""}<span class="detail-sub">${esc(t("65+/6–17 · Cob. 0–3:", "65+/6–17 · 0–3 cov.:"))} ${censoHtml}</span></dd>
         </div>
       </dl>
+      ${(() => {
+        const b = s.bip;
+        const head = `<div class="bip-box__head"><span>${esc(t("Cartera comunal BIP 2024–2027 (nov. 2026)", "Municipal BIP pipeline 2024–2027 (Nov. 2026)"))}</span><button type="button" class="vc-gloss-btn" data-vc-gloss="bip-2026" aria-controls="vc-gloss-popover" aria-label="${esc(t("Definición de cartera BIP 2024–2027", "Definition of 2024–2027 BIP pipeline"))}" aria-expanded="false">ⓘ</button></div>`;
+        if (!b || b.total === 0) {
+          return `<div class="bip-box">${head}<p class="bip-box__empty">${esc(t("Sin iniciativas BIP RS/financiadas de ELEAM, CEDIAM, CVT ni jardines infantiles en esta comuna (2024–2027).", "No RS/funded BIP initiatives for ELEAM, CEDIAM, CVT, or nurseries in this municipality (2024–2027)."))}</p></div>`;
+        }
+        const chips: string[] = [];
+        if (b.eleam > 0) chips.push(`ELEAM: ${b.eleam}`);
+        if (b.cediam > 0) chips.push(`CEDIAM: ${b.cediam}`);
+        if (b.cvt + b.cam > 0) chips.push(`${t("CVT/Centro AM", "CVT/Senior hub")}: ${b.cvt + b.cam}`);
+        if (b.jar > 0) {
+          chips.push(
+            lang === "es"
+              ? `Jardines/Salas cuna: ${b.jar} (${b.jar_new} nueva cap.)`
+              : `Nurseries: ${b.jar} (${b.jar_new} new cap.)`
+          );
+        }
+        const itemsHtml = b.top
+          .map((it) => {
+            const st = it.ejec ? t("Ejecución", "Execution") : t("Diseño", "Design");
+            return `<li><strong>BIP ${esc(it.code)}</strong> (${esc(st)}): ${esc(it.nom)}</li>`;
+          })
+          .join("");
+        return `<div class="bip-box">${head}<div class="bip-box__counts">${chips.map((c) => `<span class="bip-chip">${esc(c)}</span>`).join("")}</div><ul class="bip-box__list">${itemsHtml}</ul></div>`;
+      })()}
     `;
   }
 

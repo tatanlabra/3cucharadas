@@ -222,5 +222,25 @@ describe("thesis_post5_map filter, sorting & GeoJSON builders", () => {
     const lines = csv.split("\n");
     expect(lines).toHaveLength(18);
     expect(lines[0]).toContain("rbd,nombre,region,comuna");
+    expect(lines[0]).toContain("bip_2024_2027_total,bip_eleam,bip_cediam,bip_cvt_cam,bip_jardin,bip_jardin_nueva_cap");
+  });
+
+  it("includes reproducible 2024-2027 BIP municipal pipeline metadata and preset filter", () => {
+    expect(data.bip_metadata?.cutoff).toBe("2026-11-30");
+    expect(data.bip_metadata?.in80_total_idis).toBe(158);
+    expect(data.bip_metadata?.in80_communes_any).toBe(54);
+    const bipFiltered = filterSchools(data.schools, {
+      regId: "all",
+      rutaKey: "all",
+      gapTier: "all",
+      query: "",
+      onlyChileCuida: false,
+      onlyNoCediam: false,
+      preset: "bip"
+    });
+    expect(bipFiltered).toHaveLength(121);
+    expect(bipFiltered.every((s) => (s.bip?.total ?? 0) > 0)).toBe(true);
+    expect(data.schools.filter((s) => (s.bip?.jar_new ?? 0) > 0)).toHaveLength(77);
+    expect(data.schools.filter((s) => (s.bip?.care_am ?? 0) > 0)).toHaveLength(45);
   });
 });

@@ -32,8 +32,8 @@ from pathlib import Path
 
 SITE_ROOT = Path(__file__).resolve().parents[1]
 
-POST_ES = SITE_ROOT / "_posts/2026-12-03-vaciamiento-escolar-reconversion-cuidados.md"
-POST_EN = SITE_ROOT / "_posts/2026-12-03-vaciamiento-escolar-reconversion-cuidados-en.md"
+POST_ES = SITE_ROOT / "_posts/2026-12-18-vaciamiento-escolar-reconversion-cuidados.md"
+POST_EN = SITE_ROOT / "_posts/2026-12-18-vaciamiento-escolar-reconversion-cuidados-en.md"
 ANNEX_ES = SITE_ROOT / "_pages/tesis-post5-anexo-metodologico.md"
 ANNEX_EN = SITE_ROOT / "_pages/tesis-post5-anexo-metodologico-en.md"
 CSV_PATH = SITE_ROOT / "assets/data/tesis-post5/post5_regional_shortlist.csv"
@@ -389,8 +389,10 @@ def check_posts_and_visuals(anchors: dict, fixture: str | None = None) -> tuple[
         if kind == "post":
             wc = word_count_body(text)
             stats[f"wc_{lang}"] = wc
-            if wc > 2800 or wc < 1100:
-                errors.append(f"Post body word count out of synthetic range [1100..2800] in {path.name}: {wc}")
+            if wc > 3300 or wc < 1100:
+                errors.append(f"Post body word count out of synthetic range [1100..3300] in {path.name}: {wc}")
+            if "post5_bip_care_2024_2027.csv" not in text or "309" not in text or "76" not in text:
+                errors.append(f"Missing BIP 2024-2027 / PRLAC 309 / CCCP 76 sensitivity disclosure in {path.name}")
             word = "Cucharada" if lang == "es" else "Spoonful"
             heads = re.findall(rf"^##\s+{word}\s+([1-3])\s*:", text, re.M)
             if heads != ["1", "2", "3"]:
@@ -411,6 +413,14 @@ def check_posts_and_visuals(anchors: dict, fixture: str | None = None) -> tuple[
 
     if not FIG_MANIFEST.is_file():
         errors.append("Missing assets/images/tesis-post5/manifest.json")
+    bip_csv = SITE_ROOT / "assets/data/tesis-post5/post5_bip_care_2024_2027.csv"
+    if fixture == "missing-bip-csv" or not bip_csv.is_file():
+        errors.append("Missing assets/data/tesis-post5/post5_bip_care_2024_2027.csv")
+    else:
+        with bip_csv.open("r", encoding="utf-8", newline="") as bfh:
+            bip_rows = list(csv.DictReader(bfh))
+        if len(bip_rows) != 158:
+            errors.append(f"Expected 158 BIP initiatives in post5_bip_care_2024_2027.csv, got {len(bip_rows)}")
     if not VIEWER_DATA.is_file():
         errors.append("Missing assets/data/tesis-post5/viewer_data.json")
     else:
@@ -419,6 +429,10 @@ def check_posts_and_visuals(anchors: dict, fixture: str | None = None) -> tuple[
             errors.append("Private path/ID/host leaked in assets/data/tesis-post5/viewer_data.json")
         if FORBIDDEN_PATHWAY_RE.search(viewer_text):
             errors.append("Forbidden pathway label ('traslado garantizado' / 'reconversión integral') found in viewer_data.json")
+        vd_obj = json.loads(viewer_text)
+        bmeta = vd_obj.get("bip_metadata") or {}
+        if bmeta.get("cutoff") != "2026-11-30" or bmeta.get("in80_total_idis") != 158:
+            errors.append(f"Invalid or stale bip_metadata in viewer_data.json: {bmeta}")
 
     if not VIEWER_MANIFEST.is_file() or fixture == "missing-viewer-bundle":
         errors.append("Missing MapLibre explorer bundle manifest: assets/dist/thesis_post5_map/manifest.json")

@@ -389,4 +389,17 @@ class VerifyDiffusionCoherenceTest < Minitest::Test
     assert_includes out, 'anexo ausente o enlace simbólico'
   end
 
+  def test_quoted_spanish_chilean_law_number_in_english_matches_integer_not_decimal
+    post('es', 'Marco legal: Ley N.º 21.805 y Ley N.º 21.040.')
+    post('en', 'Legal framework: Law 21,805 ("Ley N.º 21.805") and Law 21,040 ("Ley N.º 21.040").')
+    copy('linkedin.txt', 'Marco: Ley N.º 21.805 y Ley N.º 21.040.')
+    out, status = gate('fixture')
+    assert status.success?, out
+
+    copy('linkedin.txt', 'Marco: Ley N.º 21.999.')
+    out, status = gate('fixture')
+    refute status.success?, out
+    assert_includes out, '21999'
+  end
+
 end

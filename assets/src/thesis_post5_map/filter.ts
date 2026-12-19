@@ -1,3 +1,23 @@
+export type BipTopItem = {
+  cat: string;
+  code: string;
+  nom: string;
+  ejec: boolean;
+  new_cap: boolean;
+};
+
+export type BipSchoolSummary = {
+  eleam: number;
+  cediam: number;
+  cvt: number;
+  cam: number;
+  jar: number;
+  jar_new: number;
+  total: number;
+  care_am: number;
+  top: BipTopItem[];
+};
+
 export type SchoolRow = {
   rbd: number;
   nom: string;
@@ -42,6 +62,7 @@ export type SchoolRow = {
   pie_pct?: number;
   resguardo?: boolean;
   gap_tier: string;
+  bip?: BipSchoolSummary;
 };
 
 export type CarePoint = {
@@ -56,6 +77,17 @@ export type ViewerData = {
   schema_version: string;
   basemap_manifest: string;
   care_supply_cutoff: string;
+  bip_metadata?: {
+    source: string;
+    cutoff: string;
+    rows_scanned: number;
+    in80_total_idis: number;
+    in80_communes_any: number;
+    schools_in_commune_with_bip_any: number;
+    schools_in_commune_with_bip_care_am: number;
+    schools_in_commune_with_bip_jar: number;
+    schools_in_commune_with_bip_jar_new: number;
+  };
   caveats: { es: string; en: string };
   schools: SchoolRow[];
   eleam: CarePoint[];
@@ -63,7 +95,7 @@ export type ViewerData = {
   cccp: CarePoint[];
 };
 
-export type PresetKey = "all" | "desert" | "s5" | "p4a7" | "rural" | "noced";
+export type PresetKey = "all" | "desert" | "s5" | "p4a7" | "rural" | "noced" | "bip";
 
 export type FilterState = {
   regId: string;
@@ -205,6 +237,7 @@ export function filterSchools(schools: SchoolRow[], state: FilterState): SchoolR
     if (preset === "p4a7" && !s.p4a7) return false;
     if (preset === "rural" && routeCode(s.ruta) !== "rural") return false;
     if (preset === "noced" && s.com_cediam > 0) return false;
+    if (preset === "bip" && (!s.bip || s.bip.total <= 0)) return false;
     if (q) {
       const regEn = REGION_EN_BY_ID[s.reg_id] || "";
       const hay = normalizeQuery(`${s.nom} ${s.com} ${s.reg} ${regEn} ${s.rbd}`);
@@ -340,7 +373,13 @@ export function schoolsToCsv(schools: SchoolRow[]): string {
     "d_cccp_km",
     "chile_cuida_140",
     "programa_4a7",
-    "resguardo_comunitario"
+    "resguardo_comunitario",
+    "bip_2024_2027_total",
+    "bip_eleam",
+    "bip_cediam",
+    "bip_cvt_cam",
+    "bip_jardin",
+    "bip_jardin_nueva_cap"
   ];
   const escCsv = (v: unknown) => {
     const s = String(v ?? "");
@@ -368,7 +407,13 @@ export function schoolsToCsv(schools: SchoolRow[]): string {
       s.d_cccp,
       s.cc140,
       s.p4a7,
-      Boolean(s.resguardo)
+      Boolean(s.resguardo),
+      s.bip?.total ?? 0,
+      s.bip?.eleam ?? 0,
+      s.bip?.cediam ?? 0,
+      (s.bip?.cvt ?? 0) + (s.bip?.cam ?? 0),
+      s.bip?.jar ?? 0,
+      s.bip?.jar_new ?? 0
     ]
       .map(escCsv)
       .join(",")

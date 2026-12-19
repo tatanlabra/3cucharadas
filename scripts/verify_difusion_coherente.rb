@@ -102,6 +102,9 @@ module DiffusionCoherence
     # identifiers, not Spanish decimals. Normalize them to the existing
     # literal-version branch so parity is still checked cleanly.
     text = text.gsub(/\b(?:RSS|QGIS|Python)\s+(\d+)\.(\d+)\b/i, '\\1.\\2.0')
+    # Quoted Spanish Chilean statutory titles inside English posts (e.g.,
+    # "Ley N.º 21.805") use dot thousands separators, not English decimals.
+    text = text.gsub(/\bLey\s+(?:N\.º\s*)?(\d{1,2})\.(\d{3})\b/i, 'Ley \1\2')
     text.scan(/\d+(?:[.,]\d+)*(?:[\u00a0\u202f]\d{3})*/).map { |n| number(n, lang) }
         .reject { |n| n.match?(IGNORE) }.to_set
   end
