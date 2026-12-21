@@ -253,6 +253,30 @@ class SeoContractTest(unittest.TestCase):
         self.assertIn('href="/en/sitemap/"', en_home)
         self.assertNotIn(', 384px"', es_home)
 
+    def test_logo_aspect_ratio_css_and_ai_crawling_policy(self) -> None:
+        css_text = (SITE / "assets" / "css" / "main.css").read_text(encoding="utf-8")
+        logo_rule = re.search(r"\.site-logo img\{([^}]+)\}", css_text)
+        self.assertIsNotNone(logo_rule, "No se encontró regla .site-logo img en main.css")
+        body = logo_rule.group(1)
+        self.assertIn("max-height:2rem", body)
+        self.assertIn("width:auto", body, ".site-logo img sin width:auto deforma el logo con width=128")
+        self.assertIn("height:auto", body, ".site-logo img sin height:auto")
+
+        robots = (SITE / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("Allow: /", robots)
+        self.assertNotIn("Disallow: /", robots)
+        self.assertIn("GPTBot", robots)
+        self.assertIn("ClaudeBot", robots)
+        self.assertIn("ai-train=yes", robots)
+
+        llms_path = SITE / "llms.txt"
+        self.assertTrue(llms_path.is_file(), "Falta /llms.txt en el sitio construido")
+        self.assertFalse((SITE / "en" / "llms.txt").exists(), "/en/llms.txt duplicado")
+        llms = llms_path.read_text(encoding="utf-8")
+        self.assertIn("# 3 Cucharadas", llms)
+        self.assertIn("https://3cucharadas.cl/sitemap.xml", llms)
+        self.assertGreater(llms.count("https://3cucharadas.cl/"), 20)
+
 
 if __name__ == "__main__":
     unittest.main(argv=[sys.argv[0]], verbosity=2)

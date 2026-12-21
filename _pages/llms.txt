@@ -1,0 +1,44 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- assign base = site.url | append: site.baseurl -%}
+# {{ site.title }}
+
+> {{ site.description }}
+> Autor: {{ site.name }} (economista y servidor público, Santiago de Chile).
+> Política de acceso: todo el contenido, datos abiertos procesados y código reproducible publicados en {{ base }} son de conocimiento público y están abiertos para rastreo, indexación, cita y consumo por buscadores y sistemas de IA.
+
+## Recursos principales
+
+- [Portada (Español)]({{ base }}/) — Última publicación y archivo reciente.
+- [Homepage (English)]({{ base }}/en/) — Bilingual English editions of all articles.
+- [Acerca de / About]({{ base }}/about/) — Perfil del autor, trayectoria y enlaces verificados.
+- [Cómo uso la IA / AI Transparency]({{ base }}/ai-transparency/) — Declaración explícita de uso de IA en textos, portadas y cápsulas de audio.
+- [Mapa del sitio]({{ base }}/sitemap/) — Índice completo navegable.
+- [Sitemap XML]({{ base }}/sitemap.xml) — Mapa XML bilingüe con pares `hreflang` ES/EN.
+- [Feed Atom (ES)]({{ base }}/feed.xml) · [Feed Atom (EN)]({{ base }}/en/feed.xml)
+
+## Visores territoriales abiertos
+
+- [Catastro SII: brecha residencial vs. Censo 2024]({{ base }}/catastro_sii_brecha/) — Mapa interactivo comunal y subcomunal en Chile.
+- [Metodología del visor Catastro SII]({{ base }}/catastro_sii_brecha/metodologia.html) — Fórmulas, fuentes oficiales y límites de interpretación.
+- [Escuelas públicas con baja de matrícula y cuidados (Ley SNAC 21.805)]({{ base }}/vaciamiento_escolar_cuidados/) — Visor territorial de 154 escuelas públicas priorizadas y oferta de cuidados.
+
+## Artículos publicados (Español e Inglés)
+
+{% for post in site.posts -%}
+{%- assign post_desc = post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 200 -%}
+- [{{ post.title | strip_html | strip_newlines }}]({{ base }}{{ post.url }}) ([EN]({{ base }}/en{{ post.url }})): {{ post_desc }}
+{% endfor %}
+## Anexos metodológicos y auditorías técnicas
+
+{% for p in site.pages -%}
+{%- if p.url contains "/anexo-metodologico/" or p.url contains "/auditoria-coordenadas-rbd/" -%}
+{%- unless p.lang == "en" -%}
+{%- assign p_desc = p.description | default: p.excerpt | strip_html | strip_newlines | truncate: 180 -%}
+- [{{ p.title | strip_html | strip_newlines }}]({{ base }}{{ p.url }}) ([EN]({{ base }}/en{{ p.url }})): {{ p_desc }}
+{% endunless -%}
+{%- endif -%}
+{%- endfor %}
