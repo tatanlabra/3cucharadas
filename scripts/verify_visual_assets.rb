@@ -470,8 +470,14 @@ Dir.glob(File.join(ROOT, "assets", "images", "*")).each do |dir|
 
   slug = File.basename(dir)
   # Carpetas de infraestructura del sitio, no activos de un post.
-  next if %w[teasers home favicons 404].include?(slug)
+  next if %w[teasers home favicons 404 heroes-v2].include?(slug)
   next if slugs_con_manifest.include?(slug)
+  # Carpetas sin rastrear en git (trabajo concurrente/borradores locales) no deben
+  # bloquear commits ajenos en pre-commit; en CI o una vez staged/tracked sí aplican.
+  if Dir.exist?(File.join(ROOT, ".git"))
+    tracked = IO.popen(["git", "-C", ROOT, "ls-files", "--", "assets/images/#{slug}"], err: File::NULL, &:read)
+    next if tracked.strip.empty?
+  end
   local_manifest_errors = embedded_manifest_errors(dir)
   unless local_manifest_errors.nil?
     errors.concat(local_manifest_errors)

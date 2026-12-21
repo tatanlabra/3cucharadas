@@ -1,18 +1,18 @@
 {% if site.footer_scripts %}
   {% for script in site.footer_scripts %}
-    <script src="{{ script | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script src="{{ script | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {% endfor %}
 {% else %}
   {%- comment -%}
   site-core.js reemplaza al main.min.js del tema (jQuery y plugins, 124 KB): capa 2,
   fase A de la auditoría UX 2026-10-17. Ver el encabezado del propio archivo.
   {%- endcomment -%}
-  <script src="{{ '/assets/js/site-core.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ '/assets/js/site-core.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {% endif %}
 
-<script src="{{ '/assets/js/theme-toggle.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/js/site-nav.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/js/motion.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/theme-toggle.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/site-nav.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/motion.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/gloss-terms.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 {% if site.search == true or page.layout == "search" %}

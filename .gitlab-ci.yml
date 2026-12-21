@@ -117,6 +117,10 @@ build_site:
     # alguien revierte el tema según el sistema, la medida --measure, el contraste
     # nocturno del carrusel o el orden de relacionados. Falsado el 2026-10-17.
     - python3 tests/test_ux_transversal_contract.py public
+    # Contrato SEO y rendimiento (auditoría 2026-12-20): rojo sobre el artefacto
+    # previo y verde tras subsanar sitemap EN, LCP portada, Lunr lazy, metadatos,
+    # JSON-LD, saltos H1-H4 y dimensiones intrínsecas de imágenes.
+    - python3 tests/test_seo_contract.py public
     - ruby scripts/verify_distribution_readiness.rb public
     - bundle exec jekyll build --future -d .future-check
     - ruby scripts/verify_site_artifact.rb .future-check

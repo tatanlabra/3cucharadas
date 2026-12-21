@@ -1,0 +1,59 @@
+# Títulos SEO concisos (<= 48 caracteres antes de " - 3 Cucharadas", total <= 63)
+# indexados por idioma y `page.url` sin prefijo de idioma.
+#
+# Mantiene intactos los `title:` editoriales (`<h1>` y `test_series_title_convention.rb`)
+# y los archivos sellados por contratos científicos (Partes I–V y sus anexos).
+# Un post/página individual puede sobreescribir este mapa declarando `seo_title:` en
+# su front matter.
+
+es:
+  /datos/politica-publica/julia/casen/casen2024-julia-waffles-politica-publica/: "CASEN 2024 en Julia: lectura territorial fina"
+  /mlops/bayes-hiperparametros/: "Hiperparámetros con Bayes: menos grilla"
+  /ia/productividad/desarrollo/multiagente-penta-agent-modelos/: "Multiagentes (I): coordinación de modelos IA"
+  /ia/productividad/ai-quota-hud-kde/: "Cuotas de IA: HUD para el panel de KDE"
+  /ia/productividad/desarrollo/multiagente-penta-agent-memoria/: "Multiagentes (II): memoria auditable"
+  /datos/python/territorio/avaluo-vulnerabilidad-unidad-vecinal/: "Avalúo SII y vulnerabilidad (I): denominador"
+  /ia/productividad/desarrollo/nushell-coprocesador-estructurado/: "Nushell para agentes de código: evidencia"
+  /datos/educacion/politica-publica/replica-tesis-establecimientos-educacionales/: "Cierre escolar en Chile (I): réplica 1992–2012"
+  /ia/productividad/desarrollo/multiagente-memoria-gobernada-poc/: "Multiagentes (III): memoria gobernada"
+  /datos/territorio/avaluos-ii-brecha-residencial/: "Avalúos SII (II): brecha residencial Censo"
+  /datos/educacion/politica-publica/extender-tesis-no-es-agregar-anos/: "Recambio escolar en Chile (II): 2015–2026"
+  /datos/educacion/politica-publica/costos-cierre-escolar-trayectorias/: "Cierre escolar (III): trayectorias 2005–2026"
+  /ia-herramientas/datos-codigo/jueces-locales-cpu-laya-vega-arc/: "Jueces locales en CPU: comité Laya, Vega, Arc"
+  /ia/productividad/desarrollo/multiagente-penta-agent-autopoiesis-parte-iv/: "Multiagentes (IV): circuito de autopoiesis"
+  /datos/educacion/politica-publica/cierre-escolar-educacion-superior-causal-ml/: "Cierre escolar (IV): matrícula superior SIES"
+  /ia-herramientas/datos-codigo/jueces-decision-vs-respuestas-abiertas-cpu/: "Alternativas locales a un LLM en CPU"
+  /fronteras-chile/: "Fronteras de Chile: SIVUST sin comunas"
+  /datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/: "Baja matrícula escolar y cuidados (V): SNAC"
+  /datos/educacion/politica-publica/replica-tesis-establecimientos-educacionales/anexo-metodologico/: "Anexo metodológico (I): réplica 1992–2012"
+  /datos/educacion/politica-publica/extender-tesis-no-es-agregar-anos/anexo-metodologico/: "Anexo metodológico (II): EDA 2015–2026"
+  /datos/educacion/politica-publica/costos-cierre-escolar-trayectorias/anexo-metodologico/: "Anexo metodológico (III): trayectorias"
+  /datos/educacion/politica-publica/cierre-escolar-educacion-superior-causal-ml/anexo-metodologico/: "Anexo metodológico (IV): SIES y soporte"
+  /datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/anexo-metodologico/: "Anexo metodológico (V): protocolo IVCO"
+  /datos/educacion/auditoria-coordenadas-rbd/: "Auditoría de coordenadas escolares MINEDUC"
+
+en:
+  /datos/politica-publica/julia/casen/casen2024-julia-waffles-politica-publica/: "CASEN 2024 in Julia: Fine-Grained Policy Map"
+  /mlops/bayes-hiperparametros/: "Bayesian Hyperparameters: Less Grid Search"
+  /ia/productividad/desarrollo/multiagente-penta-agent-modelos/: "Multi-Agent AI (I): Coordinating Models"
+  /ia/productividad/ai-quota-hud-kde/: "AI Quotas: A HUD Widget for KDE Plasma"
+  /ia/productividad/desarrollo/multiagente-penta-agent-memoria/: "Multi-Agent AI (II): Auditable Memory"
+  /datos/python/territorio/avaluo-vulnerabilidad-unidad-vecinal/: "Tax Appraisal & Vulnerability (I): Chile"
+  /ia/productividad/desarrollo/nushell-coprocesador-estructurado/: "Nushell for Coding Agents: Empirical Test"
+  /datos/educacion/politica-publica/replica-tesis-establecimientos-educacionales/: "School Closures in Chile (I): 1992–2012"
+  /ia/productividad/desarrollo/multiagente-memoria-gobernada-poc/: "Multi-Agent AI (III): Governed Memory"
+  /datos/territorio/avaluos-ii-brecha-residencial/: "SII Appraisals (II): Residential Gap Map"
+  /datos/educacion/politica-publica/extender-tesis-no-es-agregar-anos/: "School Turnover in Chile (II): 2015–2026"
+  /datos/educacion/politica-publica/costos-cierre-escolar-trayectorias/: "School Closures (III): Student Trajectories"
+  /ia-herramientas/datos-codigo/jueces-locales-cpu-laya-vega-arc/: "Local CPU Judges: Laya, VegaML & Arc Decide"
+  /ia/productividad/desarrollo/multiagente-penta-agent-autopoiesis-parte-iv/: "Multi-Agent AI (IV): An Autopoietic Loop"
+  /datos/educacion/politica-publica/cierre-escolar-educacion-superior-causal-ml/: "School Closures (IV): Higher Education"
+  /ia-herramientas/datos-codigo/jueces-decision-vs-respuestas-abiertas-cpu/: "Local CPU Alternatives to Classic LLMs"
+  /fronteras-chile/: "Chile Borders: SIVUST Without Communes"
+  /datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/: "School Decline & Care Reuse (V): Chile SNAC"
+  /datos/educacion/politica-publica/replica-tesis-establecimientos-educacionales/anexo-metodologico/: "Methodological Annex (I): 1992–2012 Replica"
+  /datos/educacion/politica-publica/extender-tesis-no-es-agregar-anos/anexo-metodologico/: "Methodological Annex (II): 2015–2026 EDA"
+  /datos/educacion/politica-publica/costos-cierre-escolar-trayectorias/anexo-metodologico/: "Methodological Annex (III): Trajectories"
+  /datos/educacion/politica-publica/cierre-escolar-educacion-superior-causal-ml/anexo-metodologico/: "Methodological Annex (IV): SIES & Support"
+  /datos/educacion/politica-publica/vaciamiento-escolar-reconversion-cuidados/anexo-metodologico/: "Methodological Annex (V): IVCO Protocol"
+  /datos/educacion/auditoria-coordenadas-rbd/: "MINEDUC–OSM School Coordinate Audit"

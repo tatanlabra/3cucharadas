@@ -1,6 +1,7 @@
 ---
 permalink: /terms/
 title: "Términos y política de privacidad"
+description: "Condiciones de uso, licencia de contenido, analítica con anonimización de IP (GA4 y GoatCounter) y política de privacidad de 3 Cucharadas."
 # Fuente en español. La inglesa es _pages/terms-en.md, con el MISMO permalink:
 # es el patrón que ya usan about.md/about-en.md y year-archive.md/-en.md, y `lang`
 # es lo único que impide que las dos fuentes colisionen en el mismo pase de

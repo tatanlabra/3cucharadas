@@ -90,4 +90,11 @@ una traducción que le hemos pedido a Google que no indexe.
 <!-- end custom head snippets -->
 {% if page.id and page.header.overlay_image %}
 <link rel="preload" as="image" href="{{ page.header.overlay_image | relative_url }}"{% if page.header.overlay_image_mobile %} imagesrcset="{{ page.header.overlay_image_mobile | relative_url }} 800w, {{ page.header.overlay_image | relative_url }} 1600w" imagesizes="100vw"{% endif %} fetchpriority="high">
+{% elsif page.home_hero == "latest" %}
+  {% unless paginator and paginator.page > 1 %}
+    {% include home-latest.html %}
+    {% if home_latest and home_latest.header.overlay_image %}
+<link rel="preload" as="image" href="{{ home_latest.header.overlay_image | relative_url }}"{% if home_latest.header.overlay_image_mobile %} imagesrcset="{{ home_latest.header.overlay_image_mobile | relative_url }} 800w, {{ home_latest.header.overlay_image | relative_url }} 1600w" imagesizes="100vw"{% endif %}>
+    {% endif %}
+  {% endunless %}
 {% endif %}

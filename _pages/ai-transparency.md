@@ -1,5 +1,6 @@
 ---
 title: "Cómo uso la inteligencia artificial"
+description: "Política editorial de transparencia sobre el uso de inteligencia artificial en textos, código, portadas ilustrativas y cápsulas de audio en 3 Cucharadas."
 permalink: /ai-transparency/
 lang: es
 ref: ai-transparency

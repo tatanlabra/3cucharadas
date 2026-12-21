@@ -39,4 +39,17 @@ Jekyll::Hooks.register :site, :post_read do |site|
       page.name == "main.scss" && page.instance_variable_get(:@base).to_s.start_with?(theme_root)
     end
   end
+
+  # `minimal-mistakes-jekyll` arrastra `jekyll-sitemap` como dependencia en el bundle.
+  # El sitio usa su propio `_pages/sitemap.xml` multilingüe con `hreflang` y `robots.txt`
+  # en la raíz; si el generador de la gema corre en el pase `/en/` (donde ambos quedan
+  # excluidos de localización), publica `/en/sitemap.xml` sin hreflang y `/en/robots.txt`
+  # truncado. Retirar el generador bloquea ambos artefactos espurios de raíz.
+  site.generators.reject! { |gen| gen.class.name == "Jekyll::JekyllSitemap" }
+end
+
+Jekyll::Hooks.register :site, :pre_render do |site|
+  next if site.active_lang.nil? || site.active_lang == site.default_lang
+
+  site.pages.reject! { |page| %w[sitemap.xml robots.txt].include?(page.name) }
 end

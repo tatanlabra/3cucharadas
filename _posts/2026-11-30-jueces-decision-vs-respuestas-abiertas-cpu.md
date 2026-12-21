@@ -226,7 +226,7 @@ header:
     text-align: left;
   }
   .page__content .jev2-case-card--closed { border-top-color: var(--j2-green); }
-  .page__content .jev2-case-card h4 {
+  .page__content .jev2-case-card h3 {
     margin: 0 0 0.4rem !important;
     font-size: 0.98rem !important;
     color: var(--j2-ink);
@@ -396,14 +396,14 @@ La salida práctica es un **molde híbrido** (`{"reason", "verdict"}`; Tam et al
 <div class="jev2-case-grid">
   <div class="jev2-case-card jev2-case-card--closed">
     <span class="jev2-badge">Caso real · Postulación</span>
-    <h4>La beca de Ana</h4>
+    <h3>La beca de Ana</h3>
     <p><strong>Regla:</strong> promedio igual o mayor a 5,5, residencia y dos cartas. Ana entrega solo una carta.</p>
     <p><strong>Casilla muda:</strong> responde solo "no" y frena el trámite sin avisar qué faltó.</p>
     <p><strong>Razón + veredicto:</strong> entrega el "no" legible para el sistema y anota "falta la segunda carta" en una frase.</p>
   </div>
   <div class="jev2-case-card">
     <span class="jev2-badge">Caso real · Infraestructura</span>
-    <h4>La política de respaldos</h4>
+    <h3>La política de respaldos</h3>
     <p><strong>Regla:</strong> respaldo diario, cifrado estándar (AES-256) y copia externa. El sistema B no cifra.</p>
     <p><strong>Casilla muda:</strong> responde "no" y dispara una alerta ciega que obliga a abrir registros.</p>
     <p><strong>Razón + veredicto:</strong> activa la alerta automática y adjunta "falta AES-256" directo en el ticket.</p>

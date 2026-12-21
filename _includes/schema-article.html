@@ -1,39 +1,143 @@
 {%- comment -%}
-JSON-LD por artículo: BlogPosting con autor (Person + sameAs) y publisher (Organization "3 Cucharadas").
-Refuerza E-E-A-T y la asociación del nombre del autor en buscadores. Solo se emite en páginas con fecha (posts).
+JSON-LD estructurado para posts (BlogPosting + BreadcrumbList), anexos técnicos y
+auditorías (TechArticle + BreadcrumbList), y páginas institucionales/archivo
+(CollectionPage / WebPage). Omite portada (schema.html), /about/ (ProfilePage propio)
+y páginas noindex (como 404).
 {%- endcomment -%}
+{%- assign active_lang = site.active_lang | default: page.lang | default: site.default_lang | default: "es" -%}
+{%- assign brand = site.data.brand[active_lang] | default: site.data.brand[site.default_lang] -%}
+{%- assign schema_noindex = page.noindex -%}
+{%- if page.noindex_langs contains active_lang %}{% assign schema_noindex = true %}{% endif -%}
+{%- capture home_abs_url -%}{% include localized-absolute-url.html path="/" %}{%- endcapture -%}
+{%- assign home_abs_url = home_abs_url | strip -%}
+{%- capture posts_abs_url -%}{% include localized-absolute-url.html path="/year-archive/" %}{%- endcapture -%}
+{%- assign posts_abs_url = posts_abs_url | strip -%}
+{%- capture author_url -%}{% include localized-absolute-url.html path="/about/" %}{%- endcapture -%}
+{%- assign author_url = author_url | strip -%}
+{%- capture page_abs_url -%}{% include localized-absolute-url.html path=page.url %}{%- endcapture -%}
+{%- assign page_abs_url = page_abs_url | strip -%}
+{%- assign home_crumb = "Inicio" -%}
+{%- assign posts_crumb = "Publicaciones" -%}
+{%- if active_lang == "en" -%}
+  {%- assign home_crumb = "Home" -%}
+  {%- assign posts_crumb = "Posts" -%}
+{%- endif -%}
+
 {%- if page.date -%}
   {%- assign author_key = page.author | default: site.author -%}
   {%- assign author = site.data.authors[author_key] | default: site.author -%}
   {%- assign post_image = page.header.og_image | default: page.header.image | default: site.og_image -%}
   {%- assign desc = page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 300 -%}
-  {%- capture article_url -%}{% include localized-absolute-url.html path=page.url %}{%- endcapture -%}
-  {%- assign article_url = article_url | strip -%}
-  {%- capture author_url -%}{% include localized-absolute-url.html path="/about/" %}{%- endcapture -%}
-  {%- assign author_url = author_url | strip -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "mainEntityOfPage": { "@type": "WebPage", "@id": {{ article_url | jsonify }} },
-  "url": {{ article_url | jsonify }},
-  "headline": {{ page.title | strip_html | jsonify }},
-  "description": {{ desc | jsonify }},
-  "image": {{ post_image | absolute_url | jsonify }},
-  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
-  "inLanguage": {{ page.lang | default: site.lang | default: "es" | jsonify }},
-  "author": {
-    "@type": "Person",
-    "name": {{ author.name | default: site.social.name | jsonify }},
-    "url": {{ author_url | jsonify }}{% if site.social.links %},
-    "sameAs": {{ site.social.links | jsonify }}{% endif %}
-  },
-  "publisher": {
-    "@type": "Organization",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page_abs_url | jsonify }} },
+      "url": {{ page_abs_url | jsonify }},
+      "headline": {{ page.title | strip_html | jsonify }},
+      "description": {{ desc | jsonify }},
+      "image": {{ post_image | absolute_url | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+      "inLanguage": {{ page.lang | default: active_lang | default: "es" | jsonify }},
+      "author": {
+        "@type": "Person",
+        "name": {{ author.name | default: site.social.name | jsonify }},
+        "url": {{ author_url | jsonify }}{% if site.social.links %},
+        "sameAs": {{ site.social.links | jsonify }}{% endif %}
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ site.title | jsonify }},
+        "logo": {
+          "@type": "ImageObject",
+          "url": {{ site.logo | absolute_url | jsonify }},
+          "width": 128,
+          "height": 128
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ home_crumb | jsonify }}, "item": {{ home_abs_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": {{ posts_crumb | jsonify }}, "item": {{ posts_abs_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | strip_html | jsonify }}, "item": {{ page_abs_url | jsonify }} }
+      ]
+    }
+  ]
+}
+</script>
+{%- elsif schema_noindex != true and page.url != "/" and page.ref != "about" and page.title -%}
+  {%- assign is_tech_doc = false -%}
+  {%- if page.url contains "/anexo-metodologico/" or page.url contains "/auditoria-coordenadas-rbd/" -%}
+    {%- assign is_tech_doc = true -%}
+  {%- endif -%}
+  {%- assign page_desc = page.description | default: page.excerpt | default: brand.description | strip_html | strip_newlines | truncate: 300 -%}
+  {%- assign page_img = page.header.og_image | default: page.header.overlay_image | default: page.header.image | default: site.og_image -%}
+  {%- if is_tech_doc -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page_abs_url | jsonify }} },
+      "url": {{ page_abs_url | jsonify }},
+      "headline": {{ page.title | strip_html | jsonify }},
+      "description": {{ page_desc | jsonify }},
+      "image": {{ page_img | absolute_url | jsonify }},
+      {% if page.last_modified_at -%}"dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},{%- endif %}
+      "inLanguage": {{ page.lang | default: active_lang | default: "es" | jsonify }},
+      "author": {
+        "@type": "Person",
+        "name": {{ site.social.name | default: site.name | jsonify }},
+        "url": {{ author_url | jsonify }}{% if site.social.links %},
+        "sameAs": {{ site.social.links | jsonify }}{% endif %}
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ site.title | jsonify }},
+        "logo": {
+          "@type": "ImageObject",
+          "url": {{ site.logo | absolute_url | jsonify }},
+          "width": 128,
+          "height": 128
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ home_crumb | jsonify }}, "item": {{ home_abs_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": {{ posts_crumb | jsonify }}, "item": {{ posts_abs_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | strip_html | jsonify }}, "item": {{ page_abs_url | jsonify }} }
+      ]
+    }
+  ]
+}
+</script>
+  {%- else -%}
+    {%- assign page_schema_type = "WebPage" -%}
+    {%- if page.layout == "categories" or page.layout == "tags" or page.layout == "posts" or page.layout == "archive" -%}
+      {%- assign page_schema_type = "CollectionPage" -%}
+    {%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": {{ page_schema_type | jsonify }},
+  "name": {{ page.title | strip_html | jsonify }},
+  "url": {{ page_abs_url | jsonify }},
+  "description": {{ page_desc | jsonify }},
+  "inLanguage": {{ page.lang | default: active_lang | default: "es" | jsonify }},
+  "isPartOf": {
+    "@type": "Blog",
     "name": {{ site.title | jsonify }},
-    "logo": { "@type": "ImageObject", "url": {{ site.logo | absolute_url | jsonify }} }
+    "url": {{ home_abs_url | jsonify }}
   }
 }
 </script>
+  {%- endif -%}
 {%- endif -%}

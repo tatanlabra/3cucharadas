@@ -2,6 +2,7 @@
 permalink: /about/
 title: "About"
 excerpt: "Who I am, why I write this blog, and what it covers."
+description: "Cristián Labra Olivares, economist and public servant in Chile. Open data, applied statistics, MLOps, and reproducible code for social policy."
 last_modified_at: 2026-10-01T00:00:00-03:00
 lang: en
 ref: about

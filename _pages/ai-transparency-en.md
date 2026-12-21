@@ -1,5 +1,6 @@
 ---
 title: "How I use artificial intelligence"
+description: "Editorial transparency policy on how artificial intelligence is used across articles, code, conceptual covers, and audio capsules on 3 Cucharadas."
 permalink: /ai-transparency/
 lang: en
 ref: ai-transparency

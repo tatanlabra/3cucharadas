@@ -52,7 +52,7 @@ presentación. La lupa los acompaña; su manejador del tema se engancha por clas
   <div class="masthead__inner-wrap">
     <div class="masthead__brand">
       {% unless logo_path == empty %}
-        <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ brand.name }}"></a>
+        <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ brand.name }}" width="128" height="128" decoding="async"></a>
       {% endunless %}
       <a class="site-title" href="{{ '/' | relative_url }}">
         {{ brand.name }}

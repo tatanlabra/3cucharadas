@@ -211,7 +211,7 @@ header:
     text-align: left;
   }
   .page__content .jev2-case-card--closed { border-top-color: var(--j2-green); }
-  .page__content .jev2-case-card h4 {
+  .page__content .jev2-case-card h3 {
     margin: 0 0 0.4rem !important;
     font-size: 0.98rem !important;
     color: var(--j2-ink);
@@ -382,14 +382,14 @@ The practical middle ground is a **hybrid template** (`{"reason", "verdict"}`; T
 <div class="jev2-case-grid">
   <div class="jev2-case-card jev2-case-card--closed">
     <span class="jev2-badge">Real case · Application</span>
-    <h4>Ana's scholarship</h4>
+    <h3>Ana's scholarship</h3>
     <p><strong>Rule:</strong> GPA of 5.5 or higher, residency, and two letters. Ana attaches only one letter.</p>
     <p><strong>Mute checkbox:</strong> returns only "no" and halts the file without saying what is missing.</p>
     <p><strong>Reason + verdict:</strong> outputs a script-ready "no" and notes "missing second letter" in one line.</p>
   </div>
   <div class="jev2-case-card">
     <span class="jev2-badge">Real case · Infrastructure</span>
-    <h4>The backup policy</h4>
+    <h3>The backup policy</h3>
     <p><strong>Rule:</strong> daily backup, standard encryption (AES-256), and off-site copy. System B lacks encryption.</p>
     <p><strong>Mute checkbox:</strong> returns "no" and triggers a blind alert that forces someone to dig through logs.</p>
     <p><strong>Reason + verdict:</strong> triggers the alert and attaches "missing AES-256" straight to the ticket.</p>

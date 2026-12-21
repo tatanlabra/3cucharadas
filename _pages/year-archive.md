@@ -5,6 +5,7 @@
 # (mismo mecanismo que about.md / about-en.md); sin `lang` las dos fuentes
 # colisionarían en el mismo idioma.
 title: "Publicaciones"
+description: "Archivo cronológico completo de artículos y series reproducibles de 3 Cucharadas sobre economía aplicada, datos públicos de Chile, MLOps e IA."
 permalink: /year-archive/
 layout: posts
 author_profile: true

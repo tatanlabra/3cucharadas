@@ -4,11 +4,25 @@
 {%- assign ui_text = site.data.ui-text[active_lang] | default: site.data.ui-text[site.locale] -%}
 {%- assign brand = site.data.brand[active_lang] | default: site.data.brand[site.default_lang] -%}
 
-{%- assign page_title = page.title | default: site.title | replace: '|', '&#124;' -%}
-{%- if page_title contains site.title -%}
-  {%- assign seo_title = page_title | replace: '|', '&#124;' -%}
+{%- assign raw_page_title = page.title | default: site.title -%}
+{%- if active_lang == "en" and page.title_en -%}
+  {%- assign raw_page_title = page.title_en -%}
+{%- endif -%}
+{%- assign seo_title_lookup_url = page.url | replace: "/index.html", "/" -%}
+{%- assign data_seo_title = site.data.seo_titles[active_lang][seo_title_lookup_url] -%}
+{%- assign raw_seo_title = page.seo_title | default: data_seo_title | default: raw_page_title -%}
+{%- if page.ref == "home" and brand.seo_title -%}
+  {%- assign raw_seo_title = brand.seo_title -%}
+  {%- assign raw_page_title = brand.seo_title -%}
+{%- elsif active_lang == "en" and page.seo_title_en -%}
+  {%- assign raw_seo_title = page.seo_title_en -%}
+{%- endif -%}
+
+{%- assign page_title = raw_page_title | replace: '|', '&#124;' -%}
+{%- if raw_seo_title contains site.title -%}
+  {%- assign seo_title = raw_seo_title | replace: '|', '&#124;' -%}
 {%- else -%}
-  {%- assign seo_title = page_title | append: " " | append: title_separator | append: " " | append: site.title | replace: '|', '&#124;' -%}
+  {%- assign seo_title = raw_seo_title | append: " " | append: title_separator | append: " " | append: site.title | replace: '|', '&#124;' -%}
 {%- endif -%}
 
 {%- assign page_title = page_title | markdownify | strip_html | strip_newlines | escape_once -%}
@@ -34,6 +48,11 @@
 {%- endif -%}
 
 {%- assign seo_description = page.description | default: page.excerpt | default: brand.description | default: site.description -%}
+{%- if active_lang == "en" and page.description_en -%}
+  {%- assign seo_description = page.description_en -%}
+{%- elsif active_lang == "en" and page.excerpt_en -%}
+  {%- assign seo_description = page.excerpt_en -%}
+{%- endif -%}
 {%- if page.ref == "home" -%}
   {%- assign seo_description = brand.description -%}
 {%- endif -%}
@@ -78,10 +97,15 @@
   <meta property="og:description" content="{{ seo_description }}">
 {% endif %}
 
+{%- assign og_image_alt = page.header.og_image_alt -%}
+{%- if active_lang == "en" and page.header.og_image_alt_en -%}
+  {%- assign og_image_alt = page.header.og_image_alt_en -%}
+{%- endif -%}
+
 {% if page_large_image %}
   <meta property="og:image" content="{{ page_large_image }}">
-  {% if page.header.og_image_alt %}
-    <meta property="og:image:alt" content="{{ page.header.og_image_alt | strip_html | escape }}">
+  {% if og_image_alt %}
+    <meta property="og:image:alt" content="{{ og_image_alt | strip_html | escape }}">
   {% endif %}
 {% elsif page_teaser_image %}
   <meta property="og:image" content="{{ page_teaser_image }}">
@@ -96,8 +120,8 @@
   {% if page_large_image %}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{{ page_large_image }}">
-    {% if page.header.og_image_alt %}
-      <meta name="twitter:image:alt" content="{{ page.header.og_image_alt | strip_html | escape }}">
+    {% if og_image_alt %}
+      <meta name="twitter:image:alt" content="{{ og_image_alt | strip_html | escape }}">
     {% endif %}
   {% else %}
     <meta name="twitter:card" content="summary">

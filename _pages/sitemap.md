@@ -1,7 +1,10 @@
 ---
 layout: archive
-title: "Sitemap"
+title: "Mapa del sitio"
+description: "Índice navegable con todas las páginas, visores territoriales, anexos metodológicos y artículos publicados en español en 3 Cucharadas."
 permalink: /sitemap/
+lang: es
+ref: sitemap
 author_profile: false
 ---
 

@@ -1,6 +1,7 @@
 es:
   name: "3 Cucharadas"
   tagline: "Directo al grano"
+  seo_title: "3 Cucharadas — Datos abiertos, economía y políticas públicas"
   description: "Datos abiertos, estadísticas, MLOps, curiosidades, economía aplicada y políticas sociales, con código reproducible."
   author_bio: "Economista y servidor público. Datos, estadística, MLOps y programación para políticas sociales."
   theme_to_dark: "Usar tema nocturno"
@@ -9,6 +10,7 @@ es:
 en:
   name: "3 Cucharadas"
   tagline: "Just the Essentials"
+  seo_title: "3 Cucharadas — Open Data, Economics, and Social Policy"
   description: "Open data, statistics, MLOps, curiosities, applied economics, and social policy, with reproducible code."
   author_bio: "Economist and public servant. Data, statistics, MLOps, and programming for social policy."
   theme_to_dark: "Use dark theme"

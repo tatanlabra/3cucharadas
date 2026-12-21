@@ -775,7 +775,7 @@ Esas tres papeletas resumen todo el experimento mejor que una sábana de número
 3. **Callar vestía de acierto la métrica global:** en exactitud de tres clases (`"Sí"`, `"No"`, `"Indefinido"`), el comité marcó `28,75 %` (`46/160`), pero `36` de esos `46` aciertos fueron simplemente sus abstenciones cayendo sobre los `40` casos `"Indefinidos"`. Un script vacío que responda siempre `"Indefinido"` ya obtiene **`25,00 %`** sin gastar RAM ni esperar medio minuto:
 
 <div class="scoreboard" role="region" aria-label="Marcador comparativo del comité de jueces frente a cada modelo individual y el baseline Siempre Indefinido">
-  <h4 class="scoreboard__title">Marcador final en los 160 casos de prueba (60 "Sí" · 60 "No" · 40 "Indefinidos")</h4>
+  <h3 class="scoreboard__title">Marcador final en los 160 casos de prueba (60 "Sí" · 60 "No" · 40 "Indefinidos")</h3>
   <p class="scoreboard__sub">Contraste entre el acierto cuando el evaluador se atreve a decidir (exactitud selectiva + cobertura) y la exactitud global de tres clases.</p>
 
   <div class="score-row">

@@ -776,7 +776,7 @@ Those three ballots sum up the entire experiment better than a spreadsheet of nu
 3. **Silence dressed up the overall accuracy:** on three-class accuracy (`"Yes"`, `"No"`, `"Undefined"`), the committee scored `28.75%` (`46/160`), yet `36` of those `46` hits were simply its abstentions landing on the `40` `"Undefined"` cases. A one-line script that always answers `"Undefined"` already scores **`25.00%`** without spending RAM or waiting half a minute:
 
 <div class="scoreboard" role="region" aria-label="Comparative scoreboard of the 2-of-3 judge committee against each standalone model and the Always Undefined baseline">
-  <h4 class="scoreboard__title">Final scoreboard across the 160 test cases (60 "Yes" · 60 "No" · 40 "Undefined")</h4>
+  <h3 class="scoreboard__title">Final scoreboard across the 160 test cases (60 "Yes" · 60 "No" · 40 "Undefined")</h3>
   <p class="scoreboard__sub">Contrast between accuracy when the evaluator dares to decide (selective accuracy + coverage) and overall three-class accuracy.</p>
 
   <div class="score-row">

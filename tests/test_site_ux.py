@@ -49,9 +49,13 @@ class SiteUxTest(unittest.TestCase):
         for prefix, expected in (("", "/search-store.js"), ("en/", "/en/search-store.js")):
             home = rendered(prefix + "index.html")
             # Con ?v=<build>: sin versión, el borde servía 4 h un lunr-site.js viejo.
-            self.assertRegex(home, rf'<script src="{re.escape(expected)}\?v=\d+"></script>')
+            # Carga diferida bajo demanda: lunr.min.js y search-store.js se declaran
+            # en data-* versionados y se inyectan recién al abrir el buscador.
+            self.assertRegex(home, rf'data-search-store="{re.escape(expected)}\?v=\d+"')
+            self.assertRegex(home, r'data-lunr-src="/assets/js/lunr/lunr\.min\.js\?v=\d+"')
             self.assertRegex(home, r'src="/assets/js/lunr/lunr-site\.js\?v=\d+"')
             self.assertNotIn('src="/assets/js/lunr/lunr-store.js"', home)
+            self.assertNotRegex(home, rf'<script[^>]+src="{re.escape(expected)}\?v=\d+"')
             self.assertIn(
                 '<main id="search-main" class="search-content" tabindex="-1" aria-labelledby="search-dialog-title">',
                 home,

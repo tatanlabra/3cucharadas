@@ -1,6 +1,7 @@
 ---
 permalink: /terms/
 title: "Terms and Privacy Policy"
+description: "Terms of use, content licensing, IP-anonymized analytics (GA4 and GoatCounter), and privacy policy for 3 Cucharadas."
 # Variante inglesa de terms.md. Mismo permalink y mismo `ref`; `lang` es lo que
 # separa los dos pases de Polyglot (mismo mecanismo que about.md/about-en.md).
 # Este archivo conserva el texto original en inglés; lo que cambió respecto de la
