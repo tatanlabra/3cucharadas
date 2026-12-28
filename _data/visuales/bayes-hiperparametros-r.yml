@@ -1,0 +1,119 @@
+slug: bayes-hiperparametros-r
+ref: bayes-hiperparametros-r
+posts:
+- _posts/2026-12-28-bayes-hiperparametros-r.md
+- _posts/2026-12-28-bayes-hiperparametros-r-en.md
+piezas:
+- id: editorial-v2-hero
+  rol: hero
+  archivo: assets/images/heroes-v2/bayes-hiperparametros-r/hero-1600x900.webp
+  estado: publicable
+  origen: humano
+  ancho: 1600
+  alto: 900
+  bytes: 46628
+  sha256: d0707305219aa05b3f6366b44fbc2934b9d70a381fd12c8f7098181ec96dc7ee
+  alt: &id001
+    es: Superficie topográfica del proceso gaussiano (GauPro Matérn 3/2) sobre la
+      tasa de aprendizaje y la profundidad de árboles en LightGBM, con la trayectoria
+      de 30 evaluaciones de optimización bayesiana en tonos cian, violeta y rosa sobre
+      azul marino oscuro.
+    en: Topographic surface of the Gaussian-process surrogate (GauPro Matérn 3/2)
+      over LightGBM learning rate and tree depth, with the 30-evaluation Bayesian
+      optimisation path rendered in cyan, violet, and rose over deep navy.
+  provenance:
+    status: generated_this_revision
+    source_sha256: c0410a3a26fa23ba2d7dd169df8e669fa3a490236162c134a2954559cee9b494
+    note: &id002
+      es: Arte de datos determinista en R (ggplot2 + ragg, master 3200x1800) sobre
+        la superficie real del proceso gaussiano de tune 2.1.0 en la muestra RSH dic.
+        2025; cero píxeles generados por IA.
+      en: Deterministic data art rendered in R (ggplot2 + ragg, 3200x1800 master)
+        from the actual tune 2.1.0 Gaussian-process surface on the Dec 2025 RSH sample;
+        zero AI-generated pixels.
+    encoding: WebP quality=90; Lanczos downscale from 3200x1800 R/ragg master
+    tool: R 4.5.3 + ggplot2 + ragg (R/08_hero.R)
+    provider: Local
+    interface: Rscript
+- id: editorial-v2-hero-mobile
+  rol: hero
+  archivo: assets/images/heroes-v2/bayes-hiperparametros-r/hero-mobile-800x450.webp
+  estado: publicable
+  origen: humano
+  ancho: 800
+  alto: 450
+  bytes: 9658
+  sha256: c1a5fb2ca4ccc9ad5184054c4af5e1d728682b066918290f3833673f2be85913
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: c0410a3a26fa23ba2d7dd169df8e669fa3a490236162c134a2954559cee9b494
+    note: *id002
+    encoding: WebP quality=90; Lanczos 800x450 + 48% #090B18 mobile scrim for WCAG AA title contrast
+    tool: R 4.5.3 + ggplot2 + ragg (R/08_hero.R)
+    provider: Local
+    interface: Rscript
+- id: editorial-v2-teaser
+  rol: teaser
+  archivo: assets/images/heroes-v2/bayes-hiperparametros-r/teaser-1280x720.webp
+  estado: publicable
+  origen: humano
+  ancho: 1280
+  alto: 720
+  bytes: 41762
+  sha256: 087dd1b39d98f5edca1360c9d7e2162e51f40ef3d34202fa94b68c1e398ff53a
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: c0410a3a26fa23ba2d7dd169df8e669fa3a490236162c134a2954559cee9b494
+    note: *id002
+    encoding: WebP quality=90; Lanczos downscale from 3200x1800 R/ragg master
+    tool: R 4.5.3 + ggplot2 + ragg (R/08_hero.R)
+    provider: Local
+    interface: Rscript
+- id: editorial-v2-teaser-mobile
+  rol: teaser
+  archivo: assets/images/heroes-v2/bayes-hiperparametros-r/teaser-mobile-640x360.webp
+  estado: publicable
+  origen: humano
+  ancho: 640
+  alto: 360
+  bytes: 14446
+  sha256: 2801782f2fa7406010a9bad87bfa5948ad06a34e7f105a1432d8c9b89a90590f
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: c0410a3a26fa23ba2d7dd169df8e669fa3a490236162c134a2954559cee9b494
+    note: *id002
+    encoding: WebP quality=90; Lanczos downscale from 3200x1800 R/ragg master
+    tool: R 4.5.3 + ggplot2 + ragg (R/08_hero.R)
+    provider: Local
+    interface: Rscript
+- id: editorial-v2-og
+  rol: og
+  archivo: assets/images/heroes-v2/bayes-hiperparametros-r/og-1200x630.webp
+  estado: publicable
+  origen: humano
+  ancho: 1200
+  alto: 630
+  bytes: 33912
+  sha256: 404022f7f26f013f11d9ad34134f4274f086599a58b37f320b21dece6f2d0268
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: c0410a3a26fa23ba2d7dd169df8e669fa3a490236162c134a2954559cee9b494
+    note: *id002
+    encoding: WebP quality=90; Lanczos downscale from 3200x1800 R/ragg master
+    tool: R 4.5.3 + ggplot2 + ragg (R/08_hero.R)
+    provider: Local
+    interface: Rscript
+- id: xkcd-1838
+  rol: figura
+  archivo: assets/images/bayes-hiperparametros-r/xkcd-1838-machine-learning-742x877.png
+  ancho: 742
+  alto: 877
+  estado: publicable
+  origen: manual
+  alt:
+    es: 'Viñeta de xkcd. Una persona pregunta: "¿Este es tu sistema de aprendizaje automático?". Otra, de pie con un remo sobre una pila de símbolos matemáticos, responde: "Sí. Viertes los datos en esta gran pila de álgebra lineal y recoges las respuestas al otro lado". "¿Y si las respuestas están mal?". "Revuelve la pila hasta que empiecen a verse bien".'
+    en: 'xkcd comic. One person asks: "This is your machine learning system?" Another, standing with a paddle on a pile of maths symbols, answers: "Yup! You pour the data into this big pile of linear algebra, then collect the answers on the other side." "What if the answers are wrong?" "Just stir the pile until they start looking right."'

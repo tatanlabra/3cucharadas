@@ -1,0 +1,8 @@
+data/raw/
+data/derived/
+output/cache/
+output/logs/
+output/figures/
+output/hero/
+output/*.rds
+*.log

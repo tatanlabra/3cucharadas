@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "hero-1600x900.webp",
+      "bytes": 46628,
+      "sha256": "d0707305219aa05b3f6366b44fbc2934b9d70a381fd12c8f7098181ec96dc7ee"
+    },
+    {
+      "path": "hero-mobile-800x450.webp",
+      "bytes": 9658,
+      "sha256": "c1a5fb2ca4ccc9ad5184054c4af5e1d728682b066918290f3833673f2be85913"
+    },
+    {
+      "path": "og-1200x630.webp",
+      "bytes": 33912,
+      "sha256": "404022f7f26f013f11d9ad34134f4274f086599a58b37f320b21dece6f2d0268"
+    },
+    {
+      "path": "teaser-1280x720.webp",
+      "bytes": 41762,
+      "sha256": "087dd1b39d98f5edca1360c9d7e2162e51f40ef3d34202fa94b68c1e398ff53a"
+    },
+    {
+      "path": "teaser-mobile-640x360.webp",
+      "bytes": 14446,
+      "sha256": "2801782f2fa7406010a9bad87bfa5948ad06a34e7f105a1432d8c9b89a90590f"
+    }
+  ]
+}

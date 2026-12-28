@@ -1,0 +1,389 @@
+{
+  "files": [
+    {
+      "path": "anim-race-en-dark-poster.webp",
+      "bytes": 108112,
+      "sha256": "1ec741dfa531ca11a3aaf9d7c1c4507f52f5f6127653f950150c22795051b985"
+    },
+    {
+      "path": "anim-race-en-dark.mp4",
+      "bytes": 272256,
+      "sha256": "b5f30086b6d1ab32bac0849baf1d1c7241edb223a2b534b82ad5d61125c9afdb"
+    },
+    {
+      "path": "anim-race-en-light-poster.webp",
+      "bytes": 110796,
+      "sha256": "65c981c0c544b15e655e86e88fb595f7ad8a32f167a820cfeb347bc9d07e92cb"
+    },
+    {
+      "path": "anim-race-en-light.mp4",
+      "bytes": 291695,
+      "sha256": "047659dc0463c09e81abf6d5558b048f12294cf1dcccfb9fb6cd84dd643f784c"
+    },
+    {
+      "path": "anim-race-es-dark-poster.webp",
+      "bytes": 112276,
+      "sha256": "7684d71ecc800f11a6b6258369b271151f8316aadb44df171bc0264ac6dca0c0"
+    },
+    {
+      "path": "anim-race-es-dark.mp4",
+      "bytes": 289738,
+      "sha256": "d194d634179d38eb1c4a5633334f419e4aea70d07cb9f862bd1f15ce20b99155"
+    },
+    {
+      "path": "anim-race-es-light-poster.webp",
+      "bytes": 117740,
+      "sha256": "3a878cfdc1598035c1ef8be9e81de557d8eda9d9e7f4d52e5d7ea38abb9f98bd"
+    },
+    {
+      "path": "anim-race-es-light.mp4",
+      "bytes": 310738,
+      "sha256": "f543dd824ae8b93832b01a2f754e1e19e3a6adc28f87f47b13005059aa2e510d"
+    },
+    {
+      "path": "anim-surrogate-en-dark-poster.webp",
+      "bytes": 115688,
+      "sha256": "0b66168d07feb73a5baf9f66acd30afceec8f1d131c15e2d1a81153b89a21aea"
+    },
+    {
+      "path": "anim-surrogate-en-dark.mp4",
+      "bytes": 585815,
+      "sha256": "5fe70961fc79370771fc67541b121a4fa3a49149e2d2612e607a2e6bf22000bd"
+    },
+    {
+      "path": "anim-surrogate-en-light-poster.webp",
+      "bytes": 125884,
+      "sha256": "4f803419e7d5a0bb6b0c05b95bfb24e2095dc3289436e1e84e52a7b929691f7f"
+    },
+    {
+      "path": "anim-surrogate-en-light.mp4",
+      "bytes": 607793,
+      "sha256": "ae855e9685da5871720bc7e0128743f7ec2ea4f08c368a1604afd99f6251fa18"
+    },
+    {
+      "path": "anim-surrogate-es-dark-poster.webp",
+      "bytes": 119310,
+      "sha256": "6f6579acaf0e99618218c21a43080d596d11c03a4e49b059744224bf459640c1"
+    },
+    {
+      "path": "anim-surrogate-es-dark.mp4",
+      "bytes": 594639,
+      "sha256": "82f23b2ad79a05d0abece5376931ed840548844f0c41dac1348c70df125cac4f"
+    },
+    {
+      "path": "anim-surrogate-es-light-poster.webp",
+      "bytes": 129242,
+      "sha256": "ab6ad896564ee29f7b7fcc8c0f64c4078be1bcb84deb456d1a89aba6f334ec9e"
+    },
+    {
+      "path": "anim-surrogate-es-light.mp4",
+      "bytes": 615258,
+      "sha256": "bde6a7770382c46be99abbfacf8624097e963c025bddd625848635f0b4c64fe0"
+    },
+    {
+      "path": "fig1-race-en-dark-desktop.png",
+      "bytes": 255026,
+      "sha256": "4a9268019b767799685e7f512d3cac38c5fed1ee2f2f90539e21130abf983f5c"
+    },
+    {
+      "path": "fig1-race-en-dark-mobile.png",
+      "bytes": 238070,
+      "sha256": "e04165b0b137c2d23f9bb7e3ff1aab141861d80068e4dade36c15a69cad7dc50"
+    },
+    {
+      "path": "fig1-race-en-light-desktop.png",
+      "bytes": 254006,
+      "sha256": "164119eff354e603d2b92c1800183c768a75c13d48f4128269f72597c65ef16a"
+    },
+    {
+      "path": "fig1-race-en-light-mobile.png",
+      "bytes": 238010,
+      "sha256": "6b6821643376d0a6d0e3664c82aedc23940965bfb88d9eecf4be2cb78a90eb6d"
+    },
+    {
+      "path": "fig1-race-es-dark-desktop.png",
+      "bytes": 252386,
+      "sha256": "1d4c832a45180541c083497780a0461b2c505c535bc8ede456266847080c0603"
+    },
+    {
+      "path": "fig1-race-es-dark-mobile.png",
+      "bytes": 242201,
+      "sha256": "fb5d93dd5eae0aa48a3703f79cd11ba7c64ed864cdbb2cb09cb59778bb01254d"
+    },
+    {
+      "path": "fig1-race-es-light-desktop.png",
+      "bytes": 251933,
+      "sha256": "9da8bd6a91f712d5644bfd33adb871c488eaf3edc1ee8f5d5406865d63521b08"
+    },
+    {
+      "path": "fig1-race-es-light-mobile.png",
+      "bytes": 242328,
+      "sha256": "2de1e94438f240a25c2f28643a17736b99cf7535fceeb607475f62b647951fdf"
+    },
+    {
+      "path": "fig2-surrogate-k30-en-dark-desktop.png",
+      "bytes": 380804,
+      "sha256": "e3174a3b718c24505f4c2946f13fa53b4bf561d8aad7a1991d9e486474cd7a61"
+    },
+    {
+      "path": "fig2-surrogate-k30-en-dark-mobile.png",
+      "bytes": 522619,
+      "sha256": "6e76ff87855b3158fd6d931fe56fc5871b76ca38cb2c6e9624562eec69b42c83"
+    },
+    {
+      "path": "fig2-surrogate-k30-en-light-desktop.png",
+      "bytes": 377782,
+      "sha256": "f8998207412d8f46d96c6bac37e031f2da05051b36c115aad26d023219ac20b4"
+    },
+    {
+      "path": "fig2-surrogate-k30-en-light-mobile.png",
+      "bytes": 517876,
+      "sha256": "d4a2111964b4604af6e0ebb11c29f20eea2bf46b3b756d0e868768ebac9a6051"
+    },
+    {
+      "path": "fig2-surrogate-k30-es-dark-desktop.png",
+      "bytes": 383442,
+      "sha256": "d632ffea9837f3c3a2e0540358d06811a568f10e9956292f761bf64d1863fc4c"
+    },
+    {
+      "path": "fig2-surrogate-k30-es-dark-mobile.png",
+      "bytes": 537871,
+      "sha256": "6b46e0ed09ca339c91fa16c0d04910def07691163d82f9a340d319a121abb507"
+    },
+    {
+      "path": "fig2-surrogate-k30-es-light-desktop.png",
+      "bytes": 380976,
+      "sha256": "77fc74517c319bcad5b765b863c2a46e2a59c87a693b987473e4823c83eb6ba7"
+    },
+    {
+      "path": "fig2-surrogate-k30-es-light-mobile.png",
+      "bytes": 532207,
+      "sha256": "fcd132e42e448bf98ca8d9efadcc994549c9c1831fc5d00e2099a2df25bbc0cb"
+    },
+    {
+      "path": "fig3-plateau-en-dark-desktop.png",
+      "bytes": 809725,
+      "sha256": "bd708afadb006a2d6dd7066a19fda5e0661c11ea29f47df47ab33b134668861c"
+    },
+    {
+      "path": "fig3-plateau-en-dark-mobile.png",
+      "bytes": 698597,
+      "sha256": "1f9ec67021427ddc83db64f14681eb189cb3b9a384e4c894c3a61dcadabaa655"
+    },
+    {
+      "path": "fig3-plateau-en-light-desktop.png",
+      "bytes": 810109,
+      "sha256": "152a65fc7d4e0785a6670cccaa9027c5dd370210b66c9df70ebb8a254c28df36"
+    },
+    {
+      "path": "fig3-plateau-en-light-mobile.png",
+      "bytes": 694978,
+      "sha256": "0406e0352fd0fe4ed9b33fa3caa1a9ba0f6de475edcd9588c4b4ae0fd869d3c7"
+    },
+    {
+      "path": "fig3-plateau-es-dark-desktop.png",
+      "bytes": 809176,
+      "sha256": "0081766c03f2342500ed1b46cfb43dc26cc8a20602a9ede92998ec3314d7d6d7"
+    },
+    {
+      "path": "fig3-plateau-es-dark-mobile.png",
+      "bytes": 700739,
+      "sha256": "28442a93c2baa59c8823e9111d34f94234bff79df4287623c2773442aeedbdf3"
+    },
+    {
+      "path": "fig3-plateau-es-light-desktop.png",
+      "bytes": 808591,
+      "sha256": "15d65e9c8efdb14d472566c7a778966e8f1b60ddd05d15e928419850b250871d"
+    },
+    {
+      "path": "fig3-plateau-es-light-mobile.png",
+      "bytes": 696786,
+      "sha256": "285eaa3cdb0817ba2a39d4f3eb51267c8be472b4c5081ec7d8837f56cccd4a8f"
+    },
+    {
+      "path": "fig4-importance-en-dark-desktop.png",
+      "bytes": 102800,
+      "sha256": "c6d7e9467fecdedfd99f24024585ed5fc29f4e9e90a936a5faa850e88ee830f4"
+    },
+    {
+      "path": "fig4-importance-en-dark-mobile.png",
+      "bytes": 95062,
+      "sha256": "99e56e68bc2c2064dd08726f50a883f2ad06fb564470e9d9794f75e23dd1d522"
+    },
+    {
+      "path": "fig4-importance-en-light-desktop.png",
+      "bytes": 102583,
+      "sha256": "aaf6ed8f1772c5b9bcc1f683d39453df327baacc5e78548266f847cbd40ce1e2"
+    },
+    {
+      "path": "fig4-importance-en-light-mobile.png",
+      "bytes": 94678,
+      "sha256": "019e7cfa6ad33e606a2cea0287e1c4bdd5df7991a2f882b8cf489e8c23ac57d1"
+    },
+    {
+      "path": "fig4-importance-es-dark-desktop.png",
+      "bytes": 100363,
+      "sha256": "64084823c7e03ff1a1ade19bd3163efe8597eaaa192b3c8032d17c4927b66ff9"
+    },
+    {
+      "path": "fig4-importance-es-dark-mobile.png",
+      "bytes": 96379,
+      "sha256": "f6708e5c33350bd6a2104a54a99cce97857e22b5d9ab1913d8033ef4de8c5ff0"
+    },
+    {
+      "path": "fig4-importance-es-light-desktop.png",
+      "bytes": 100171,
+      "sha256": "9f9f97597ea93f528bc74d2512b13a8f23834b4a813eb67258109d822046af3e"
+    },
+    {
+      "path": "fig4-importance-es-light-mobile.png",
+      "bytes": 96741,
+      "sha256": "59b09022364e0beb8838fff90f1389e45df2942085a947c955ec9acc8c4de384"
+    },
+    {
+      "path": "fig5-models-en-dark-desktop.png",
+      "bytes": 182797,
+      "sha256": "d63e66b943c73ee3e4ea2b38f89bba9f5aa311c18b4f74427d57509e42c850af"
+    },
+    {
+      "path": "fig5-models-en-dark-mobile.png",
+      "bytes": 192794,
+      "sha256": "f36944354a0aaac6efa270fa98aa607b6a1c7f91cf7a7712495d0bc9495e8ba8"
+    },
+    {
+      "path": "fig5-models-en-light-desktop.png",
+      "bytes": 182267,
+      "sha256": "cae278a44f105208ef3e2bd975b7d099d808375a11f085f03833314a99ac9833"
+    },
+    {
+      "path": "fig5-models-en-light-mobile.png",
+      "bytes": 191218,
+      "sha256": "2f5dcb5dec477b3bcae7730c02f3222fe027f1a9b0c35b6439ad17e0772814a2"
+    },
+    {
+      "path": "fig5-models-es-dark-desktop.png",
+      "bytes": 187961,
+      "sha256": "4ccd8ffabcccb3c356fc54e011506f798bd3c6d1fff4b1683dca1e437e6934b8"
+    },
+    {
+      "path": "fig5-models-es-dark-mobile.png",
+      "bytes": 199164,
+      "sha256": "486c15d49712813fd2e1e29f086d6d68acd81bed85c64119bb45865969ecf0cf"
+    },
+    {
+      "path": "fig5-models-es-light-desktop.png",
+      "bytes": 187528,
+      "sha256": "cd111e3adb2fa925d945cb447754ffebdb7adc628c835ea4e8a854524d8f66aa"
+    },
+    {
+      "path": "fig5-models-es-light-mobile.png",
+      "bytes": 198126,
+      "sha256": "09fa394a226cac5b3ce4b43343cf656350a5a7a41e4fbedd942f5c48a771a730"
+    },
+    {
+      "path": "fig6-shap-global-en-dark-desktop.png",
+      "bytes": 195498,
+      "sha256": "59d59dc875a916e099da7adaad8741346a774e0142a5ac0add81e9cfcbf9c510"
+    },
+    {
+      "path": "fig6-shap-global-en-dark-mobile.png",
+      "bytes": 195142,
+      "sha256": "182ab5a82708777795931fb42891f52daec2c2dc92e83444dbbce4f5e6be2546"
+    },
+    {
+      "path": "fig6-shap-global-en-light-desktop.png",
+      "bytes": 195402,
+      "sha256": "d7c931fbc1aade2f5c44119d4965ce79ec577750ef7ad101f3a2ef7c31f0b72d"
+    },
+    {
+      "path": "fig6-shap-global-en-light-mobile.png",
+      "bytes": 194118,
+      "sha256": "d6fac90b54a5a5d45f1e1f306069d1b6b266f36f1a279bfec4f896693a31b1fc"
+    },
+    {
+      "path": "fig6-shap-global-es-dark-desktop.png",
+      "bytes": 184352,
+      "sha256": "a157a4c4db5c82b177b6cac920f1e23d6e3e275a97b2b2b368ca20e9511066d7"
+    },
+    {
+      "path": "fig6-shap-global-es-dark-mobile.png",
+      "bytes": 195368,
+      "sha256": "59dad3ad2c4a162a4d70cc894b15cd6312083b02c6523911891846c63b5899a6"
+    },
+    {
+      "path": "fig6-shap-global-es-light-desktop.png",
+      "bytes": 183661,
+      "sha256": "036f6d95beae2ec7ebd2ce579faa365eec6bb76b7a8c9aac8a15676622089287"
+    },
+    {
+      "path": "fig6-shap-global-es-light-mobile.png",
+      "bytes": 194672,
+      "sha256": "01ee1cf58452968573feb6c9a28cbe4c337719693ca8d6daced2fbfe2037a87f"
+    },
+    {
+      "path": "fig7-glassbox-cases-en-dark-desktop.png",
+      "bytes": 183250,
+      "sha256": "44ba3301ab4aea1609a591723c90e1125b0fc263fc466d4fc917bc42cd688da9"
+    },
+    {
+      "path": "fig7-glassbox-cases-en-dark-mobile.png",
+      "bytes": 245947,
+      "sha256": "8df5ab39ff177fec525b16eef567b5fc9f43369dce76c29f40f4f0aff897997f"
+    },
+    {
+      "path": "fig7-glassbox-cases-en-light-desktop.png",
+      "bytes": 182431,
+      "sha256": "b33cd6e6b0a693bb8bcee37acc11d814069ec90a6ec076d82b2e3857a51cf23d"
+    },
+    {
+      "path": "fig7-glassbox-cases-en-light-mobile.png",
+      "bytes": 244569,
+      "sha256": "4a4d30d43c07f7c34542c2955d8d6049c13fe687363be415e167e17e6bf3851c"
+    },
+    {
+      "path": "fig7-glassbox-cases-es-dark-desktop.png",
+      "bytes": 178454,
+      "sha256": "7ab63a08f632e10c47e8083c1146227c45a0ead1c151036a79414d69eae6cb39"
+    },
+    {
+      "path": "fig7-glassbox-cases-es-dark-mobile.png",
+      "bytes": 244409,
+      "sha256": "f296b8c3b3bf8904e7e574c2c87b7c28773bae3b020cbf070b03a50120f1d6ed"
+    },
+    {
+      "path": "fig7-glassbox-cases-es-light-desktop.png",
+      "bytes": 178532,
+      "sha256": "3d2de15162a0798ef2759e98c3e1147107fde64e6333ee5e4f6d7d1dd1bb6f06"
+    },
+    {
+      "path": "fig7-glassbox-cases-es-light-mobile.png",
+      "bytes": 243081,
+      "sha256": "4d09b6d343f20afdea85361ebc876ac1374d842c7841eb838ae4789e86134785"
+    },
+    {
+      "path": "glassbox_cases.csv",
+      "bytes": 8400,
+      "sha256": "062e3c83e7f25db61e896135fa596a8d31811e42c4f16abfb63066d03a4d94ed"
+    },
+    {
+      "path": "model_metrics.csv",
+      "bytes": 6222,
+      "sha256": "96e83eeba7f3ec932a4f9d6c44dea01aeffe9f81e0eaefa88ec165667a59f609"
+    },
+    {
+      "path": "race_evals.csv",
+      "bytes": 327406,
+      "sha256": "7bfdd490968af9c98c993c543ad55ab006a5fc809c02248692ef6058dc756d2d"
+    },
+    {
+      "path": "shap_global.csv",
+      "bytes": 4920,
+      "sha256": "b7b7341391e5f1d35ff57d44ccafddcfa8dce3fa8bc4ea950e946f7dd98d594e"
+    },
+    {
+      "path": "xkcd-1838-machine-learning-742x877.png",
+      "bytes": 62791,
+      "sha256": "c150eec3099d931bfb13631b011e73dc2c01941a27377a11843513f8c25e5340"
+    }
+  ]
+}

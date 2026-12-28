@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "layout": "editorial-claro-5-slides-rsh-ses",
+  "title": "Muestra pública del RSH y optimización bayesiana en R",
+  "lang": "es",
+  "voice": "primera-persona-singular-pedagogico-sin-ganchos-ia",
+  "source": "_posts/2026-12-28-bayes-hiperparametros-r.md",
+  "url": "https://3cucharadas.cl/mlops/bayes-hiperparametros-r/?utm_source=linkedin&utm_medium=carousel&utm_campaign=bayes_hpo_r",
+  "slides": [
+    {
+      "id": "01",
+      "kind": "cover",
+      "title": "Un laboratorio abierto para estudiar hogares y probar modelos en R"
+    },
+    {
+      "id": "02",
+      "kind": "chart",
+      "title": "La ecuación y el tipo de modelo pesan mucho más que el afinador"
+    },
+    {
+      "id": "03",
+      "kind": "diagram",
+      "title": "Bayes apunta 4 veces mejor, pero la meseta buena es ancha"
+    },
+    {
+      "id": "04",
+      "kind": "chart",
+      "title": "Afinar evita el sobreajuste, pero los afinadores empatan fuera de muestra"
+    },
+    {
+      "id": "05",
+      "kind": "cta",
+      "title": "Radiografía del modelo ganador y límites del ejercicio"
+    }
+  ]
+}

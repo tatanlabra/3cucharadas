@@ -1,0 +1,51 @@
+---
+layout: single
+classes: [post3-evidence]
+title: "Hiperparámetros con Bayes en 3 cucharadas (II): qué pasa al correr cinco afinadores en R"
+subtitle: "Cinco estrategias de búsqueda, 10 semillas cada una, 12.500 ajustes de LightGBM sobre 91.578 hogares del RSH, un holdout reservado y una segunda ola seis meses después"
+date: 2026-12-28 10:00:00 -0300
+last_modified_at: 2026-12-28 10:00:00 -0300
+categories: [mlops, hpo, r]
+tags: [rstats, tidymodels, mlr3mbo, optimizacion-bayesiana, hiperparametros, lightgbm, proxy-means-test, rsh, chile, reproducibilidad]
+description: "Carrera replicada en R: optimización bayesiana frente a búsqueda aleatoria, hipercubo latino, recocido y mlr3mbo sobre la muestra pública del RSH en Chile."
+excerpt: "Puse a prueba mi propia premisa en R: 5 estrategias, 10 semillas y 12.500 ajustes de LightGBM sobre el Registro Social de Hogares, validados fuera de muestra y seis meses después."
+author: clabra
+lang: es
+ref: bayes-hiperparametros-r
+permalink: /mlops/bayes-hiperparametros-r/
+toc: true
+toc_sticky: true
+math: false
+comments: true
+author_profile: true
+published: true
+entorno: "EndeavourOS (Arch) · Intel Core i7-8550U (4C/8T) · 23 GiB RAM · R 4.5.3 en entorno conda (tune 2.1.0, GauPro 0.2.18, finetune, bonsai + LightGBM 4.7.0, mlr3mbo 0.3.3)"
+repo: https://github.com/tatanlabra/3cucharadas/tree/main/research/bayes-hpo-r
+en_abstract: >
+  A replicated hyperparameter-tuning benchmark in R (tidymodels and mlr3mbo) on 91,578 households from
+  Chile's public Social Registry of Households (RSH), comparing Bayesian optimisation (GP+EI and RF+EI),
+  random search, Latin hypercube sampling, and simulated annealing against linear proxy-means-test baselines
+  on a held-out December 2025 split and an out-of-time wave six months later.
+visual_id: bayes-hiperparametros-r
+table_contract: explicit-v1
+header:
+  overlay_image: /assets/images/heroes-v2/bayes-hiperparametros-r/hero-1600x900.webp
+  overlay_image_mobile: /assets/images/heroes-v2/bayes-hiperparametros-r/hero-mobile-800x450.webp
+  overlay_filter: linear-gradient(90deg, rgba(9,11,24,0.94) 0%, rgba(9,11,24,0.68) 42%, rgba(9,11,24,0.12) 72%, rgba(9,11,24,0.08) 100%)
+  show_overlay_excerpt: false
+  teaser: /assets/images/heroes-v2/bayes-hiperparametros-r/teaser-1280x720.webp
+  teaser_mobile: /assets/images/heroes-v2/bayes-hiperparametros-r/teaser-mobile-640x360.webp
+  og_image: /assets/images/heroes-v2/bayes-hiperparametros-r/og-1200x630.webp
+  og_image_alt: "Superficie topográfica del proceso gaussiano (GauPro Matérn 3/2) sobre la tasa de aprendizaje y la profundidad de árboles en LightGBM, con la trayectoria de 30 evaluaciones de optimización bayesiana en tonos cian, violeta y rosa sobre azul marino oscuro."
+ai_disclosure:
+  level: some_ai
+  components:
+    text: assisted
+    hero: human
+distribution:
+  social: false
+  republish: []
+  skip_reason: "Candidata local: la difusión se habilita tras la revisión editorial humana y el commit canónico."
+---
+
+DRAFT BODY PENDING

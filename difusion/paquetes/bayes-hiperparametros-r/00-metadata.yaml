@@ -1,0 +1,54 @@
+ref: bayes-hiperparametros-r
+titulo_es: "Hiperparámetros con Bayes en 3 cucharadas (II): qué pasa al correr cinco afinadores en R"
+titulo_en: "Bayesian hyperparameters in 3 spoonfuls (II): what happens when you race five tuners in R"
+tipo: "bitácora técnica con resultados + análisis de datos/política pública"
+reclamo_central: "Sobre 91.578 hogares de la muestra pública del RSH de Chile en R (12.500 ajustes de LightGBM), pasar de econometría lineal a árboles impulsados mejora sustantivamente el ordenamiento (+0,031 a +0,033 tau-b), mientras que entre cinco afinadores la optimización bayesiana apunta mejor a la meseta buena (67,0 % vs 18,3 %) pero no produce un ganador consistente fuera de muestra."
+canonico_es: "https://3cucharadas.cl/mlops/bayes-hiperparametros-r/"
+canonico_en: "https://3cucharadas.cl/en/mlops/bayes-hiperparametros-r/"
+feed_r: "https://3cucharadas.cl/feed-r.xml"
+repo: "https://github.com/tatanlabra/3cucharadas/tree/main/research/bayes-hpo-r"
+fecha_preparacion: "2026-12-28"
+estado_post: "borrador_local_en_revision"
+utm_campaign: "bayes_hpo_r"
+seo_valor: "alto_en_es_medio_en_en"
+regla_sindicacion: "En español no se republica texto completo (proteger cola larga RSH/CSE/BIDAT); en inglés se preparan piezas diferenciadas con desfase sugerido de 7-10 días tras publicación canónica y canonical_url explícita."
+canales:
+  r_weekly:
+    estado: "propuesta_local"
+    archivo: "outreach-r-aggregators.md"
+    cadencia_sugerida: "D+0 tras deploy verificado HTTP 200"
+  r_bloggers:
+    estado: "propuesta_local"
+    archivo: "outreach-r-aggregators.md"
+    cadencia_sugerida: "D+0 tras verificar feed-r.xml HTTP 200 con content:encoded"
+  linkedin_carrusel:
+    estado: "propuesta_local"
+    archivo: "linkedin/out/carrusel-linkedin.pdf"
+    copy: "linkedin.md"
+    utm: "?utm_source=linkedin&utm_medium=carousel&utm_campaign=bayes_hpo_r"
+    cadencia_sugerida: "D+1"
+  social_corto:
+    estado: "propuesta_local"
+    archivo: "social-corto.md"
+    redes: [bluesky, mastodon, x]
+    cadencia_sugerida: "D+1"
+  hn:
+    estado: "propuesta_local"
+    archivo: "hn.txt"
+    cadencia_sugerida: "D+2 (envío normal, no Show HN)"
+  devto:
+    estado: "propuesta_local"
+    archivo: "devto.md"
+    cadencia_sugerida: "D+7 a D+10 (desfase SEO)"
+  medium:
+    estado: "propuesta_local"
+    archivo: "medium.md"
+    cadencia_sugerida: "D+10 (desfase SEO)"
+  reddit:
+    estado: "bloqueado_pendiente_reglas"
+    archivo: "reddit-pendiente-reglas.md"
+    nota: "No se redacta ni abre formulario hasta que el usuario pegue las reglas vigentes desde old.reddit.com/r/<sub>/about/rules."
+  podcast_notebooklm:
+    estado: "propuesta_local"
+    archivo: "podcast/README.md"
+    nota: "Generación manual en notebook.google.com; sin API."

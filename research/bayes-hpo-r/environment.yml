@@ -1,0 +1,44 @@
+# Entorno del post "Bayesian HPO in R on Chile's Social Registry (RSH)".
+# Crear: conda env create -p /opt/entornos/bayes-hpo-r -f environment.yml
+name: bayes-hpo-r
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - r-base=4.5
+  # datos
+  - r-data.table
+  - r-arrow
+  - r-digest
+  - r-pcapp
+  # modelado y tuning (tidymodels principal; mlr3mbo como contraste de surrogate)
+  - r-tidymodels
+  - r-finetune
+  - r-gpfit
+  - r-xgboost
+  - r-lightgbm
+  - r-bonsai
+  - r-glmnet
+  - r-ordinalnet
+  - r-mlr3
+  - r-mlr3learners
+  - r-mlr3tuning
+  - r-mlr3mbo
+  - r-dicekriging
+  - r-rgenoud
+  - r-ranger
+  - r-future
+  - r-future.apply
+  # visualización estática y animada HD
+  - r-ggplot2
+  - r-patchwork
+  - r-gganimate
+  - r-gifski
+  - r-av
+  - r-ragg
+  - r-systemfonts
+  - r-scales
+  - ffmpeg
+  # reproducibilidad
+  - r-sessioninfo
+  - r-jsonlite
