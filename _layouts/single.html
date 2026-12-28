@@ -67,6 +67,8 @@ layout: default
               </nav>
             </details>
           </aside>
+          {%- comment -%} Cerrado antes del primer pintado: esperar a site-nav.js (defer) movía el artículo al cargar en móvil. Misma consulta que DESKTOP. {%- endcomment -%}
+          <script>if (!window.matchMedia("(min-width: 64em)").matches) document.currentScript.previousElementSibling.querySelector(".toc__details").open = false;</script>
         {% endif %}
         {% include capsula-audio.html %}
         {{ content }}
