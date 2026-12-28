@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "pdf": "difusion/paquetes/multiagente-penta-agent-autopoiesis-parte-v/linkedin/out/carrusel-linkedin.pdf",
+  "dom": {
+    "passed": true,
+    "errors": [],
+    "fonts": [
+      {
+        "family": "Fira",
+        "status": "loaded"
+      },
+      {
+        "family": "Fira",
+        "status": "loaded"
+      },
+      {
+        "family": "Fira",
+        "status": "loaded"
+      },
+      {
+        "family": "Fira",
+        "status": "loaded"
+      },
+      {
+        "family": "Fira",
+        "status": "loaded"
+      }
+    ],
+    "pages": 5
+  },
+  "pdf_report": {
+    "passed": true,
+    "errors": [],
+    "pages": 5,
+    "fonts_count": 5,
+    "fonts": [
+      "AAAAAA+FiraSans-Bold                 CID TrueType      Identity-H       yes yes yes      6  0",
+      "BAAAAA+FiraSans-ExtraBold            CID TrueType      Identity-H       yes yes yes     11  0",
+      "CAAAAA+FiraSans-Regular              CID TrueType      Identity-H       yes yes yes     16  0",
+      "DAAAAA+FiraSans-Medium               CID TrueType      Identity-H       yes yes yes     21  0",
+      "EAAAAA+FiraSans-SemiBold             CID TrueType      Identity-H       yes yes yes     31  0"
+    ],
+    "links": [
+      "https://3cucharadas.cl/ia/productividad/desarrollo/multiagente-penta-agent-autopoiesis-parte-v/?utm_source=linkedin&utm_medium=carousel&utm_campaign=autopoiesis_parte_v"
+    ],
+    "pdf_sha256": "eb9613c052ead35f4dacbc903bebb69ff00d8b2a820eeefffda46317915cd365",
+    "pdf_bytes": 156581,
+    "tagged": true
+  },
+  "slides_png": [
+    "difusion/paquetes/multiagente-penta-agent-autopoiesis-parte-v/linkedin/out/slides/slide-1.png",
+    "difusion/paquetes/multiagente-penta-agent-autopoiesis-parte-v/linkedin/out/slides/slide-2.png",
+    "difusion/paquetes/multiagente-penta-agent-autopoiesis-parte-v/linkedin/out/slides/slide-3.png",
+    "difusion/paquetes/multiagente-penta-agent-autopoiesis-parte-v/linkedin/out/slides/slide-4.png",
+    "difusion/paquetes/multiagente-penta-agent-autopoiesis-parte-v/linkedin/out/slides/slide-5.png"
+  ]
+}

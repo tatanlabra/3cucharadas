@@ -98,10 +98,13 @@ module DiffusionCoherence
   def self.numbers(text, lang = nil)
     # TeX decimal braces are punctuation, not distinct numeric tokens.
     text = text.gsub(/\{([.,])\}/, '\\1').gsub(%r{https?://[^\s<>]+}, "")
-    # Two-component software/protocol versions (RSS 2.0, QGIS 4.4) and Creative
-    # Commons license slugs (cc-by-nc-2.5, cc-by-4.0) are identifiers, not
-    # Spanish decimals. Normalize them to the literal-version branch.
-    text = text.gsub(/\b(?:RSS|QGIS|Python)\s+(\d+)\.(\d+)\b/i, '\\1.\\2.0')
+    # Two-component software/protocol versions (RSS 2.0, QGIS 4.4, Python 3.11),
+    # release tags (v3.2), and Creative Commons license slugs (cc-by-nc-2.5,
+    # cc-by-4.0) are identifiers, not Spanish decimals. Normalize them to the
+    # literal-version branch, without capturing measurements followed by units
+    # such as "Python 9.11 s".
+    text = text.gsub(/\b(?:RSS|QGIS|Python)\s+(\d+)\.(\d+)\b(?!\s*(?:ms|s|%|×|x|segundos?|seconds?)\b)/i, '\\1.\\2.0')
+    text = text.gsub(/\bv(\d+)\.(\d+)\b/i, 'v-tag-\\1.\\2.0')
     text = text.gsub(/\bcc-(?:by|zero)(?:-[a-z]+)*-(\d+)\.(\d+)\b/i, 'cc-license-\\1.\\2.0')
     # Quoted Spanish Chilean statutory titles inside English posts (e.g.,
     # "Ley N.º 21.805") use dot thousands separators, not English decimals.

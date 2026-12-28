@@ -1,0 +1,10 @@
+# QA del paquete de difusión — Parte V (actualizado 2026-12-28)
+
+- [x] Ningún canal publicado ni programado (estado: `propuesta_local_pendiente_publicacion_canonica`).
+- [x] Carrusel PDF editorial 4:5 de 5 láminas generado (`linkedin/out/carrusel-linkedin.pdf`, `passed: true`, 5 pesos `FiraSans` embebidos, enlace UTM clickeable, 24 citas verificadas contra borrador ES, inspección visual 5/5 registrada en `linkedin/out/visual-review.json`).
+- [x] `linkedin.md` en español de Chile consistente (`una caché`, primera persona + tuteo sobrio), adjuntando el carrusel PDF 4:5 y con enlaces directos en el cuerpo (sin «truco del primer comentario»).
+- [x] Regla de no duplicación cumplida: `medium.md` (narrativo), `devto.md` (operativo con comandos `v3.2`) y `01-en-source.md` (fuente estructurada) son textos distintos; `hn.txt` incluye 3 objeciones técnicas preparadas; creado `twir.md` para *This Week in Rust*.
+- [x] Paridad de cifras entre ES, EN, figuras SVG pulidas, carrusel PDF y todas las piezas externas (`Capa 1`: `90,3 [88,7–91,9] → 67,4 [64,2–70,5] ms`, filas `26,4 → 2,4 ms` = `11×`, revalidación `stat` sin TTL fijo entre consultas; `gold v5`: `0` fallos, abstención `15/15` Wilson `[0,80–1,00]`; `Capa 3 Rust`: `3,12× [2,64–3,78]` frío → `1,92× [1,78–2,24]` reposo caliente `rollback_candidate`, prueba exacta de signos bilateral `p = 0,00195` bajo H0; DuckDB en memoria: `183.157` filas en `3,3–3,8 s`, `0` archivos `.duckdb`, hook `p95 en reposo < 100 ms`; auditoría triple: `68` P0/P1 cerrados en código + `9` P0 de diseño; companion público `tatanlabra/penta-agent` `v3.2`).
+- [x] Sin mencionar literalmente "ELI5" ni incluir secretos/rutas privadas (validado con `scan_secret_literals.py`).
+- [ ] Pendiente (Compuerta B): verificar columna fija del agente paralelo en `4004`, mover borradores a `_posts/`, deploy en `3cucharadas.cl` y verificación de URL pública antes de activar cualquier publicación externa.
+- [ ] Pendiente (Reddit): leer y pegar reglas vigentes de `https://old.reddit.com/r/LocalLLaMA/about/rules` en sesión humana antes de abrir `reddit_prefill_urls.py`.

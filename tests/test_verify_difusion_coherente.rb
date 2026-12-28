@@ -402,4 +402,17 @@ class VerifyDiffusionCoherenceTest < Minitest::Test
     assert_includes out, '21999'
   end
 
+  def test_python_durations_and_v_release_tags_keep_parity
+    post('es', 'En perfil v3.2 con Python 3.11+, Python 9,11 s baja a 4,24 s.')
+    post('en', 'In profile v3.2 with Python 3.11+, Python 9.11 s drops to 4.24 s.')
+    copy('social.json', JSON.generate(es: 'Perfil v3.2: Python 9,11 s → 4,24 s.', en: 'Profile v3.2: Python 9.11 s -> 4.24 s.'))
+    out, status = gate('fixture')
+    assert status.success?, out
+
+    copy('social.json', JSON.generate(es: 'Perfil v3.3: Python 9,11 s.', en: 'Profile v3.3: Python 9.11 s.'))
+    out, status = gate('fixture')
+    refute status.success?, out
+    assert_includes out, 'literal:3.3.0'
+  end
+
 end

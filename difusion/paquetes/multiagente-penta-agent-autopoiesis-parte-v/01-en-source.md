@@ -1,0 +1,17 @@
+# English Canonical Summary Source — Part V (Autopoiesis under Quotas & 95% CI Monitoring)
+
+- **Canonical EN target:** https://3cucharadas.cl/en/ia/productividad/desarrollo/multiagente-penta-agent-autopoiesis-parte-v/
+- **Public companion (`v3.2`):** https://github.com/tatanlabra/penta-agent (`examples/demo_parte_v.py` `< 10 s`, `examples/reproduce_part_v_stats.py` `11/11` checks, no Qdrant or API keys required)
+- **Core thesis:** Operational autopoiesis in coding agents is not a one-time feature; it is continuous drift forced by finite cross-provider quotas (Anthropic, OpenAI, Google) and kept honest by permanent longitudinal measurement with 95% confidence intervals where every migration stays reversible.
+- **Verified key numbers (2026-12-27 / 2026-12-28):**
+  - **Harness2 autopsy:** 483 identical candidate patches generated in a row, 0 applied (Goodhart theater).
+  - **Layer 1 zero-quota cache (`stat`-revalidated across 573 monitored files, eliminating fixed 1s TTL between queries):** idle A/B (`load_avg 1.40–1.59`, `n=156` calls across `52` queries, query-clustered 95% CI): steady wall `90.3 [88.7–91.9] ms` → `67.4 [64.2–70.5] ms` (-25%), median `69.5 [68.6–71.0]` → `50.0 [46.8–54.4] ms`, RAG row load `26.4 [26.2–26.8]` → `2.4 [2.3–2.5] ms` (`11.0x`). Saturated-host control (`load 12`): `4,738 ms` uncached vs. `5.56 ms` cached.
+  - **Gold v5 quality (`n=47`: 32 positive, 15 negative, 0 failed):** `Recall@5 = 0.97 [0.93–1.00]`, `nDCG@5 = 0.88 [0.81–0.95]`, `MRR = 0.87 [0.79–0.95]`, `Precision@5 = 0.25 [0.20–0.31]`, negative abstention `15/15 = 1.00` with 95% Wilson CI `[0.80–1.00]`.
+  - **Layer 3 Rust migration under ongoing watch (`layer3-fastscan`, 7.64 GB across 3,702 sessions, `n=10`, 10/10 exact parity, 10/10 Rust wins, two-sided exact sign test `p = 0.00195` under H0):**
+    - Run 1 (cold disk cache, moderate load): `3.12x [2.64–3.78]` (`12.75 s → 3.71 s`).
+    - Run 2 (medium load `5.1`, warm cache): `2.01x [1.77–2.27]` (`9.11 s → 4.24 s`).
+    - Run 3 (true idle `1.40–1.59`, warm page cache): `1.92x [1.78–2.24]` (`5.97 [5.01–6.55] s → 2.79 [2.59–3.33] s`, paired median saving `2.91 [2.36–3.48] s`) — automatically flagged `rollback_candidate` (< 2.0x) by `autopoiesis_longitudinal.py` (one-flag revert `PENTA_LAYER3_RUST_BIN=off`).
+    - Run 4 (saturated host `load 12`): `1.88x [1.62–2.15]` (`~11.0 s → 5.86 s`).
+  - **In-memory DuckDB telemetry (zero persistent `.duckdb` files):** `query_telemetry.py` + `specs/telemetry-views.sql` load `183,157` rows across 8 canonical JSONL/`.gz` sources in `3.3–3.8 s` with locked `enable_external_access=false`, plus fail-closed `PostToolUse` capture (`record_tool_telemetry.py`, idle p95 `< 100 ms`) into isolated `0600` `tool-telemetry.jsonl` (`40` live Agy events captured; Codex synced awaiting one-time `/hooks` approval, isolated MCP bridge pending).
+  - **Three-family sequential hostile audit:** 68 real P0/P1 code bugs closed (53 OpenAI Codex across 17 code rounds, 9 Anthropic Claude across 6 rounds, 6 Google Gemini Carbon in 1 round), plus 9 pre-code P0 design flaws caught before implementing telemetry; final unanimous `VERDICT: APPROVE` from OpenAI and Anthropic.
+  - **Explicit limits:** multi-month longitudinal series not yet accumulated; S14 30-day maturity gate runs until January 4, 2027; Codex `/hooks` approval and isolated MCP bridge pending; Loop 2 needs broader skill coverage beyond `wallpaper-imagegen`.

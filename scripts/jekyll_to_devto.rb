@@ -84,7 +84,31 @@ module JekyllToDevto
     "/assets/images/fronteras-chile/sivust19-uv-border-cases-en.svg" =>
       "/assets/images/fronteras-chile/sivust19-uv-border-cases-en-devto-1280x860.webp",
     "/assets/images/fronteras-chile/sivust19-uv-border-cases-en-dark.svg" =>
-      "/assets/images/fronteras-chile/sivust19-uv-border-cases-en-dark-devto-1280x860.webp"
+      "/assets/images/fronteras-chile/sivust19-uv-border-cases-en-dark-devto-1280x860.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig1-capa1-latencia-pareto-en-dark.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig1-capa1-latencia-pareto-en-dark-devto-1400x732.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig1-capa1-latencia-pareto-en-light.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig1-capa1-latencia-pareto-en-light-devto-1400x732.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig2-capa3-rust-y-tridente-en-dark.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig2-capa3-rust-y-tridente-en-dark-devto-1400x729.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig2-capa3-rust-y-tridente-en-light.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig2-capa3-rust-y-tridente-en-light-devto-1400x729.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig3-arquitectura-2capas-2lazos-en-dark.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig3-arquitectura-2capas-2lazos-en-dark-devto-1400x925.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig3-arquitectura-2capas-2lazos-en-light.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig3-arquitectura-2capas-2lazos-en-light-devto-1400x925.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig3-arquitectura-2capas-2lazos-en-mobile-dark.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig3-arquitectura-2capas-2lazos-en-mobile-dark-devto-760x1108.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig3-arquitectura-2capas-2lazos-en-mobile-light.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig3-arquitectura-2capas-2lazos-en-mobile-light-devto-760x1108.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig4-mapa-conceptual-memoria-en-dark.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig4-mapa-conceptual-memoria-en-dark-devto-1400x1077.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig4-mapa-conceptual-memoria-en-light.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig4-mapa-conceptual-memoria-en-light-devto-1400x1077.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig4-mapa-conceptual-memoria-en-mobile-dark.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig4-mapa-conceptual-memoria-en-mobile-dark-devto-760x1504.webp",
+    "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig4-mapa-conceptual-memoria-en-mobile-light.svg" =>
+      "/assets/images/multiagente-penta-agent-autopoiesis-parte-v/fig4-mapa-conceptual-memoria-en-mobile-light-devto-760x1504.webp"
   }.freeze
 
   # Tags documentados por Forem y tags de bloque que DEV.to ya admite. La lista

@@ -1,0 +1,20 @@
+{
+  "reviewed_at": "2026-12-28T20:17:00Z",
+  "reviewer": "Antigravity (inspección visual directa PNG 960 px, 5/5 láminas, post-auditoría Codex R2)",
+  "pdf_path": "difusion/paquetes/multiagente-penta-agent-autopoiesis-parte-v/linkedin/out/carrusel-linkedin.pdf",
+  "pdf_sha256": "eb9613c052ead35f4dacbc903bebb69ff00d8b2a820eeefffda46317915cd365",
+  "passed": true,
+  "defects_found_and_fixed_prior_to_approval": [
+    "Lámina 01 (ronda 1): corregido «portó» → «reimplemento» para consistencia en primera persona singular.",
+    "Lámina 03 (ronda 1): eliminada colisión entre «Alerta revisión (2,0×)» y «Meta adopción (3,0×)» mediante text-anchor end/start con desplazamiento de 8 px.",
+    "Lámina 03 (ronda 1): corregido recorte derecho en nota inferior SVG («bajo H0») y ajustado tamaño tipográfico de «rollback_candidate» a 26 px.",
+    "Láminas 02, 04 y 05 (ronda 2 tras auditoría Codex): precisado «Sin TTL fijo» (metadatos stat mtime/tamaño/inodo), «p95 en reposo < 100 ms», clasificación uniforme P0/P1, dependencia opcional duckdb y rutas 100 % relativas en build_editorial_carousel.py y verify-report.json."
+  ],
+  "slides": [
+    {"page": 1, "status": "ok", "notes": "Portada editorial clara, autopsia Harness2 (483/0), 4 reglas sistémicas y 3 KPIs sin solapes ni cortes."},
+    {"page": 2, "status": "ok", "notes": "Gráfico vectorial Capa 1 con barras IC 95 %, línea Meta 100 ms limpia, tarjeta Sin TTL fijo y Wilson 15/15 [0,80–1,00]."},
+    {"page": 3, "status": "ok", "notes": "Placa oscura #0D121B, 4 regímenes Rust con etiquetas 2,0x y 3,0x separadas, nota inferior completa y tarjeta rollback_candidate legible."},
+    {"page": 4, "status": "ok", "notes": "Contraste DuckDB refutado vs. en memoria sellado (p95 en reposo < 100 ms) y gráfico horizontal P0/P1 de tres familias."},
+    {"page": 5, "status": "ok", "notes": "Comandos v3.2 con nota duckdb opcional, franja de privacidad, comprobado vs. abierto, regla de salida atrás y botón UTM clickeable 3cucharadas.cl."}
+  ]
+}

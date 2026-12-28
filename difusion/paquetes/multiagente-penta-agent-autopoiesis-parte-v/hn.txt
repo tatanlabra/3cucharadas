@@ -1,0 +1,31 @@
+# Hacker News — Propuesta local (envío normal, NO Show HN)
+
+## Títulos propuestos (sin hype)
+1. Autopoiesis under finite quotas: why my own 95% CI monitor flagged a Rust migration for rollback
+2. Why I added 95% CI longitudinal monitoring to local coding agents—and watched it flag my own Rust rewrite
+
+## URL objetivo (solo publicar tras deploy canónico)
+https://3cucharadas.cl/en/ia/productividad/desarrollo/multiagente-penta-agent-autopoiesis-parte-v/
+
+## Comentario del autor (para publicar inmediatamente tras enviar el enlace)
+Author here. A few months ago I wrote about a self-improving local coding-agent loop. Before building further on top of it, I froze my logs and found my earlier deterministic lab (Harness2) had emitted 483 identical patches and applied zero—textbook Goodhart's law.
+
+Instead of treating the rebuild as a finished milestone, I reframed it around three empirical constraints:
+1. Finite quotas across providers (Anthropic, OpenAI, Google) are the actual selection pressure pushing you toward zero-token local tools and cross-provider rotation.
+2. Every local alternative gets error bars: a `stat`-revalidated Python cache over curated memory closed a 1-second TTL secret-leak blind window caught by Claude and cut idle row loading 11x (`26.4 -> 2.4 ms`, query-clustered 95% CI across 156 calls / 52 queries) with zero `gold v5` regressions (15/15 abstentions reported with a 95% Wilson CI of `[0.80, 1.00]`).
+3. Migrations stay on trial over time: a zero-dependency Rust scanner (`layer3-fastscan`) over 7.64 GB of transcripts (`10/10` exact parity, `10/10` Rust wins, two-sided exact sign test `p = 0.00195` under H0) hit `3.12x [2.64, 3.78]` on a cold disk cache, then dropped to `1.92x [1.78, 2.24]` at idle on a warm OS page cache—and my own longitudinal monitor (`migrations-watch.json`) automatically flagged it as `rollback_candidate` (< 2.0x).
+
+I also published a sanitized public companion (`v3.2`, https://github.com/tatanlabra/penta-agent) with the runnable modules, an anonymized 95% CI verifier (`python3 examples/reproduce_part_v_stats.py`), and a `< 10 s` synthetic demo (`python3 examples/demo_parte_v.py`, no Qdrant or API keys needed).
+
+Happy to discuss the cluster-bootstrap design, why we rejected a materialized `.duckdb` file in favor of sandboxed in-memory DuckDB over canonical JSONL/`.gz` (`183,157` rows in `3.3–3.8 s`), the three-family sequential audit (`68` P0/P1 code bugs closed + `9` design P0s), or where people draw the line between Python and Rust in local agent harnesses.
+
+---
+
+## Notas privadas del autor (NO publicar — respuestas preparadas a 3 objeciones probables)
+
+1. **«¿Por qué llamarlo autopoiesis si son scripts con cron y bootstrap?»**
+   - Respuesta honesta: no reclamo autopoiesis biológica literal. Uso tres distinciones concretas de Maturana/Varela (clausura operacional = no incrustar frameworks caja negra; acoplamiento estructural = responder a cuotas/carga/errores reales; deriva natural = ninguna migración es final) más Ashby y Luhmann (observación de segundo orden con 3 familias) como criterios falsables de diseño. Si mañana vigilar las reglas cuesta más que el ahorro, se podan.
+2. **«10 consultas pareadas es una muestra chica para decidir si revertir Rust.»**
+   - Totalmente de acuerdo, y por eso el monitor NO revirtió automáticamente: `1.92x` cruzó el piso de `2.0x`, pero su IC 95 % `[1.78, 2.24]` todavía contiene `2.0x`. `rollback_candidate` dispara revisión quincenal acumulada en `longitudinal-benchmarks.jsonl` antes de apagar el binario con `PENTA_LAYER3_RUST_BIN=off`.
+3. **«68 bugs encontrados por LLMs parece inflado o de baja calidad inicial.»**
+   - Es el conteo exacto de hallazgos reproducidos en 17 rondas de Codex, 6 de Claude y 1 de Gemini Carbon al construir 3 subsistemas nuevos con requisitos estrictos de seguridad *fail-closed*, concurrencia de rotación (`LOCK_SH`), sandboxing DuckDB y estadística bootstrap. Muchos eran casos borde reales (carrera listado/candado, ventana TTL de 1 s, colapso de 2.414 eventos en el mismo segundo) que las pruebas unitarias iniciales no cubrían; reportarlos con transparencia importa más que fingir código impecable al primer intento.

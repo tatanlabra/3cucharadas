@@ -1,0 +1,152 @@
+direction: down
+
+style: {
+  fill: "#faf7f0"
+  stroke: transparent
+}
+
+entrada: "PRESIÓN DE CUOTAS Y TRABAJO REAL · Claude Code + Codex CLI + Gemini/Antigravity\nVentanas finitas de 5 h y 7 d (quota_status.sh) fuerzan alternativas 0-cuota y rotación entre proveedores" {
+  style: {
+    fill: "#efe9dc"
+    stroke: "#b8c0cc"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#1b2a3d"
+  }
+}
+
+memoria: "ALTERNATIVAS DE MEMORIA BAJO PRUEBA · SIN BASES NUEVAS, 1 SOLO SERVIDOR MCP" {
+  grid-columns: 2
+  grid-gap: 24
+  style: {
+    fill: "#f4efe4"
+    stroke: "#d8d0c2"
+    stroke-width: 1
+    border-radius: 12
+    font-size: 13
+    font-color: "#526176"
+  }
+
+  capa1: "Capa 1 · Memoria curada 0-cuota (Python)\nJSONL + Qdrant + caché con revalidación stat\nCaducidad bitemporal · bloques <= 2 KB\nEvaluada con IC 95 % (clúster) y gold v5" {
+    style: {
+      fill: "#e8f4f7"
+      stroke: "#176b7b"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#0f3f4a"
+    }
+  }
+
+  capa3: "Capa 3 · Evidencia literal (migración vigilada)\nEscáner Rust (layer3-fastscan) sobre 7,64 GB\nRedacción integral fallo cerrado en Python\nParidad 10/10 · fallback inmediato a Python" {
+    style: {
+      fill: "#f1eefb"
+      stroke: "#6755c4"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#33266d"
+    }
+  }
+}
+
+lazos: "LAZOS EVOLUTIVOS DE AUTOPOIESIS · PROMOCIÓN GRADUADA POR EVIDENCIA Y CUOTA" {
+  grid-columns: 2
+  grid-gap: 24
+  style: {
+    fill: "#f4efe4"
+    stroke: "#d8d0c2"
+    stroke-width: 1
+    border-radius: 12
+    font-size: 13
+    font-color: "#526176"
+  }
+
+  lazo1: "Lazo 1 · Memoria (S14 · lun/mié/vie <= 10)\nPanel ciego de 2 pasadas sobre extractos saneados\nCarril B reversible (ventana 30 d) / Carril C humano" {
+    style: {
+      fill: "#eaf5ef"
+      stroke: "#24714f"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#163d2c"
+    }
+  }
+
+  lazo2: "Lazo 2 · Habilidades (CSI v2 + ATIF-v1.7)\nPrueba falsable ROJO -> VERDE en copia aislada\nSolo con cuota sana (< 60 %) · Carril B/C y rollback" {
+    style: {
+      fill: "#fdf4e3"
+      stroke: "#9a5e00"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#5c3d00"
+    }
+  }
+}
+
+vigilancia: "MEDICIÓN PERMANENTE Y REVISIÓN EN EL TIEMPO · CONTRA LA AUTOPOIESIS DE PAPEL" {
+  grid-columns: 2
+  grid-gap: 24
+  style: {
+    fill: "#f4efe4"
+    stroke: "#d8d0c2"
+    stroke-width: 1
+    border-radius: 12
+    font-size: 13
+    font-color: "#526176"
+  }
+
+  longitudinal: "Vigilancia longitudinal (migrations-watch.json)\nSerie append-only con IC 95 % y carga del host\nRevisión cada 7–14 d: sano / investigar / revertir" {
+    style: {
+      fill: "#fffdf8"
+      stroke: "#26354c"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#1b2a3d"
+    }
+  }
+
+  resguardo: "Resguardo operacional y auditoría cruzada\nTablero sin amnesia (recibos persistidos)\nAuditoría entre 3 familias de IA antes de promover" {
+    style: {
+      fill: "#faedf0"
+      stroke: "#a83b55"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#571a29"
+    }
+  }
+}
+
+entrada -> memoria: "Escasez de cuota impulsa alternativas locales" {
+  style: {
+    stroke: "#526176"
+    stroke-width: 2
+    font-size: 13
+    font-color: "#526176"
+  }
+}
+
+memoria -> lazos: "Propuestas, fricción y evidencia literal" {
+  style: {
+    stroke: "#24714f"
+    stroke-width: 2
+    font-size: 13
+    font-color: "#24714f"
+  }
+}
+
+lazos -> vigilancia: "Recibos, pruebas y métricas con IC 95 %" {
+  style: {
+    stroke: "#9a5e00"
+    stroke-width: 2
+    font-size: 13
+    font-color: "#9a5e00"
+  }
+}
+
+vigilancia -> entrada: "Mantener, recalibrar o revertir en ciclos reales" {
+  style: {
+    stroke: "#a83b55"
+    stroke-width: 2
+    stroke-dash: 4
+    font-size: 13
+    font-color: "#a83b55"
+  }
+}

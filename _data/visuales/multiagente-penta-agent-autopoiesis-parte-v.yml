@@ -1,0 +1,104 @@
+slug: multiagente-penta-agent-autopoiesis-parte-v
+ref: multiagente-penta-agent-autopoiesis-parte-v
+piezas:
+- id: editorial-v2-hero
+  rol: hero
+  archivo: assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-v/hero-1600x900.webp
+  estado: publicable
+  origen: ia-integrada
+  ancho: 1600
+  alto: 900
+  bytes: 114942
+  sha256: 5be0ca76581cb3bea32999336e80d3e9134552ad50c24ef71705990db9b2924c
+  alt: &id001
+    es: Tres prismas ópticos dispuestos en triángulo que inspeccionan dos anillos concéntricos de memoria —cian
+      interior y violeta exterior— mientras un haz verde cruza una compuerta calibrada y una chispa defectuosa magenta
+      es desviada antes de cerrar el circuito.
+    en: Three optical prisms arranged in a triangle inspecting two concentric glass memory rings—cyan inside and
+      violet outside—as a green beam clears a calibrated gate while a defective magenta spark is deflected before
+      closing the loop.
+  provenance:
+    status: generated_this_revision
+    source_sha256: 70d4379e1d37977775c0ec1f1a1b1e4e3e9dfe6b70558435f5a98d871aa9cc95
+    note: &id002
+      es: Ilustración conceptual; no representa la arquitectura técnica ni resultados experimentales medidos.
+      en: Conceptual illustration; it does not represent the technical architecture or measured experimental results.
+    encoding: WebP quality=88; Lanczos; deterministic derivative
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
+- id: editorial-v2-hero-mobile
+  rol: hero
+  archivo: assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-v/hero-mobile-800x450.webp
+  estado: publicable
+  origen: ia-integrada
+  ancho: 800
+  alto: 450
+  bytes: 40100
+  sha256: 22086267915623b4c58d27c2a6c16acf1b84b90592fc3753097af3f0fb57ddaf
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: 70d4379e1d37977775c0ec1f1a1b1e4e3e9dfe6b70558435f5a98d871aa9cc95
+    note: *id002
+    encoding: WebP quality=88; Lanczos; deterministic derivative
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
+- id: editorial-v2-teaser
+  rol: teaser
+  archivo: assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-v/teaser-1280x720.webp
+  estado: publicable
+  origen: ia-integrada
+  ancho: 1280
+  alto: 720
+  bytes: 93070
+  sha256: b90798797daf949aa29eaf2827a9e9d4df6170d6bb0f3e0c5979435dd1e20495
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: 70d4379e1d37977775c0ec1f1a1b1e4e3e9dfe6b70558435f5a98d871aa9cc95
+    note: *id002
+    encoding: WebP quality=88; Lanczos; deterministic derivative
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
+- id: editorial-v2-teaser-mobile
+  rol: teaser
+  archivo: assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-v/teaser-mobile-640x360.webp
+  estado: publicable
+  origen: ia-integrada
+  ancho: 640
+  alto: 360
+  bytes: 31162
+  sha256: ace0401eb45e95f5fe1d06d539c8ddaddf5a8522433abe0ae320ae819b2c4eda
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: 70d4379e1d37977775c0ec1f1a1b1e4e3e9dfe6b70558435f5a98d871aa9cc95
+    note: *id002
+    encoding: WebP quality=88; Lanczos; deterministic derivative
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
+- id: editorial-v2-og
+  rol: og
+  archivo: assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-v/og-1200x630.webp
+  estado: publicable
+  origen: ia-integrada
+  ancho: 1200
+  alto: 630
+  bytes: 83662
+  sha256: 8b40ac2ea2cbdd3b9bcae761e8a1a6e642b79c644fc1c2c2fd3ede7b7c55dccf
+  alt: *id001
+  provenance:
+    status: generated_this_revision
+    source_sha256: 70d4379e1d37977775c0ec1f1a1b1e4e3e9dfe6b70558435f5a98d871aa9cc95
+    note: *id002
+    encoding: WebP quality=88; Lanczos; deterministic derivative
+    tool: ImageGen de OpenAI mediante Codex
+    provider: OpenAI
+    interface: Codex
+drafts:
+- _drafts/2026-12-27-multiagente-penta-agent-autopoiesis-parte-v.md
+- _drafts/2026-12-27-multiagente-penta-agent-autopoiesis-parte-v-en.md

@@ -1,0 +1,165 @@
+direction: down
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 16
+  }
+}
+
+style: {
+  fill: "#faf7f0"
+}
+
+principios: "MARCO · Maturana & Varela · Luhmann · Ashby" {
+  style: {
+    fill: "#efe9dc"
+    stroke: "#b8c0cc"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#526176"
+    font-size: 12
+    bold: true
+  }
+  clausura: "Clausura operacional + cuotas + variedad\n[PENTA PROPIO] nativo · [PAPER] cita · [OSS] portado" {
+    style: {
+      fill: "#fffdf8"
+      stroke: "#26354c"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#1b2a3d"
+      font-size: 14
+      bold: true
+    }
+  }
+}
+
+capa1: "CAPA 1 · MEMORIA CURADA" {
+  grid-columns: 1
+  grid-gap: 10
+  style: {
+    fill: "#f4efe4"
+    stroke: "#d8d0c2"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#526176"
+    font-size: 12
+    bold: true
+  }
+
+  mem0: "[PAPER · Mem0 2025] Destilación atómica\nAGENTS.md §11 · sin caja negra\nFlujo: continuidad sin inflar contexto" {
+    style: {
+      fill: "#e8f4f7"
+      stroke: "#176b7b"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#0f3f4a"
+      font-size: 13
+      bold: true
+    }
+  }
+
+  graphiti: "[PAPER · Graphiti 2025] Memoria bitemporal\nEventos superseded · peso 0,35×\nFlujo: historial sin tapar lo vigente" {
+    style: {
+      fill: "#e8f4f7"
+      stroke: "#176b7b"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#0f3f4a"
+      font-size: 13
+      bold: true
+    }
+  }
+
+  letta: "[PAPER · MemGPT 2023] Fichas <= 2 KB\nHash + escáner fallo cerrado\nFlujo: arranque rápido con mínima cuota" {
+    style: {
+      fill: "#eaf5ef"
+      stroke: "#24714f"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#163d2c"
+      font-size: 13
+      bold: true
+    }
+  }
+
+  penta_cache: "[PENTA PROPIO] Caché stat + gold v5\n573 fuentes · 0 ms ciegos · IC 95 %\nFlujo: 11× más rápido y sin fugas" {
+    style: {
+      fill: "#eaf5ef"
+      stroke: "#24714f"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#163d2c"
+      font-size: 13
+      bold: true
+    }
+  }
+}
+
+capa3_analitica: "CAPA 3 · LITERAL Y SQL" {
+  grid-columns: 1
+  grid-gap: 10
+  style: {
+    fill: "#f4efe4"
+    stroke: "#d8d0c2"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#526176"
+    font-size: 12
+    bold: true
+  }
+
+  funes: "[OSS · funes 2026] Evidencia literal\nSin base64 · cursor · SimHash\nFlujo: error exacto sin exponer claves" {
+    style: {
+      fill: "#f1eefb"
+      stroke: "#6755c4"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#33266d"
+      font-size: 13
+      bold: true
+    }
+  }
+
+  penta_duckdb: "[PENTA PROPIO] DuckDB en memoria + IC 95 %\nquery_telemetry.py (0 .duckdb) + watch\nFlujo: 183k+ filas en 3,3 s y rollback" {
+    style: {
+      fill: "#fdf4e3"
+      stroke: "#9a5e00"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#5c3d00"
+      font-size: 13
+      bold: true
+    }
+  }
+}
+
+cierre: "OBSERVACIÓN DE SEGUNDO ORDEN" {
+  style: {
+    fill: "#faedf0"
+    stroke: "#a83b55"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#571a29"
+    font-size: 12
+    bold: true
+  }
+  auditoria: "[PENTA PROPIO] 3 familias + Carriles B/C\nRevisión cruzada y reversión en 1 paso" {
+    style: {
+      fill: "#fffdf8"
+      stroke: "#a83b55"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#571a29"
+      font-size: 13
+      bold: true
+    }
+  }
+}
+
+principios -> capa1
+capa1 -> capa3_analitica
+capa3_analitica -> cierre
+cierre -> principios: "Mantener o revertir" {
+  style: { stroke: "#a83b55"; stroke-width: 2; stroke-dash: 5; font-color: "#571a29"; font-size: 11 }
+}

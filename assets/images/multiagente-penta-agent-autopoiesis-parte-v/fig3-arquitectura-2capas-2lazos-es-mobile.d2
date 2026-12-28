@@ -1,0 +1,62 @@
+direction: down
+
+style: {
+  fill: "#faf7f0"
+  stroke: transparent
+}
+
+entrada: "PRESIÓN DE CUOTAS Y TRABAJO REAL\nVentanas de 5 h y 7 d · rotación entre 3 proveedores" {
+  style: {
+    fill: "#efe9dc"
+    stroke: "#b8c0cc"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#1b2a3d"
+  }
+}
+
+capa1: "CAPA 1 · MEMORIA CURADA 0-CUOTA\nJSONL + Qdrant + caché con revalidación stat\nBitemporal · bloques <= 2 KB · IC 95%" {
+  style: {
+    fill: "#e8f4f7"
+    stroke: "#176b7b"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f3f4a"
+  }
+}
+
+capa3: "CAPA 3 · EVIDENCIA LITERAL (VIGILADA)\nEscáner Rust sobre 7,64 GB · paridad 10/10\nRedacción en Python · fallback inmediato" {
+  style: {
+    fill: "#f1eefb"
+    stroke: "#6755c4"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#33266d"
+  }
+}
+
+lazos: "LAZOS EVOLUTIVOS (S14 + CSI v2)\nPanel 2 pasadas + ATIF rojo -> verde\nSolo con cuota sana · Carril B reversible" {
+  style: {
+    fill: "#eaf5ef"
+    stroke: "#24714f"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#163d2c"
+  }
+}
+
+vigilancia: "MEDICIÓN PERMANENTE CON IC 95%\nmigrations-watch.json cada 7–14 d\nMantener, investigar o revertir" {
+  style: {
+    fill: "#faedf0"
+    stroke: "#a83b55"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#571a29"
+  }
+}
+
+entrada -> capa1: "Alternativa 0-cuota" { style: { stroke: "#176b7b"; stroke-width: 2 } }
+capa1 -> capa3: "Evidencia exacta" { style: { stroke: "#6755c4"; stroke-width: 2 } }
+capa3 -> lazos: "Propuestas y fricción" { style: { stroke: "#24714f"; stroke-width: 2 } }
+lazos -> vigilancia: "IC 95% y recibos" { style: { stroke: "#a83b55"; stroke-width: 2 } }
+vigilancia -> entrada: "Recalibrar o revertir" { style: { stroke: "#a83b55"; stroke-width: 2; stroke-dash: 4 } }

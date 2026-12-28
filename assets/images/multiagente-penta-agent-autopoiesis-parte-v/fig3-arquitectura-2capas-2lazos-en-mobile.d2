@@ -1,0 +1,62 @@
+direction: down
+
+style: {
+  fill: "#faf7f0"
+  stroke: transparent
+}
+
+entrada: "QUOTA PRESSURE AND REAL WORK\n5 h / 7 d windows · 3-provider rotation" {
+  style: {
+    fill: "#efe9dc"
+    stroke: "#b8c0cc"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#1b2a3d"
+  }
+}
+
+capa1: "LAYER 1 · ZERO-QUOTA CURATED MEMORY\nJSONL + Qdrant + stat-revalidated cache\nBi-temporal · <= 2 KB blocks · 95% CI" {
+  style: {
+    fill: "#e8f4f7"
+    stroke: "#176b7b"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#0f3f4a"
+  }
+}
+
+capa3: "LAYER 3 · VERBATIM LOGS (WATCHED)\nRust scanner over 7.64 GB · 10/10 parity\nPython redaction · instant fallback" {
+  style: {
+    fill: "#f1eefb"
+    stroke: "#6755c4"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#33266d"
+  }
+}
+
+lazos: "EVOLVING LOOPS (S14 + CSI v2)\n2-pass panel + ATIF red -> green\nHealthy quota only · reversible Lane B" {
+  style: {
+    fill: "#eaf5ef"
+    stroke: "#24714f"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#163d2c"
+  }
+}
+
+vigilancia: "PERMANENT 95% CI MEASUREMENT\nmigrations-watch.json every 7–14 d\nKeep, investigate, or roll back" {
+  style: {
+    fill: "#faedf0"
+    stroke: "#a83b55"
+    stroke-width: 2
+    border-radius: 10
+    font-color: "#571a29"
+  }
+}
+
+entrada -> capa1: "Zero-quota alternative" { style: { stroke: "#176b7b"; stroke-width: 2 } }
+capa1 -> capa3: "Exact evidence" { style: { stroke: "#6755c4"; stroke-width: 2 } }
+capa3 -> lazos: "Proposals & friction" { style: { stroke: "#24714f"; stroke-width: 2 } }
+lazos -> vigilancia: "95% CIs & receipts" { style: { stroke: "#a83b55"; stroke-width: 2 } }
+vigilancia -> entrada: "Recalibrate or revert" { style: { stroke: "#a83b55"; stroke-width: 2; stroke-dash: 4 } }

@@ -287,18 +287,29 @@ unless draft_fixture_mode
     en/mlops/bayes-hiperparametros/index.html
     datos/politica-publica/julia/casen/casen2024-julia-waffles-politica-publica/index.html
     en/datos/politica-publica/julia/casen/casen2024-julia-waffles-politica-publica/index.html
-    feed.xml
-    en/feed.xml
   ].freeze
+  feed_math_documents = %w[feed.xml en/feed.xml].freeze
   raw_tex_delimiters = ["$$", "\\(", "\\)", "\\[", "\\]"].freeze
 
-  math_documents.each do |relative|
+  (math_documents + feed_math_documents).each do |relative|
     path = File.join(site_dir, relative)
     abort "Static math document is missing: #{relative}" unless File.file?(path)
 
     body = File.read(path)
-    abort "KaTeX HTML is missing: #{relative}" unless body.include?('class="katex"')
-    abort "MathML is missing: #{relative}" unless body.include?("<math")
+    requires_katex = if feed_math_documents.include?(relative)
+                       feed_ids = body.scan(%r{<id>https://3cucharadas\.cl([^<]+)</id>}).flatten
+                                      .reject { |url| url.end_with?(".xml") }
+                       feed_ids.any? do |url|
+                         entry_html = File.join(site_dir, url.delete_prefix("/"), "index.html")
+                         File.file?(entry_html) && File.read(entry_html).include?('class="katex"')
+                       end
+                     else
+                       true
+                     end
+    if requires_katex
+      abort "KaTeX HTML is missing: #{relative}" unless body.include?('class="katex"')
+      abort "MathML is missing: #{relative}" unless body.include?("<math")
+    end
     abort "KaTeX render error is present: #{relative}" if body.include?("katex-error")
     delimiter = raw_tex_delimiters.find { |marker| body.include?(marker) }
     abort "Raw TeX delimiter #{delimiter.inspect} remains: #{relative}" if delimiter

@@ -1,0 +1,171 @@
+direction: down
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 22
+  }
+}
+
+style: {
+  fill: "#faf7f0"
+}
+
+principios: "CONCEPTUAL FRAME · Maturana & Varela (1987 [1984]) · Luhmann (1998 [1997]) · Ashby (1956)" {
+  style: {
+    fill: "#efe9dc"
+    stroke: "#b8c0cc"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#526176"
+    font-size: 13
+    bold: true
+  }
+  clausura: "Operational closure, structural coupling to quotas & requisite variety\nOrigin legend:  [PENTA NATIVE] original rule  ·  [PAPER] cited literature  ·  [OSS] ported open source" {
+    style: {
+      fill: "#fffdf8"
+      stroke: "#26354c"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#1b2a3d"
+      font-size: 15
+      bold: true
+    }
+  }
+}
+
+capa1: "LAYER 1 · CURATED MEMORY (DECISION NOTEBOOK & RULES)" {
+  grid-columns: 2
+  grid-gap: 16
+  style: {
+    fill: "#f4efe4"
+    stroke: "#d8d0c2"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#526176"
+    font-size: 13
+    bold: true
+  }
+
+  mem0: "[PAPER · Mem0 · Chhikara et al. 2025] Atomic distillation\nRule: AGENTS.md §11 + experience_memory.py (no black-box framework)\nIn your flow: cross-agent decisions & pitfalls without bloating context" {
+    style: {
+      fill: "#e8f4f7"
+      stroke: "#176b7b"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#0f3f4a"
+      font-size: 14
+      bold: true
+    }
+  }
+
+  graphiti: "[PAPER · Graphiti · Rasmussen et al. 2025] Bi-temporal memory\nRule: superseded events with two timestamps & 0.35x expired weight\nIn your flow: audit past choices without stale rules overriding active ones" {
+    style: {
+      fill: "#e8f4f7"
+      stroke: "#176b7b"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#0f3f4a"
+      font-size: 14
+      bold: true
+    }
+  }
+
+  letta: "[PAPER · MemGPT/Letta · Packer et al. 2023] <= 2 KB project cards\nRule: project_memory_blocks with ledger hash & fail-closed scanner\nIn your flow: start each session with key rules while saving quota" {
+    style: {
+      fill: "#eaf5ef"
+      stroke: "#24714f"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#163d2c"
+      font-size: 14
+      bold: true
+    }
+  }
+
+  penta_cache: "[PENTA NATIVE] Zero-quota stat cache + gold v5 benchmark\nRule: stat revalidation across 573 files (0 ms blind window) + 95% Wilson CI\nIn your flow: 11x faster row loads & instant block if a secret appears" {
+    style: {
+      fill: "#eaf5ef"
+      stroke: "#24714f"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#163d2c"
+      font-size: 14
+      bold: true
+    }
+  }
+}
+
+capa3_analitica: "LAYER 3 & ANALYTICS · VERBATIM EVIDENCE, IN-MEMORY DUCKDB & WATCH" {
+  grid-columns: 2
+  grid-gap: 16
+  style: {
+    fill: "#f4efe4"
+    stroke: "#d8d0c2"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#526176"
+    font-size: 13
+    bold: true
+  }
+
+  funes: "[OSS · funes · Hugging Face 2026] Verbatim session evidence\nRule: session_recall_layer3.py (no base64, offset cursor, zero-LLM SimHash)\nIn your flow: recover exact past error output across 3,702 sessions safely" {
+    style: {
+      fill: "#f1eefb"
+      stroke: "#6755c4"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#33266d"
+      font-size: 14
+      bold: true
+    }
+  }
+
+  penta_duckdb: "[PENTA NATIVE] In-memory DuckDB + 95% CI watch\nRule: query_telemetry.py (0 .duckdb files) + migrations-watch.json\nIn your flow: SQL over 183k+ rows in 3.3 s & alerts when gains decay" {
+    style: {
+      fill: "#fdf4e3"
+      stroke: "#9a5e00"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#5c3d00"
+      font-size: 14
+      bold: true
+    }
+  }
+}
+
+cierre: "AUTOPOIESIS SAFEGUARD · SECOND-ORDER OBSERVATION" {
+  style: {
+    fill: "#faedf0"
+    stroke: "#a83b55"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#571a29"
+    font-size: 13
+    bold: true
+  }
+  auditoria: "[PENTA NATIVE] Cross-family audit (3 providers) + Lanes B/C + 1-step rollback\nNo model signs off on its own code; gaps become red tests before promotion" {
+    style: {
+      fill: "#fffdf8"
+      stroke: "#a83b55"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#571a29"
+      font-size: 14
+      bold: true
+    }
+  }
+}
+
+principios -> capa1: "Translates theory into memory rules" {
+  style: { stroke: "#26354c"; stroke-width: 2; font-color: "#526176"; font-size: 12 }
+}
+capa1 -> capa3_analitica: "Links curated memory with verbatim logs & SQL" {
+  style: { stroke: "#176b7b"; stroke-width: 2; font-color: "#526176"; font-size: 12 }
+}
+capa3_analitica -> cierre: "Feeds falsifiable tests & cross-family review" {
+  style: { stroke: "#9a5e00"; stroke-width: 2; font-color: "#526176"; font-size: 12 }
+}
+cierre -> principios: "Continuous loop\n(keep / roll back)" {
+  style: { stroke: "#a83b55"; stroke-width: 2; stroke-dash: 5; font-color: "#571a29"; font-size: 12 }
+}

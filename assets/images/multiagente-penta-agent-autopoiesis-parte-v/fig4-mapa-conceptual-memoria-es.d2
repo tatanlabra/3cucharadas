@@ -1,0 +1,171 @@
+direction: down
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 22
+  }
+}
+
+style: {
+  fill: "#faf7f0"
+}
+
+principios: "MARCO CONCEPTUAL · Maturana & Varela (1984) · Luhmann (1998 [1997]) · Ashby (1956)" {
+  style: {
+    fill: "#efe9dc"
+    stroke: "#b8c0cc"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#526176"
+    font-size: 13
+    bold: true
+  }
+  clausura: "Clausura operacional, acoplamiento a cuotas y variedad requerida\nLeyenda de origen:  [PENTA PROPIO] idea nativa  ·  [PAPER] literatura citada  ·  [OSS] código abierto portado" {
+    style: {
+      fill: "#fffdf8"
+      stroke: "#26354c"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#1b2a3d"
+      font-size: 15
+      bold: true
+    }
+  }
+}
+
+capa1: "CAPA 1 · MEMORIA CURADA (CUADERNO DE DECISIONES Y REGLAS)" {
+  grid-columns: 2
+  grid-gap: 16
+  style: {
+    fill: "#f4efe4"
+    stroke: "#d8d0c2"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#526176"
+    font-size: 13
+    bold: true
+  }
+
+  mem0: "[PAPER · Mem0 · Chhikara et al. 2025] Destilación atómica\nRegla: AGENTS.md §11 + experience_memory.py (sin framework caja negra)\nEn tu flujo: decisiones y fallos por proyecto sin inflar el contexto" {
+    style: {
+      fill: "#e8f4f7"
+      stroke: "#176b7b"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#0f3f4a"
+      font-size: 14
+      bold: true
+    }
+  }
+
+  graphiti: "[PAPER · Graphiti · Rasmussen et al. 2025] Memoria bitemporal\nRegla: eventos superseded con dos fechas y factor 0,35× al vencer\nEn tu flujo: auditas el historial sin que reglas viejas tapen lo vigente" {
+    style: {
+      fill: "#e8f4f7"
+      stroke: "#176b7b"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#0f3f4a"
+      font-size: 14
+      bold: true
+    }
+  }
+
+  letta: "[PAPER · MemGPT/Letta · Packer et al. 2023] Fichas <= 2 KB\nRegla: project_memory_blocks con hash exacto y escáner fallo cerrado\nEn tu flujo: cada sesión parte con reglas y tropiezos gastando mínima cuota" {
+    style: {
+      fill: "#eaf5ef"
+      stroke: "#24714f"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#163d2c"
+      font-size: 14
+      bold: true
+    }
+  }
+
+  penta_cache: "[PENTA PROPIO] Caché 0-cuota + stat + banco gold v5\nRegla: revalidación stat de 573 fuentes (0 ms ciegos) + IC 95 % Wilson\nEn tu flujo: carga 11× más rápida y bloqueo inmediato ante cualquier secreto" {
+    style: {
+      fill: "#eaf5ef"
+      stroke: "#24714f"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#163d2c"
+      font-size: 14
+      bold: true
+    }
+  }
+}
+
+capa3_analitica: "CAPA 3 Y ANALÍTICA · EVIDENCIA LITERAL, DUCKDB EN MEMORIA Y VIGILANCIA" {
+  grid-columns: 2
+  grid-gap: 16
+  style: {
+    fill: "#f4efe4"
+    stroke: "#d8d0c2"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#526176"
+    font-size: 13
+    bold: true
+  }
+
+  funes: "[OSS · funes · Hugging Face 2026] Evidencia literal en sesiones\nRegla: session_recall_layer3.py (sin base64, cursor por offset, SimHash)\nEn tu flujo: recuperas el error exacto entre 3.702 sesiones sin fugas" {
+    style: {
+      fill: "#f1eefb"
+      stroke: "#6755c4"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#33266d"
+      font-size: 14
+      bold: true
+    }
+  }
+
+  penta_duckdb: "[PENTA PROPIO] DuckDB en memoria + vigilancia IC 95 %\nRegla: query_telemetry.py (0 archivos .duckdb) + migrations-watch.json\nEn tu flujo: SQL sobre 183k+ filas en 3,3 s y alerta si una migración decae" {
+    style: {
+      fill: "#fdf4e3"
+      stroke: "#9a5e00"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#5c3d00"
+      font-size: 14
+      bold: true
+    }
+  }
+}
+
+cierre: "RESGUARDO DE AUTOPOIESIS · OBSERVACIÓN DE SEGUNDO ORDEN" {
+  style: {
+    fill: "#faedf0"
+    stroke: "#a83b55"
+    stroke-width: 1
+    border-radius: 10
+    font-color: "#571a29"
+    font-size: 13
+    bold: true
+  }
+  auditoria: "[PENTA PROPIO] Auditoría cruzada (3 familias) + Carriles B/C + Rollback en 1 paso\nNingún modelo audita su propio código; las brechas se vuelven pruebas rojas antes de promover" {
+    style: {
+      fill: "#fffdf8"
+      stroke: "#a83b55"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#571a29"
+      font-size: 14
+      bold: true
+    }
+  }
+}
+
+principios -> capa1: "Traduce teoría en reglas de memoria" {
+  style: { stroke: "#26354c"; stroke-width: 2; font-color: "#526176"; font-size: 12 }
+}
+capa1 -> capa3_analitica: "Conecta memoria curada con evidencia literal y SQL" {
+  style: { stroke: "#176b7b"; stroke-width: 2; font-color: "#526176"; font-size: 12 }
+}
+capa3_analitica -> cierre: "Alimenta pruebas falsables y auditoría cruzada" {
+  style: { stroke: "#9a5e00"; stroke-width: 2; font-color: "#526176"; font-size: 12 }
+}
+cierre -> principios: "Ciclo continuo\n(mantener / revertir)" {
+  style: { stroke: "#a83b55"; stroke-width: 2; stroke-dash: 5; font-color: "#571a29"; font-size: 12 }
+}
