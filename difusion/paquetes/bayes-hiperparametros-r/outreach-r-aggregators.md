@@ -1,6 +1,6 @@
 # Outreach R Weekly y R-bloggers — Propuesta local (sin envío)
 
-Ejecutar después de desplegar `_posts/2026-12-28-bayes-hiperparametros-r*.md` en `3cucharadas.cl` y comprobar `HTTP 200` en la URL EN y en `/feed-r.xml`.
+Ejecutar después de desplegar el post `bayes-hiperparametros-r` en `3cucharadas.cl` y comprobar respuesta exitosa en la URL EN y en `/feed-r.xml`.
 
 ---
 
@@ -28,6 +28,6 @@ Sección sugerida: `### Insights` (o `### Tutorials`).
 - [x] **Feed RSS exclusivo de R en inglés:** `/feed-r.xml` filtra estrictamente `lang: en`, `author: clabra` y opt-in R (`distribution.feeds: [r]` o tags `rstats`/`r-lang`).
 - [x] **Contenido completo (`content:encoded`) saneado para WordPress/R-bloggers:** migrado en `_plugins/julia_feed.rb` y `feed-r.xml` con URLs absolutizadas (`href`, `src`, `srcset`, `poster`, `data-*`), bloques `<style>`, avisos `fc-gloss-hint`, burbujas ocultas `fc-bubble` y videos duplicados modo oscuro saneados automáticamente (`sanitize_rss_html`), validado por `scripts/verify_topic_feeds.rb`.
 - [x] **Imágenes PNG fallback para WordPress/R-bloggers:** todas las figuras EN usan `<picture>` con `.svg` en `<source type="image/svg+xml">` (para la web) y `-en-light-desktop.png` en `<img src>` (para RSS/WordPress, que descarta `<picture>`/`<source>` y suele rechazar `.svg`).
-- [x] **Videos compatibles sin bloquear RSS:** MP4 nativos livianos (`405–796 KB`), figuras estáticas PNG autosuficientes inmediatamente debajo, y enlace RSS-safe dentro de `<figcaption>` apuntando a la animación 1080p en `3cucharadas.cl` (con gancho opcional para embeber YouTube si decides subir ambos MP4 a tu canal).
+- [x] **Modo Cine y fallback RSS limpio:** cada figura animada muestra una sola figura PNG (fallback automático en RSS/R-bloggers) con barra `.cinema-bar` saneada por `_plugins/julia_feed.rb` y enlace RSS-safe dentro de `<figcaption>` apuntando a la animación 1080p en `3cucharadas.cl`.
 - [x] **Enlace de retorno a R-bloggers:** incluido al pie del post EN (`*More R from the community at [R-bloggers](https://www.r-bloggers.com/) and [R Weekly](https://rweekly.org/).*`).
-- [ ] **Post-deploy:** comprobar `curl -fsI https://3cucharadas.cl/feed-r.xml` (`HTTP 200`), validar con W3C Feed Validator y comprobar que `bayes-hiperparametros-r` aparece en `feed-r.xml` con `<content:encoded>` poblado antes de completar el formulario de R-bloggers.
+- [ ] **Post-deploy:** comprobar `curl -fsI https://3cucharadas.cl/feed-r.xml` (sin error), validar con W3C Feed Validator y comprobar que `bayes-hiperparametros-r` aparece en `feed-r.xml` con `<content:encoded>` poblado antes de completar el formulario de R-bloggers.

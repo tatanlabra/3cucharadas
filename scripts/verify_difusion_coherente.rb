@@ -98,10 +98,11 @@ module DiffusionCoherence
   def self.numbers(text, lang = nil)
     # TeX decimal braces are punctuation, not distinct numeric tokens.
     text = text.gsub(/\{([.,])\}/, '\\1').gsub(%r{https?://[^\s<>]+}, "")
-    # Two-component software/protocol versions (RSS 2.0, QGIS 4.4) are version
-    # identifiers, not Spanish decimals. Normalize them to the existing
-    # literal-version branch so parity is still checked cleanly.
+    # Two-component software/protocol versions (RSS 2.0, QGIS 4.4) and Creative
+    # Commons license slugs (cc-by-nc-2.5, cc-by-4.0) are identifiers, not
+    # Spanish decimals. Normalize them to the literal-version branch.
     text = text.gsub(/\b(?:RSS|QGIS|Python)\s+(\d+)\.(\d+)\b/i, '\\1.\\2.0')
+    text = text.gsub(/\bcc-(?:by|zero)(?:-[a-z]+)*-(\d+)\.(\d+)\b/i, 'cc-license-\\1.\\2.0')
     # Quoted Spanish Chilean statutory titles inside English posts (e.g.,
     # "Ley N.º 21.805") use dot thousands separators, not English decimals.
     text = text.gsub(/\bLey\s+(?:N\.º\s*)?(\d{1,2})\.(\d{3})\b/i, 'Ley \1\2')
@@ -138,7 +139,7 @@ module DiffusionCoherence
       text = text.gsub(/^```.*?^```[^\n]*$/m, "").lines.reject { |line| line.start_with?("#") }.join
     end
     raise "copy extraído vacío: #{path}" if text.strip.empty?
-    [[text, path.end_with?(".txt") ? lang : nil]]
+    [[text, (path.end_with?(".txt") && File.basename(path) != "hn.txt") ? lang : nil]]
   end
 
   # Only explicit time expressions qualify for ms -> seconds rounding. No

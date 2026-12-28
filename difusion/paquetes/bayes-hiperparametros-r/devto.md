@@ -7,7 +7,7 @@ canonical_url: "https://3cucharadas.cl/en/mlops/bayes-hiperparametros-r/"
 cover_image: "https://3cucharadas.cl/assets/images/heroes-v2/bayes-hiperparametros-r/og-1200x630.webp"
 ---
 
-I wanted an empirical, reproducible answer in R—not vibes—to a practical MLOps question: **does Bayesian hyperparameter optimisation (`tidymodels::tune_bayes` and `mlr3mbo`) beat Latin hypercube or random search out of sample on a real ~91k-row tabular problem?**
+I wanted an empirical, reproducible answer in R—not vibes—to a practical MLOps question: **does Bayesian hyperparameter optimisation (`tidymodels::tune_bayes` and `mlr3mbo`) beat Latin hypercube or random search out of sample on a real 91,578-household tabular problem?**
 
 Below is the exact R architecture, the silent `tidymodels` + LightGBM fold-drop bug to guard against, the 12,500-fit results across two time waves, and how to extract exact native TreeSHAP values from `lightgbm` without external Python bridges.
 
@@ -96,7 +96,7 @@ stopifnot(all(collect_metrics(bo)$n == 5L))
 | --- | ---: | ---: | ---: | ---: |
 | OLS PMT | — | 0.4589 | 0.4499 | 256 / 247 |
 | Ordered logit | — | 0.4617 | 0.4362 | 252 / 254 |
-| LightGBM defaults (100 trees) | 21.258 | 0.4900 | 0.4879 | 240 / 225 |
+| LightGBM defaults (100 trees) | 21.2580 | 0.4900 | 0.4879 | 240 / 225 |
 | LightGBM defaults (500 trees) | — | 0.4876 | 0.4783 | 240 / 227 |
 | LightGBM + Random search | 21.1899 | 0.4917 | 0.4899 | 239 / 224 |
 | LightGBM + Latin hypercube | 21.1882 | 0.4919 | 0.4905 | 238 / 224 |
@@ -128,6 +128,6 @@ Grouping the 64 dummy columns back into the 34 original household attributes (`R
 
 ## Limits & Reproducing on Your Own Dataset
 
-Caveats: one ~73k-row tabular dataset, low tunability (0.075 RMSE vs. 100-tree defaults), 50-eval budget, prior debugging touch on test sets before locking the final run, possible overlap between December 2025 and June 2026 waves, and strictly predictive (non-causal) TreeSHAP/LIME attributions.
+Caveats: one 73,259-household training set, low tunability (0.075 RMSE vs. 100-tree defaults), 50-eval budget, prior debugging touch on test sets before locking the final run, possible overlap between December 2025 and June 2026 waves, and strictly predictive (non-causal) TreeSHAP/LIME attributions.
 
 To test whether Bayesian optimisation pulls ahead on *your* problem, clone [`research/bayes-hpo-r`](https://github.com/tatanlabra/3cucharadas/tree/main/research/bayes-hpo-r), swap `R/01_data.R` + the recipe in `R/00_setup.R`, and run `./run_all.sh`.

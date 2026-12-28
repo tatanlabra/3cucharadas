@@ -7,14 +7,14 @@ https://3cucharadas.cl/en/mlops/bayes-hiperparametros-r/
 Racing five hyperparameter tuners in R across 12,500 LightGBM fits
 
 (Alternativa más específica de política pública / datos:)
-Bayesian hyperparameter tuning vs. random search on 91k Chilean households in R
+Bayesian hyperparameter tuning vs. random search on 91,578 Chilean households in R
 
 ## Primer comentario del autor (aportar contexto técnico real, no repetir el resumen)
-Hi HN — author here. I started this expecting Bayesian optimisation (`tidymodels::tune_bayes` with `tune` 2.1.0's new `GauPro` Matérn 3/2 backend, plus `mlr3mbo` with a random-forest surrogate) to beat random search and Latin hypercube sampling clearly on a real ~91k-household tabular dataset.
+Hi HN — author here. I started this expecting Bayesian optimisation (`tidymodels::tune_bayes` with `tune` 2.1.0's new `GauPro` Matérn 3/2 backend, plus `mlr3mbo` with a random-forest surrogate) to beat random search and Latin hypercube sampling clearly on a real 91,578-household tabular dataset.
 
 Two implementation details surprised me more than the race outcome itself:
 
-1. **A silent fold-drop trap in `tidymodels` + LightGBM:** when one rare categorical level appeared in a single training household, its dummy vanished inside one CV fold. Whenever `mtry` hit the global column count, LightGBM aborted that fold and `tune` silently averaged the remaining four folds—giving Bayes a spurious local optimum to exploit. Adding `step_other(..., threshold = 0.001)`, exact `factor(tramo)` stratification with `pool = 0`, and a hard `stopifnot(all(collect_metrics(res)$n == 5L))` gate eliminated it completely.
+1. **A silent fold-drop trap in `tidymodels` + LightGBM:** when one rare categorical level appeared in a single training household, its dummy vanished inside one CV fold. Whenever `mtry` hit the global column count, LightGBM aborted that fold and `tune` silently averaged the remaining four folds—giving Bayes a spurious local optimum to exploit. Adding `step_other()` (lumping levels below 0.1%), exact `factor(tramo)` stratification with `pool = 0`, and a hard `stopifnot(all(collect_metrics(res)$n == 5L))` gate eliminated it completely.
 2. **Tabular LIME sign flips under structural constraints:** comparing exact native LightGBM TreeSHAP (`type = "contrib"`, max efficiency error `2.7e-13`) against tabular LIME on a real one-person household showed LIME flipping the sign of `employed = 1` from `+1.06` to `-6.93`—likely because independent marginal perturbations generate impossible neighbours (`employed > household_size`).
 
 All R scripts (`R 4.5.3`, `conda-lock.txt`, `./run_all.sh`, direct CC-BY data download with SHA-256 checks) are in `research/bayes-hpo-r`. Curious to hear where folks have seen BO genuinely separate from LHS/random on tabular GBDTs versus slower deep/pipeline workloads.

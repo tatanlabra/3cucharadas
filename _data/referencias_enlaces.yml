@@ -540,6 +540,8 @@ doi:10.1002/widm.1484:
   seen:
   - 2026-06-20-bayes_hiperparametros-en.md
   - 2026-06-20-bayes_hiperparametros.md
+  - 2026-12-28-bayes-hiperparametros-r-en.md
+  - 2026-12-28-bayes-hiperparametros-r.md
   title: 'Hyperparameter optimization: Foundations, algorithms, best practices, and open challenges'
   title_match: 1.0
   year: 2023
@@ -749,6 +751,27 @@ doi:10.1016/j.econedurev.2023.102368:
   title: The effects of performance-based school closure and restart on student performance
   title_match: 1.0
   year: 2023
+doi:10.1016/j.jdeveco.2018.05.004:
+  arxiv_abs: null
+  checked_at: '2026-12-28'
+  doi_url: https://doi.org/10.1016/j.jdeveco.2018.05.004
+  id: 10.1016/j.jdeveco.2018.05.004
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected:
+  - title_match: 0.0
+    url: https://www.nber.org/papers/w22919.pdf
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=A+poor+means+test%3F+Econometric+targeting+in+Africa&doi=10.1016%2Fj.jdeveco.2018.05.004
+  seen:
+  - 2026-12-28-bayes-hiperparametros-r-en.md
+  - 2026-12-28-bayes-hiperparametros-r.md
+  title: A poor means test? Econometric targeting in Africa
+  title_match: 1.0
+  year: 2018
 doi:10.1016/j.jeconom.2020.06.003:
   arxiv_abs: null
   checked_at: '2026-11-08'
@@ -967,6 +990,46 @@ doi:10.1017/pan.2023.20:
   title: 'Less Annotating, More Classifying: Addressing the Data Scarcity Issue of Supervised Machine Learning with Deep Transfer Learning and BERT-NLI'
   title_match: 1.0
   year: 2023
+doi:10.1023/a:1008306431147:
+  arxiv_abs: null
+  checked_at: '2026-12-28'
+  doi_url: https://doi.org/10.1023/A:1008306431147
+  id: 10.1023/A:1008306431147
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Efficient+Global+Optimization+of+Expensive+Black-Box+Functions&doi=10.1023%2FA%3A1008306431147
+  seen:
+  - 2026-12-28-bayes-hiperparametros-r-en.md
+  - 2026-12-28-bayes-hiperparametros-r.md
+  title: Efficient Global Optimization of Expensive Black-Box Functions
+  title_match: 1.0
+  year: 1998
+doi:10.1038/s42256-019-0138-9:
+  arxiv_abs: null
+  checked_at: '2026-12-28'
+  doi_url: https://doi.org/10.1038/s42256-019-0138-9
+  id: 10.1038/s42256-019-0138-9
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected:
+  - title_match: 0.0
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7326367/pdf/nihms-1601475.pdf
+  pdf_title_match: 1.0
+  pdf_url: https://arxiv.org/pdf/1905.04610
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=From+local+explanations+to+global+understanding+with+explainable+AI+for+trees&doi=10.1038%2Fs42256-019-0138-9
+  seen:
+  - 2026-12-28-bayes-hiperparametros-r-en.md
+  - 2026-12-28-bayes-hiperparametros-r.md
+  title: From local explanations to global understanding with explainable AI for trees
+  title_match: 1.0
+  year: 2020
 doi:10.1056/nejmp1802313:
   arxiv_abs: null
   checked_at: '2026-12-13'
@@ -1102,6 +1165,27 @@ doi:10.1080/01621459.2016.1260466:
   title: Balancing Covariates via Propensity Score Weighting
   title_match: 1.0
   year: 2017
+doi:10.1080/01621459.2023.2197686:
+  arxiv_abs: null
+  checked_at: '2026-12-28'
+  doi_url: https://doi.org/10.1080/01621459.2023.2197686
+  id: 10.1080/01621459.2023.2197686
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected:
+  - title_match: 0.0
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11412612/pdf/nihms-1897212.pdf
+  pdf_title_match: 1.0
+  pdf_url: https://arxiv.org/pdf/2104.00673
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Cross-Validation%3A+What+Does+It+Estimate+and+How+Well+Does+It+Do+It%3F&doi=10.1080%2F01621459.2023.2197686
+  seen:
+  - 2026-12-28-bayes-hiperparametros-r-en.md
+  - 2026-12-28-bayes-hiperparametros-r.md
+  title: 'Cross-Validation: What Does It Estimate and How Well Does It Do It?'
+  title_match: 1.0
+  year: 2023
 doi:10.1080/02680939.2021.1966102:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1340,6 +1424,44 @@ doi:10.1093/restud/rdae007:
   title: 'Revisiting Event-Study Designs: Robust and Efficient Estimation'
   title_match: 1.0
   year: 2024
+doi:10.1093/wber/lhw056:
+  arxiv_abs: null
+  checked_at: '2026-12-28'
+  doi_url: https://doi.org/10.1093/wber/lhw056
+  id: 10.1093/wber/lhw056
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 1.0
+  pdf_url: https://documents.worldbank.org/curated/en/352211475589592980/pdf/WPS7849.pdf
+  pdf_verified: true
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Retooling+Poverty+Targeting+Using+Out-of-Sample+Validation+and+Machine+Learning&doi=10.1093%2Fwber%2Flhw056
+  seen:
+  - 2026-12-28-bayes-hiperparametros-r-en.md
+  - 2026-12-28-bayes-hiperparametros-r.md
+  title: Retooling Poverty Targeting Using Out-of-Sample Validation and Machine Learning
+  title_match: 1.0
+  year: 2016
+doi:10.1109/jproc.2015.2494218:
+  arxiv_abs: null
+  checked_at: '2026-12-28'
+  doi_url: https://doi.org/10.1109/JPROC.2015.2494218
+  id: 10.1109/JPROC.2015.2494218
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Taking+the+Human+Out+of+the+Loop%3A+A+Review+of+Bayesian+Optimization&doi=10.1109%2FJPROC.2015.2494218
+  seen:
+  - 2026-12-28-bayes-hiperparametros-r-en.md
+  - 2026-12-28-bayes-hiperparametros-r.md
+  title: 'Taking the Human Out of the Loop: A Review of Bayesian Optimization'
+  title_match: 1.0
+  year: 2015
 doi:10.1109/tit.1970.1054406:
   arxiv_abs: null
   checked_at: '2026-11-30'
@@ -1700,6 +1822,25 @@ doi:10.1145/1571941.1572114:
   title: Reciprocal rank fusion outperforms condorcet and individual rank learning methods
   title_match: 1.0
   year: 2009
+doi:10.1145/2939672.2939778:
+  arxiv_abs: null
+  checked_at: '2026-12-28'
+  doi_url: https://doi.org/10.1145/2939672.2939778
+  id: 10.1145/2939672.2939778
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=%22Why+Should+I+Trust+You%3F%22%3A+Explaining+the+Predictions+of+Any+Classifier&doi=10.1145%2F2939672.2939778
+  seen:
+  - 2026-12-28-bayes-hiperparametros-r-en.md
+  - 2026-12-28-bayes-hiperparametros-r.md
+  title: '"Why Should I Trust You?": Explaining the Predictions of Any Classifier'
+  title_match: 1.0
+  year: 2016
 doi:10.1145/3371111:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1801,6 +1942,25 @@ doi:10.1198/000313006x152649:
   title: The Difference Between “Significant” and “Not Significant” is not Itself Statistically Significant
   title_match: 1.0
   year: 2006
+doi:10.1201/9780429027192:
+  arxiv_abs: null
+  checked_at: '2026-12-28'
+  doi_url: https://doi.org/10.1201/9780429027192
+  id: 10.1201/9780429027192
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Explanatory+Model+Analysis%3A+Explore%2C+Explain+and+Examine+Predictive+Models&doi=10.1201%2F9780429027192
+  seen:
+  - 2026-12-28-bayes-hiperparametros-r-en.md
+  - 2026-12-28-bayes-hiperparametros-r.md
+  title: 'Explanatory Model Analysis: Explore, Explain and Examine Predictive Models'
+  title_match: 1.0
+  year: 2021
 doi:10.1257/0002828054825529:
   arxiv_abs: null
   checked_at: '2026-10-31'
@@ -1940,6 +2100,25 @@ doi:10.1561/1500000019:
   title: 'The Probabilistic Relevance Framework: BM25 and Beyond'
   title_match: 1.0
   year: 2009
+doi:10.1596/0-8213-3313-5:
+  arxiv_abs: null
+  checked_at: '2026-12-28'
+  doi_url: https://doi.org/10.1596/0-8213-3313-5
+  id: 10.1596/0-8213-3313-5
+  kind: doi
+  metadata_found: true
+  metadata_source: openalex
+  pdf_rejected: []
+  pdf_title_match: 0.0
+  pdf_url: null
+  pdf_verified: false
+  scholar_url: https://scholar.google.com/scholar_lookup?title=Proxy+means+tests+for+targeting+social+programs%3A+Simulations+and+speculation&doi=10.1596%2F0-8213-3313-5
+  seen:
+  - 2026-12-28-bayes-hiperparametros-r-en.md
+  - 2026-12-28-bayes-hiperparametros-r.md
+  title: 'Proxy means tests for targeting social programs: Simulations and speculation'
+  title_match: 1.0
+  year: 1995
 doi:10.1787/03dfe007-en:
   arxiv_abs: null
   checked_at: '2026-10-31'
