@@ -23,8 +23,8 @@
 
   var lang = (document.documentElement.getAttribute("lang") || "es").slice(0, 2);
   var t = lang === "en"
-    ? { permalink: "Permalink", copy: "Copy code", copied: "Copied", close: "Close", prev: "Previous image", next: "Next image", of: "of", swipe: "Swipe →" }
-    : { permalink: "Enlace permanente", copy: "Copiar código", copied: "Copiado", close: "Cerrar", prev: "Imagen anterior", next: "Imagen siguiente", of: "de", swipe: "Desliza →" };
+    ? { permalink: "Permalink", copy: "Copy code", copied: "Copied", close: "Close", prev: "Previous image", next: "Next image", of: "of", swipe: "Swipe →", cinemaTitle: "Animation in cinema mode" }
+    : { permalink: "Enlace permanente", copy: "Copiar código", copied: "Copiado", close: "Cerrar", prev: "Imagen anterior", next: "Imagen siguiente", of: "de", swipe: "Desliza →", cinemaTitle: "Animación en modo cine" };
 
   function ready(fn) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
@@ -40,6 +40,7 @@
     citationCopyButtons();
     tableScrollHints();
     lightbox();
+    cinemaLightbox();
   });
 
   function followMenu() {
@@ -296,5 +297,80 @@
       if (event.key === "ArrowLeft") show(index - 1);
       if (event.key === "ArrowRight") show(index + 1);
     });
+  }
+
+  function cinemaLightbox() {
+    var triggers = Array.prototype.slice.call(document.querySelectorAll(".cinema-trigger"));
+    if (!triggers.length || typeof HTMLDialogElement !== "function") return;
+
+    var dialog = document.createElement("dialog");
+    dialog.className = "lightbox lightbox--cinema";
+    dialog.setAttribute("aria-label", t.cinemaTitle);
+    dialog.innerHTML =
+      '<figure class="lightbox__figure lightbox__figure--cinema">' +
+        '<video class="lightbox__video" controls playsinline preload="metadata"></video>' +
+        '<figcaption class="lightbox__caption"></figcaption>' +
+      '</figure>' +
+      '<button type="button" class="lightbox__close" aria-label="' + t.close + '">×</button>';
+    document.body.appendChild(dialog);
+
+    var video = dialog.querySelector(".lightbox__video");
+    var caption = dialog.querySelector(".lightbox__caption");
+    var closeBtn = dialog.querySelector(".lightbox__close");
+    var lastTrigger = null;
+
+    function isDark() {
+      return document.documentElement.getAttribute("data-theme") === "academic-night";
+    }
+
+    function openCinema(button) {
+      lastTrigger = button;
+      var dark = isDark();
+      var src = (dark && button.getAttribute("data-video-dark")) || button.getAttribute("data-video-light") || "";
+      var poster = (dark && button.getAttribute("data-poster-dark")) || button.getAttribute("data-poster-light") || "";
+      var title = button.getAttribute("data-video-title") || "";
+      if (!src) return;
+      video.pause();
+      if (poster) video.setAttribute("poster", poster);
+      else video.removeAttribute("poster");
+      video.src = src;
+      video.setAttribute("aria-label", title || t.cinemaTitle);
+      caption.textContent = title;
+      dialog.showModal();
+      video.currentTime = 0;
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduced) {
+        var promise = video.play();
+        if (promise && typeof promise.catch === "function") promise.catch(function () {});
+      }
+    }
+
+    function cleanup() {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    }
+
+    triggers.forEach(function (button) {
+      button.addEventListener("click", function () { openCinema(button); });
+    });
+
+    document.querySelectorAll(".cinema-zoom-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var fig = btn.closest("figure");
+        var link = fig && fig.querySelector("a.post3-theme-link");
+        if (link) link.click();
+      });
+    });
+
+    closeBtn.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", cleanup);
   }
 })();

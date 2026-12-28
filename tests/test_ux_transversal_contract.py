@@ -1205,6 +1205,59 @@ class UxTransversalContract(unittest.TestCase):
         )
         self.assertTrue(dark_img, ".lightbox__img debe usar background: var(--ui-surface) en academic-night")
 
+    def test_columna_editorial_estable(self) -> None:
+        compiled = css()
+        prop_block = re.search(r"@property\s+--editorial-col\s*\{([^}]*)\}", compiled)
+        self.assertIsNotNone(prop_block, "falta @property --editorial-col para heredar el ancho resuelto en px")
+        self.assertIn("<length>", prop_block.group(1))
+        self.assertRegex(prop_block.group(1), r"inherits:\s*true")
+        rules = css_rules_in_context(compiled)
+        content_sets_col = any(
+            not media and sel.strip() == ".page__content"
+            and re.search(r"--editorial-col:\s*var\(--measure\)", body)
+            for media, sel, body in rules
+        )
+        self.assertTrue(content_sets_col, ".page__content debe fijar --editorial-col: var(--measure)")
+        rail_bodies = [
+            (sel, body) for media, sel, body in rules
+            if not media and ".page__content" in sel and "var(--editorial-col" in body
+        ]
+        self.assertTrue(rail_bodies, "ninguna regla de .page__content consume var(--editorial-col)")
+        joined_selectors = " ".join(sel for sel, _ in rail_bodies)
+        for must_cover in ("h2", "h3", "figure", ".tabla-desliza", ".footnotes", "details"):
+            self.assertIn(must_cover, joined_selectors, f"riel editorial no cubre {must_cover}")
+        for wide_stage in (".territorial-evidence", ".evidence-carousel", ".rag-knowledge-graph", ".post5-launch-card"):
+            self.assertNotIn(wide_stage, joined_selectors, f"escenario ancho {wide_stage} no debe acotarse al riel editorial")
+        headings_balanced = any(
+            ".page__content" in sel and "h2" in sel and "h3" in sel
+            and re.search(r"text-wrap:\s*balance", body)
+            and "scroll-margin-top:" in body
+            for _, sel, body in rules
+        )
+        self.assertTrue(headings_balanced, "h2/h3 en .page__content requieren text-wrap: balance y scroll-margin-top")
+
+    def test_lightbox_cine_y_fallback(self) -> None:
+        include = ROOT / "_includes" / "cinema-video.html"
+        self.assertTrue(include.is_file(), "falta _includes/cinema-video.html")
+        core = re.sub(r"/\*.*?\*/|//[^\n]*", "", rendered("assets/js/site-core.js"), flags=re.S)
+        for token in (".cinema-trigger", "lightbox--cinema", "data-video-dark", "data-video-light", "prefers-reduced-motion", "showModal"):
+            self.assertIn(token, core, f"site-core.js sin soporte Modo Cine para {token}")
+        rules = css_rules_in_context(css())
+        has_cinema_dialog = any(".lightbox--cinema" in sel for _, sel, _ in rules)
+        self.assertTrue(has_cinema_dialog, "main.css sin reglas .lightbox--cinema")
+        hidden_print = any(
+            any("print" in m for m in media) and ".cinema-bar" in sel and re.search(r"display:\s*none", body)
+            for media, sel, body in rules
+        )
+        hidden_nojs = any(
+            ".no-js" in sel and ".cinema-bar" in sel and re.search(r"display:\s*none", body)
+            for _, sel, body in rules
+        )
+        self.assertTrue(hidden_print, ".cinema-bar debe ocultarse en @media print")
+        self.assertTrue(hidden_nojs, ".cinema-bar debe ocultarse bajo .no-js")
+        feed_plugin = (ROOT / "_plugins" / "julia_feed.rb").read_text(encoding="utf-8")
+        self.assertIn("cinema-bar", feed_plugin, "_plugins/julia_feed.rb debe sanear .cinema-bar en RSS")
+
 
 if __name__ == "__main__":
     unittest.main(argv=[sys.argv[0]], verbosity=2)

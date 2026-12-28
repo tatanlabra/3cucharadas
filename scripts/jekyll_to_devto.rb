@@ -551,6 +551,7 @@ module JekyllToDevto
       return transform_gallery_include(include_arguments, page, site_url, warnings) if include_name == "gallery"
       return transform_takeaway_include(include_arguments, page) if %w[post-takeaway.html thesis-takeaway.html].include?(include_name)
       return transform_gloss_term_include(include_arguments) if include_name == "gloss-term.html"
+      return transform_meme_include(include_arguments, warnings) if include_name == "meme.html"
       return "" if include_name == "gloss-hint.html"
 
       warnings << "include Jekyll eliminado: #{include_name}"
@@ -624,6 +625,23 @@ module JekyllToDevto
     parts << caption if caption
     parts.join("\n\n")
   rescue ArgumentError
+    ""
+  end
+
+  # El meme se ve solo en el blog (licencia no comercial o derechos no aclarados):
+  # afuera vuelve a ser la ironía escrita, con enlace a la obra y sin imagen.
+  def transform_meme_include(arguments, warnings)
+    attributes = parse_include_attributes(arguments)
+    texto = attributes["texto"].to_s.strip
+    if texto.empty?
+      warnings << "include Jekyll eliminado: meme.html sin `texto`"
+      return ""
+    end
+
+    fuente = attributes["fuente"].to_s
+    fuente.empty? ? texto : "#{texto} ([#{attributes.fetch("credito", "meme")}](#{fuente}))"
+  rescue ArgumentError
+    warnings << "include Jekyll eliminado: meme.html con atributos inválidos"
     ""
   end
 

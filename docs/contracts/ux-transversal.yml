@@ -156,3 +156,9 @@ invariants:
   - id: lightbox-svg-y-nocturno
     rule: El visor nativo `<dialog class="lightbox">` en `site-core.js` adjunta automáticamente enlaces `.svg` (además de formatos raster) y su imagen usa superficie nocturna (`var(--ui-surface)`) bajo `academic-night`, no un fondo `#fff` fijo.
     why: en Avalúos II (6 SVGs) y Penta-Agent IV (1 SVG) las figuras quedaban sin zoom, y `.lightbox__img` pintaba blanco fijo sobre gráficos oscuros.
+  - id: columna-editorial-estable
+    rule: El riel editorial de `.page__content` se fija con `@property --editorial-col` (`syntax "<length>"`, `inherits true`) resuelto desde `--measure` (<= 66ch) en `.page__content`, gobernando encabezados, párrafos, leyendas, listas, citas, avisos, código, tablas, figuras y notas sin encoger por `font-size` ni expandir el borde derecho, mientras los escenarios interactivos anchos conservan su ancho opt-in; los encabezados aplican `text-wrap balance` y `scroll-margin-top`.
+    why: en escritorio (1440 px), el borde derecho saltaba entre 731 px (h2, figuras, tablas, notas), 620 px (párrafos) y 496 px (`.table-caption`/`.small` al evaluar `ch` con fuente menor).
+  - id: lightbox-cine-y-fallback
+    rule: El componente `_includes/cinema-video.html` expone una sola figura estática (fallback PNG/SVG) con disparador `.cinema-trigger` que abre `<dialog class="lightbox lightbox--cinema">` en `site-core.js` sin jQuery, seleccionando video claro/oscuro, respetando `prefers-reduced-motion`, restaurando foco al cerrar y ocultando `.cinema-bar` en `.no-js`, impresión y feeds RSS (`_plugins/julia_feed.rb`).
+    why: duplicar video embebido + figura estática rompía la cadencia editorial; el modo cine unifica ambos en una sola pieza con fallback limpio para RSS/R-bloggers/PDF.

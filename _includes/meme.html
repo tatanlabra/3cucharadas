@@ -1,0 +1,10 @@
+{%- comment -%}
+  Meme o viñeta de terceros con atribución. Solo para el blog: `texto` guarda la ironía
+  original, que scripts/jekyll_to_devto.rb usa en lugar de la imagen al sindicar.
+  Lo genera penta-agent/skills/3cucharadas-ironia-meme/scripts/meme.py.
+{%- endcomment -%}
+{%- assign meme_lang = include.lang | default: page.lang | default: site.active_lang | default: 'es' -%}
+<figure class="meme" style="display: block; text-align: center;">
+  <a href="{{ include.fuente }}" style="display: inline-block; max-width: 100%;"><img src="{{ include.image_path | relative_url }}" alt="{{ include.alt | escape_once }}" width="{{ include.ancho }}" height="{{ include.alto }}" loading="lazy" decoding="async" style="width: {{ include.ancho_visible | default: include.ancho }}px; max-width: 100%; height: auto; background: #fff; padding: 0.5rem; border-radius: 4px;"></a>
+  <figcaption>{% if include.caption %}{{ include.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }} {% endif %}<em>{{ include.obra | escape_once }}</em>, <a href="{{ include.fuente }}">{{ include.credito | escape_once }}</a>.{% if include.licencia == "cc-by-nc-2.5" %} {% if meme_lang == "en" %}Licensed under{% else %}Licencia{% endif %} <a href="https://creativecommons.org/licenses/by-nc/2.5/">CC BY-NC 2.5</a>.{% endif %}</figcaption>
+</figure>

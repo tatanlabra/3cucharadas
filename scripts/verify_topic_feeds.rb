@@ -117,10 +117,32 @@ FEEDS.each do |topic, filename|
       errors << "#{filename} item[#{idx}] (#{link}): <pubDate> is not strict RFC 822 (#{pub_date.inspect})"
     end
 
-    has_content_encoded = item.elements.any? do |el|
+    content_el = item.elements.find do |el|
       el.expanded_name == "content:encoded" || (el.prefix == "content" && el.name == "encoded")
     end
-    if has_content_encoded
+    if topic == "r"
+      # feed-r.xml uses full-content RSS (content:encoded) for R-bloggers compatibility.
+      if content_el.nil? || content_el.text.to_s.strip.empty?
+        errors << "#{filename} item[#{idx}] (#{link}): missing or empty <content:encoded> required for R-bloggers"
+      else
+        html_body = content_el.text.to_s
+        if html_body.match?(/(?:src|href|poster)="\/(?!\/)/)
+          errors << "#{filename} item[#{idx}] (#{link}): relative asset/link URL leaked inside <content:encoded>"
+        end
+        if html_body.include?("fc-bubble") || html_body.include?("fc-gloss-hint")
+          errors << "#{filename} item[#{idx}] (#{link}): interactive gloss markup leaked inside <content:encoded>"
+        end
+        if html_body.match?(/<style\b/i) || html_body.include?("bho-video--dark") || html_body.include?("cinema-trigger") || html_body.include?("cinema-bar")
+          errors << "#{filename} item[#{idx}] (#{link}): theme <style>, dark video, or cinema toolbar leaked inside <content:encoded>"
+        end
+        html_body.scan(/<img\b[^>]*\ssrc="#{Regexp.escape(BASE_URL)}(\/assets\/[^"]+)\.svg"/i).each do |m|
+          rel_png = "#{m[0].sub(%r{\A/}, "")}.png"
+          if File.file?(File.join(REPO_ROOT, rel_png)) || link.include?("bayes-hiperparametros-r")
+            errors << "#{filename} item[#{idx}] (#{link}): SVG <img src> inside <content:encoded> despite PNG fallback (#{rel_png})"
+          end
+        end
+      end
+    elsif !content_el.nil?
       errors << "#{filename} item[#{idx}] (#{link}): forbidden <content:encoded> present"
     end
 

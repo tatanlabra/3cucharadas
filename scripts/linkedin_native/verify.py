@@ -4,13 +4,14 @@ from pypdf import PdfReader
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def norm(s):return ''.join(unicodedata.normalize('NFKC',s).replace('−','-').replace('–','-').replace('\u00ad','').split())
-def fmt(n):return ('+' if n>0 else '−' if n<0 else '')+f'{abs(n):.2f}'.replace('.',',')
+def fmt(n,dec=2):return ('+' if n>0 else '−' if n<0 else '')+f'{abs(n):.{dec}f}'.replace('.',',')
 def expected(d):
  values=[d[k] for k in ['kicker','title','body','takeaway','note']]
  values+=d.get('items',[])+d.get('steps',[])+d.get('branches',[])
  for x in d.get('cards',[]):values += [x['label'],x['text']]
- for x in d.get('rows',[]):values += [x['label']]+[fmt(x[k]) for k in ['value','lo','hi']]
- if 'interval' in d:values += [d['interval'],'puntos porcentuales']
+ dec=int(d.get('decimals',2))
+ for x in d.get('rows',[]):values += [x['label']]+[fmt(x[k],dec) for k in ['value','lo','hi']]
+ if 'interval' in d:values += [d['interval'],d.get('unit','puntos porcentuales')]
  return values
 
 def source_errors(repo,content,lock):
@@ -23,14 +24,20 @@ def source_errors(repo,content,lock):
  text=source.read_text()
  for d in c['slides']:
   if d['kind'] not in ['cover','cta','chart','method','diagram','limits','actions']:errors.append('UNKNOWN_SLIDE_KIND')
-  for key in ['kicker','title','body','takeaway','note','source_claims']:
+  for key in ['kicker','title','body','takeaway','note']:
    if not d.get(key):errors.append('MISSING_FIELD '+key)
-  for claim in d['source_claims']:
+  if not d.get('source_claims') and not d.get('source_quotes'):
+   errors.append('MISSING_FIELD source_claims_or_quotes')
+  for claim in d.get('source_claims',[]):
    if '<!-- CLAIM: '+claim+' -->' not in text:errors.append('MISSING_ANCHOR '+claim)
+  text_norm=norm(text)
+  for quote in d.get('source_quotes',[]):
+   if norm(quote) not in text_norm:errors.append('MISSING_QUOTE '+quote)
+  dec=int(d.get('decimals',2))
   for row in d.get('rows',[]):
    if not d['domain'][0]<=row['lo']<=row['value']<=row['hi']<=d['domain'][1]:errors.append('INTERVAL_OUT_OF_DOMAIN')
    for k in ['value','lo','hi']:
-    if f'{abs(row[k]):.2f}'.replace('.',',') not in text:errors.append('NUMBER_NOT_IN_SOURCE')
+    if f'{abs(row[k]):.{dec}f}'.replace('.',',') not in text:errors.append('NUMBER_NOT_IN_SOURCE')
  for name,digest in l['assets'].items():
   if sha(repo/name)!=digest:errors.append('SOURCE_ASSET_CHANGED')
  return errors

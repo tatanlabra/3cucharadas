@@ -152,10 +152,17 @@ html[data-theme="academic-night"] .avaluos-ii-editorial .page__content table tbo
 
    El suelo de 16 px es el mínimo que no obliga a hacer zoom en un móvil; el
    techo de 18 px evita que la medida se descontrole en pantallas anchas. */
+@property --editorial-col {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 660px;
+}
+
 .page__content {
   /* WCAG 1.4.12 pide al menos 1.5 dentro de un párrafo; 1.4 no llegaba. */
   line-height: 1.65;
   font-size: clamp(16px, 14px + 0.35vw, 18px);
+  --editorial-col: var(--measure);
 }
 
 /* Post II de tesis: el lector necesita comparar mapas, tablas y trayectorias sin
@@ -178,7 +185,7 @@ html[data-theme="academic-night"] .avaluos-ii-editorial .page__content table tbo
      post, cuando los otros 23 posts comparten borde (medido 2026-10-17). */
   body.thesis-extension-post .page__content > :is(p, ul, ol) {
     width: 100%;
-    max-width: var(--measure);
+    max-width: min(100%, var(--editorial-col, var(--measure)));
     margin-right: auto;
     margin-left: 0;
   }
@@ -1846,10 +1853,11 @@ html[data-theme="academic-night"] p.table-caption {
 /* Adaptador del contrato 3cucharadas-visualizacion-datos. Los tokens vienen
    del módulo generado por scripts/build_post3_visual_tokens.py; esta capa solo
    adapta layout y el selector nocturno real (`academic-night`) del sitio. */
-.thesis-extension-post .post3-figure.data-visualization {
+:is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization {
   @include post3-viz.light-theme;
   box-sizing: border-box;
-  width: min(100%, var(--measure));
+  width: min(100%, var(--editorial-col, var(--measure)));
+  margin-inline: 0;
   padding: 0;
   border-block: 1px solid var(--c3-viz-grid);
   border-inline: 0;
@@ -1860,7 +1868,7 @@ html[data-theme="academic-night"] p.table-caption {
   font-family: var(--c3-viz-font-family);
 }
 
-html[data-theme="academic-night"] .thesis-extension-post .post3-figure.data-visualization {
+html[data-theme="academic-night"] :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization {
   @include post3-viz.dark-theme;
   /* El panel exterior usa el lienzo nocturno; `surface` queda reservado para
      capas internas de la figura y no introduce una segunda tinta negra. */
@@ -1868,28 +1876,28 @@ html[data-theme="academic-night"] .thesis-extension-post .post3-figure.data-visu
   box-shadow: none;
 }
 
-.thesis-extension-post .post3-figure.data-visualization .post3-theme-link {
+:is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization .post3-theme-link {
   display: block;
   width: 100%;
   border-radius: 0;
 }
 
-.thesis-extension-post .post3-figure.data-visualization picture,
-.thesis-extension-post .post3-figure.data-visualization img.post3-theme-image {
+:is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization picture,
+:is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization img.post3-theme-image {
   display: block;
   width: 100%;
 }
 
-.thesis-extension-post .post3-figure.data-visualization img.post3-theme-image {
+:is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization img.post3-theme-image {
   height: auto;
 }
 
-.thesis-extension-post .post3-figure.data-visualization :focus-visible {
+:is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization :focus-visible {
   --focus-ring: var(--c3-viz-focus);
   --focus-ring-offset: 3px;
 }
 
-.thesis-extension-post .post3-figure.data-visualization figcaption {
+:is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization figcaption {
   max-width: 100%;
   padding: 0.75rem 0 0.2rem;
   color: var(--c3-viz-muted);
@@ -1898,19 +1906,19 @@ html[data-theme="academic-night"] .thesis-extension-post .post3-figure.data-visu
   text-align: start;
 }
 
-.thesis-extension-post .post3-figure .figure-data {
+:is(.thesis-extension-post, .post3-evidence) .post3-figure .figure-data {
   display: block;
   margin-top: 0.35rem;
 }
 
-.thesis-extension-post .post3-figure .figure-data a {
+:is(.thesis-extension-post, .post3-evidence) .post3-figure .figure-data a {
   color: var(--c3-viz-accent);
   font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .thesis-extension-post .post3-figure.data-visualization,
-  .thesis-extension-post .post3-figure.data-visualization * {
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization,
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization * {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
@@ -1919,15 +1927,15 @@ html[data-theme="academic-night"] .thesis-extension-post .post3-figure.data-visu
 }
 
 @media (prefers-contrast: more) {
-  .thesis-extension-post .post3-figure.data-visualization,
-  html[data-theme="academic-night"] .thesis-extension-post .post3-figure.data-visualization {
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization,
+  html[data-theme="academic-night"] :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization {
     --focus-ring-width: 4px;
     border-width: 2px;
     box-shadow: none;
   }
 
-  .thesis-extension-post .post3-figure.data-visualization .post3-theme-link,
-  .thesis-extension-post .post3-figure.data-visualization .figure-data a {
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization .post3-theme-link,
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization .figure-data a {
     text-decoration-line: underline;
     text-decoration-thickness: max(0.12em, 2px);
     text-underline-offset: 0.18em;
@@ -1936,8 +1944,8 @@ html[data-theme="academic-night"] .thesis-extension-post .post3-figure.data-visu
 }
 
 @media (forced-colors: active) {
-  .thesis-extension-post .post3-figure.data-visualization,
-  html[data-theme="academic-night"] .thesis-extension-post .post3-figure.data-visualization {
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization,
+  html[data-theme="academic-night"] :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization {
     border: 2px solid CanvasText;
     color: CanvasText;
     background: Canvas;
@@ -1945,32 +1953,32 @@ html[data-theme="academic-night"] .thesis-extension-post .post3-figure.data-visu
     forced-color-adjust: auto;
   }
 
-  .thesis-extension-post .post3-figure.data-visualization figcaption {
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization figcaption {
     color: CanvasText;
   }
 
-  .thesis-extension-post .post3-figure.data-visualization .post3-theme-link,
-  .thesis-extension-post .post3-figure.data-visualization .figure-data a {
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization .post3-theme-link,
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization .figure-data a {
     color: LinkText;
     text-decoration-line: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.18em;
   }
 
-  .thesis-extension-post .post3-figure.data-visualization :focus-visible {
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization :focus-visible {
     --focus-ring: Highlight;
     --focus-ring-offset: 3px;
   }
 
-  .thesis-extension-post .post3-figure.data-visualization img.post3-theme-image {
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization img.post3-theme-image {
     box-sizing: border-box;
     border: 1px solid CanvasText;
   }
 }
 
 @media print {
-  .thesis-extension-post .post3-figure.data-visualization,
-  html[data-theme="academic-night"] .thesis-extension-post .post3-figure.data-visualization {
+  :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization,
+  html[data-theme="academic-night"] :is(.thesis-extension-post, .post3-evidence) .post3-figure.data-visualization {
     --c3-viz-canvas: #ffffff;
     --c3-viz-surface: #ffffff;
     --c3-viz-ink: #000000;
@@ -2125,7 +2133,7 @@ html[data-theme="academic-night"] .thesis-extension-post .post3-figure.data-visu
    prosa. Si una tabla necesita más espacio, conserva su ancho intrínseco y se
    desplaza dentro de este contenedor; no ensancha el ritmo editorial. */
 .thesis-extension-post .page__content > .tabla-desliza {
-  inline-size: min(100%, var(--measure));
+  inline-size: min(100%, var(--editorial-col, var(--measure)));
   margin-inline: 0;
 }
 
@@ -2192,7 +2200,7 @@ html[data-theme="academic-night"] .tabla-desliza {
    En escritorio la tabla comparte exactamente la medida de la prosa. En móvil
    conserva un suelo legible y desplaza solo su propio contenedor. */
 .post3-evidence .page__content > .tabla-desliza {
-  inline-size: min(100%, var(--measure));
+  inline-size: min(100%, var(--editorial-col, var(--measure)));
   border-block: 1px solid var(--c3-viz-grid, #cbd3d9);
   background: none;
 }
@@ -2201,7 +2209,7 @@ html[data-theme="academic-night"] .tabla-desliza {
 .page__content .thesis-series-nav {
   box-sizing: border-box;
   width: 100%;
-  max-width: var(--measure);
+  max-width: min(100%, var(--editorial-col, var(--measure)));
   margin: 1.25rem 0 1.15rem;
   padding: 0.7rem 0;
   border-block: 1px solid var(--c3-viz-grid, #cbd3d9);
@@ -2240,7 +2248,7 @@ html[data-theme="academic-night"] .tabla-desliza {
 .page__content .notice--info.thesis-takeaway {
   box-sizing: border-box;
   width: 100%;
-  max-width: var(--measure);
+  max-width: min(100%, var(--editorial-col, var(--measure)));
   margin: 1.1rem 0 1.35rem;
   padding: 1.05rem 1.3rem;
   font-family: inherit;
@@ -2350,16 +2358,30 @@ html[data-theme="academic-night"] .tabla-desliza {
   }
 }
 
-/* Relato y anexos I–V: párrafos justificados con partición por idioma;
-   las listas y recuadros de síntesis/glosario conservan alineación natural. */
-.thesis-extension-post.post3-evidence .page__content p {
+/* Relato y anexos I–V + artículos post3-evidence: párrafos justificados con partición
+   por idioma desde 48em; en móvil estrecho (<48em) pasan a alineación natural para evitar
+   ríos de espacio medidos (30–63,5 px). Las listas, leyendas y recuadros conservan start. */
+.post3-evidence .page__content > p:where(:not(.small):not(.table-caption):not(.fc-gloss-hint)),
+.thesis-extension-post.post3-evidence .page__content p:where(:not(.small):not(.table-caption):not(.fc-gloss-hint)),
+.page__content > p.text-justify {
   text-align: justify;
   hyphens: auto;
+  text-wrap: pretty;
 }
 
+.post3-evidence .page__content li,
 .thesis-extension-post.post3-evidence .page__content li {
   text-align: start;
   hyphens: none;
+}
+
+@media (max-width: 47.99em) {
+  .post3-evidence .page__content > p:where(:not(.small):not(.table-caption):not(.fc-gloss-hint)),
+  .thesis-extension-post.post3-evidence .page__content p:where(:not(.small):not(.table-caption):not(.fc-gloss-hint)),
+  .page__content > p.text-justify {
+    text-align: start;
+    hyphens: none;
+  }
 }
 
 /* Cápsulas clickeables de definiciones y ejemplos (patrón SIVUST globalizado,
@@ -2537,10 +2559,12 @@ html[data-theme="academic-night"] .page__content .fc-gloss.is-open .fc-bubble {
   }
 }
 
-/* Figuras III–IV: usar toda la columna disponible; la medida de lectura de
-   los párrafos no debe estrechar las escalas ni las etiquetas del gráfico. */
+/* Figuras en riel editorial: alineadas exactamente con la columna de lectura
+   (66ch en escritorio, 100 % fluido en laptop y móvil) para eliminar saltos
+   del borde derecho respecto a títulos, prosa y tablas. */
 .thesis-extension-post.post3-evidence .post3-figure.data-visualization {
-  width: 100%;
+  width: min(100%, var(--editorial-col, var(--measure)));
+  margin-inline: 0;
 }
 
 /* A 320 px, 12 px laterales dejan 296 px al SVG móvil (mínimo 294).
@@ -4579,13 +4603,143 @@ html:not([data-theme="academic-night"]) .page__content .evidence-carousel--styli
    Un solo token para todo el sitio; tests/test_ux_transversal_contract.py lo exige.
    No toca figuras, tablas ni carruseles, que conservan el ancho de la columna. */
 :root {
-  --measure: 62ch;
+  --measure: 66ch;
 }
 .page__content > p,
 .page__content > ul,
 .page__content > ol,
 .page__content > blockquote {
-  max-inline-size: var(--measure);
+  max-inline-size: min(100%, var(--editorial-col, var(--measure)));
+}
+
+/* Riel editorial unificado (66ch resuelto una vez en .page__content via --editorial-col):
+   mantiene el borde derecho alineado entre encabezados, párrafos, leyendas de tabla,
+   avisos, código, figuras, tablas y notas, dejando opt-in los escenarios anchos
+   (.territorial-evidence, .evidence-carousel, .rag-knowledge-graph, .post5-launch-card). */
+.page__content > :is(
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  hr,
+  .post-takeaway,
+  .notice,
+  .notice--primary,
+  .notice--info,
+  .notice--warning,
+  .notice--success,
+  .notice--danger,
+  .como-citar,
+  details,
+  .editorial-equation,
+  .editorial-guide,
+  .editorial-callout,
+  div.highlighter-rouge,
+  pre,
+  .tabla-desliza,
+  .tabla-desliza__hint,
+  .footnotes,
+  .post-references,
+  .thesis-series-nav
+) {
+  max-inline-size: min(100%, var(--editorial-col, var(--measure)));
+}
+
+.page__content > figure {
+  inline-size: min(100%, var(--editorial-col, var(--measure)));
+  max-inline-size: min(100%, var(--editorial-col, var(--measure)));
+  margin-inline: 0;
+}
+
+.page__content > :is(h2, h3, h4) {
+  text-wrap: balance;
+  scroll-margin-top: 4.5rem;
+}
+
+/* Componentes editoriales reutilizables (ecuación conceptual, guía de lectura,
+   recuadro contextual y apéndice plegable), gobernados por tokens del tema. */
+.page__content .editorial-equation,
+.page__content .editorial-guide,
+.page__content .editorial-callout {
+  margin: 1.25rem 0;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--callout-line);
+  border-left: 3px solid var(--accent-info);
+  border-radius: 0.5rem;
+  background: var(--callout-bg);
+  color: var(--callout-ink);
+}
+
+.page__content .editorial-equation {
+  border-left-width: 4px;
+  border-left-color: var(--accent-success);
+}
+
+.page__content .editorial-guide {
+  margin: 1.25rem 0 0.75rem;
+}
+
+.page__content :is(.editorial-equation, .editorial-guide, .editorial-callout) p {
+  margin: 0 0 0.45rem;
+  text-align: start;
+  hyphens: none;
+}
+
+.page__content :is(.editorial-equation, .editorial-guide, .editorial-callout) p:last-child {
+  margin-bottom: 0;
+}
+
+.page__content :is(.editorial-equation, .editorial-guide, .editorial-callout) ul {
+  margin: 0.3rem 0 0.45rem;
+  padding-left: 1.2rem;
+}
+
+.page__content :is(.editorial-equation, .editorial-guide, .editorial-callout) li {
+  margin-bottom: 0.25rem;
+  text-align: start;
+  hyphens: none;
+}
+
+.page__content :is(.editorial-equation, .editorial-guide, .editorial-callout) a {
+  color: var(--ui-link);
+}
+
+.page__content .editorial-equation__formula {
+  font-family: $code-font-family;
+  font-size: 0.94em;
+  font-weight: 600;
+  margin: 0.45rem 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--callout-line);
+  border-radius: 0.375rem;
+  background: var(--ui-tint);
+  color: var(--callout-ink);
+  overflow-x: auto;
+}
+
+.page__content details.editorial-details {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--callout-line);
+  border-radius: 0.5rem;
+  background: var(--callout-bg);
+  color: var(--callout-ink);
+  font-size: 0.94em;
+}
+
+.page__content details.editorial-details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-block-size: 24px;
+}
+
+.page__content details.editorial-details[open] > summary {
+  margin-bottom: 0.65rem;
+}
+
+.page__content details.editorial-details a {
+  color: var(--ui-link);
 }
 
 /* Objetivos táctiles del pie: 14 px de alto en móvil, bajo el mínimo de 24 px de WCAG 2.5.8. */
@@ -5519,6 +5673,109 @@ html[data-theme="academic-night"] .lightbox__img {
   @keyframes lightbox-in {
     from { opacity: 0; transform: scale(0.98); }
     to { opacity: 1; transform: none; }
+  }
+}
+
+/* ── Modo Cine para figuras animadas (_includes/cinema-video.html) ─────────
+   Muestra una sola figura estática (fallback SVG/PNG) y abre el MP4 1080p en
+   un <dialog class="lightbox lightbox--cinema"> nativo gobernado por tokens. */
+.page__content .cinema-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--ui-line-soft);
+  background: var(--ui-surface);
+}
+
+.page__content .cinema-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 36px;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--ui-strong-bg);
+  border-radius: 999px;
+  background: var(--ui-strong-bg);
+  color: var(--ui-strong-fg);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.page__content .cinema-trigger__icon {
+  flex: none;
+}
+
+.page__content .cinema-zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--ui-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ui-link);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.page__content .cinema-zoom-btn:hover {
+  background: var(--ui-tint);
+  border-color: var(--ui-link);
+  color: var(--ui-ink);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .page__content .cinema-trigger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--ui-shadow);
+  }
+}
+
+.lightbox--cinema {
+  width: min(94vw, 1440px);
+  max-inline-size: min(94vw, 1440px);
+  max-block-size: 94vh;
+}
+
+.lightbox--cinema::backdrop {
+  background: rgba(9, 11, 24, 0.92);
+}
+
+.lightbox__figure--cinema {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.lightbox__video {
+  display: block;
+  width: 100%;
+  max-inline-size: min(92vw, 1400px);
+  max-block-size: 82vh;
+  border-radius: 0.5rem;
+  background: #090b18;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+.no-js .cinema-bar {
+  display: none;
+}
+
+@media print {
+  .cinema-bar {
+    display: none;
   }
 }
 

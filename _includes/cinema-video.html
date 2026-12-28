@@ -1,0 +1,55 @@
+{%- assign cv_lang = include.lang | default: page.lang | default: site.active_lang | default: 'es' -%}
+{%- assign cv_dir = include.asset_dir | default: '/assets/images/' -%}
+{%- assign cv_fig = include.fig_base -%}
+{%- assign cv_vid = include.video_base -%}
+{%- assign cv_fmt = include.img_format | default: 'svg' -%}
+{%- if cv_fmt == 'png' -%}
+  {%- assign cv_mime = 'image/png' -%}
+{%- else -%}
+  {%- assign cv_mime = 'image/svg+xml' -%}
+{%- endif -%}
+{%- assign cv_light_hi = cv_dir | append: cv_fig | append: '-' | append: cv_lang | append: '-light-desktop.' | append: cv_fmt | relative_url -%}
+{%- assign cv_dark_hi = cv_dir | append: cv_fig | append: '-' | append: cv_lang | append: '-dark-desktop.' | append: cv_fmt | relative_url -%}
+{%- assign cv_light_mob = cv_dir | append: cv_fig | append: '-' | append: cv_lang | append: '-light-mobile.' | append: cv_fmt | relative_url -%}
+{%- assign cv_dark_mob = cv_dir | append: cv_fig | append: '-' | append: cv_lang | append: '-dark-mobile.' | append: cv_fmt | relative_url -%}
+{%- assign cv_light_png = cv_dir | append: cv_fig | append: '-' | append: cv_lang | append: '-light-desktop.png' | relative_url -%}
+{%- assign cv_dark_png = cv_dir | append: cv_fig | append: '-' | append: cv_lang | append: '-dark-desktop.png' | relative_url -%}
+{%- assign cv_vid_light = cv_dir | append: cv_vid | append: '-' | append: cv_lang | append: '-light.mp4' | relative_url -%}
+{%- assign cv_vid_dark = cv_dir | append: cv_vid | append: '-' | append: cv_lang | append: '-dark.mp4' | relative_url -%}
+{%- assign cv_poster_light = cv_dir | append: cv_vid | append: '-' | append: cv_lang | append: '-light-poster.webp' | relative_url -%}
+{%- assign cv_poster_dark = cv_dir | append: cv_vid | append: '-' | append: cv_lang | append: '-dark-poster.webp' | relative_url -%}
+{%- if cv_lang == 'en' -%}
+  {%- assign cv_play_label = include.play_label | default: 'Play animation in cinema mode (1080p)' -%}
+  {%- assign cv_zoom_label = include.zoom_label | default: 'Zoom static figure' -%}
+  {%- assign cv_source_prefix = 'Source:' -%}
+  {%- assign cv_png_light_label = 'PNG light' -%}
+  {%- assign cv_png_dark_label = 'PNG dark' -%}
+  {%- assign cv_rss_label = 'Watch 1080p animation on 3cucharadas.cl' -%}
+{%- else -%}
+  {%- assign cv_play_label = include.play_label | default: 'Ver animación en modo cine (1080p)' -%}
+  {%- assign cv_zoom_label = include.zoom_label | default: 'Ampliar figura fija' -%}
+  {%- assign cv_source_prefix = 'Fuente:' -%}
+  {%- assign cv_png_light_label = 'PNG claro' -%}
+  {%- assign cv_png_dark_label = 'PNG oscuro' -%}
+  {%- assign cv_rss_label = 'Ver animación 1080p en 3cucharadas.cl' -%}
+{%- endif -%}
+<figure class="post3-figure data-visualization cinema-figure" id="{{ include.id }}">
+  <a class="post3-theme-link" href="{{ cv_light_hi }}" data-light-href="{{ cv_light_hi }}" data-dark-href="{{ cv_dark_hi }}">
+    <picture class="post3-theme-picture">
+      <source class="post3-theme-source" media="(max-width: 47.99em)" srcset="{{ cv_light_mob }}" data-light-srcset="{{ cv_light_mob }}" data-dark-srcset="{{ cv_dark_mob }}" type="{{ cv_mime }}">
+      <source class="post3-theme-source" media="(min-width: 48em)" srcset="{{ cv_light_hi }}" data-light-srcset="{{ cv_light_hi }}" data-dark-srcset="{{ cv_dark_hi }}" type="{{ cv_mime }}">
+      <img class="post3-theme-image" src="{{ cv_light_png }}" data-light-src="{{ cv_light_png }}" data-dark-src="{{ cv_dark_png }}" width="{{ include.width | default: 1400 }}" height="{{ include.height | default: 820 }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+    </picture>
+  </a>
+  <div class="cinema-bar">
+    <button type="button" class="cinema-trigger" data-video-light="{{ cv_vid_light }}" data-video-dark="{{ cv_vid_dark }}" data-poster-light="{{ cv_poster_light }}" data-poster-dark="{{ cv_poster_dark }}" data-video-title="{{ include.video_title | default: include.alt | escape }}" aria-label="{{ cv_play_label }}: {{ include.video_title | default: include.alt | escape }}">
+      <svg class="cinema-trigger__icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 2.5l10 5.5-10 5.5z"/></svg>
+      <span>{{ cv_play_label }}</span>
+    </button>
+    <button type="button" class="cinema-zoom-btn" data-zoom-figure="{{ include.id }}">{{ cv_zoom_label }}</button>
+  </div>
+  <figcaption>
+    {{ include.caption }}
+    <span class="figure-data">{{ cv_source_prefix }} {{ include.source }}{% if include.csv_path %} · <a href="{{ include.csv_path | relative_url }}">CSV</a>{% endif %} · <a href="{{ cv_light_png }}">{{ cv_png_light_label }}</a> · <a href="{{ cv_dark_png }}">{{ cv_png_dark_label }}</a>{% if include.rss_url %} · <a href="{{ include.rss_url }}">{{ cv_rss_label }}</a>{% endif %}</span>
+  </figcaption>
+</figure>

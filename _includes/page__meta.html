@@ -20,7 +20,7 @@ también en la portada. Dejarlo aquí lo duplicaría en cada post.
 
     {% if document.read_time %}
       {% assign words_per_minute = document.words_per_minute | default: site.words_per_minute | default: 200 %}
-      {% assign words = document.content | strip_html | number_of_words %}
+      {% assign words = document.content | reading_word_count %}
       {% comment %} La división es entera: de words_per_minute a 2×−1 palabras da 1, y ahí va el singular. {% endcomment %}
       {% assign minutes = words | divided_by: words_per_minute %}
 

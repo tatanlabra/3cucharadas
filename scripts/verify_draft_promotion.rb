@@ -100,7 +100,7 @@ module DraftPromotionCheck
 
   def scoped_thesis_justification?(stylesheet)
     stylesheet.match?(
-      /\.thesis-extension-post\.post3-evidence\s+\.page__content\s+p\s*\{\s*text-align:\s*justify;\s*hyphens:\s*auto;/
+      /\.thesis-extension-post\.post3-evidence\s+\.page__content\s+p(?::where\([^)]*\))?(?:\s*,[^{]*)?\s*\{\s*text-align:\s*justify;\s*hyphens:\s*auto;/m
     )
   end
 

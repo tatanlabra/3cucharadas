@@ -16,6 +16,14 @@ class JekyllToDevtoTest < Minitest::Test
     JekyllToDevto.transform(markdown, canonical_url: CANONICAL_URL, page: page).body
   end
 
+  def test_meme_include_becomes_ironic_text_without_image
+    result = transform('{% include meme.html image_path="/assets/m.png" alt="x" credito="xkcd no. 882" ' \
+                       'fuente="https://xkcd.com/882/" texto="I tried 20 colours." %}')
+
+    assert_includes result, "I tried 20 colours. ([xkcd no. 882](https://xkcd.com/882/))"
+    refute_includes result, "/assets/m.png"
+  end
+
   def test_absolutizes_relative_url_in_markdown_and_html
     source = <<~MARKDOWN
       [Post I]({{ '/first/' | relative_url }})
