@@ -247,7 +247,7 @@
   function lightbox() {
     var selector = "a[href$='.jpg'],a[href$='.jpeg'],a[href$='.JPG'],a[href$='.png'],a[href$='.gif'],a[href$='.webp'],a[href$='.svg']";
     document.querySelectorAll(selector).forEach(function (a) {
-      if (a.querySelector(":scope > img")) a.classList.add("image-popup");
+      if (a.querySelector(":scope > img, :scope > picture > img")) a.classList.add("image-popup");
     });
     var links = Array.prototype.slice.call(document.querySelectorAll("a.image-popup"));
     if (!links.length || typeof HTMLDialogElement !== "function") return;
@@ -308,7 +308,7 @@
     dialog.setAttribute("aria-label", t.cinemaTitle);
     dialog.innerHTML =
       '<figure class="lightbox__figure lightbox__figure--cinema">' +
-        '<video class="lightbox__video" controls playsinline preload="metadata"></video>' +
+        '<video class="lightbox__video" controls muted playsinline preload="auto"></video>' +
         '<figcaption class="lightbox__caption"></figcaption>' +
       '</figure>' +
       '<button type="button" class="lightbox__close" aria-label="' + t.close + '">×</button>';
@@ -318,6 +318,7 @@
     var caption = dialog.querySelector(".lightbox__caption");
     var closeBtn = dialog.querySelector(".lightbox__close");
     var lastTrigger = null;
+    var currentSrc = "";
 
     function isDark() {
       return document.documentElement.getAttribute("data-theme") === "academic-night";
@@ -330,14 +331,16 @@
       var poster = (dark && button.getAttribute("data-poster-dark")) || button.getAttribute("data-poster-light") || "";
       var title = button.getAttribute("data-video-title") || "";
       if (!src) return;
+      currentSrc = src;
       video.pause();
       if (poster) video.setAttribute("poster", poster);
       else video.removeAttribute("poster");
-      video.src = src;
+      video.muted = true;
+      video.setAttribute("src", src);
       video.setAttribute("aria-label", title || t.cinemaTitle);
       caption.textContent = title;
       dialog.showModal();
-      video.currentTime = 0;
+      video.load();
       var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!reduced) {
         var promise = video.play();
@@ -345,7 +348,20 @@
       }
     }
 
+    video.addEventListener("error", function () {
+      if (!dialog.open || !currentSrc) return;
+      var msg = lang === "en" ? "Could not play inline. Open MP4 directly" : "No se pudo reproducir aquí. Abrir MP4 directo";
+      caption.textContent = "";
+      var link = document.createElement("a");
+      link.href = currentSrc;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = msg;
+      caption.appendChild(link);
+    });
+
     function cleanup() {
+      currentSrc = "";
       video.pause();
       video.removeAttribute("src");
       video.load();

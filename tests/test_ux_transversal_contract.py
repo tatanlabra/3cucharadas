@@ -1240,8 +1240,27 @@ class UxTransversalContract(unittest.TestCase):
         include = ROOT / "_includes" / "cinema-video.html"
         self.assertTrue(include.is_file(), "falta _includes/cinema-video.html")
         core = re.sub(r"/\*.*?\*/|//[^\n]*", "", rendered("assets/js/site-core.js"), flags=re.S)
-        for token in (".cinema-trigger", "lightbox--cinema", "data-video-dark", "data-video-light", "prefers-reduced-motion", "showModal"):
+        for token in (".cinema-trigger", "lightbox--cinema", "data-video-dark", "data-video-light", "prefers-reduced-motion", "showModal", "video.load()", "muted", ":scope > picture > img"):
             self.assertIn(token, core, f"site-core.js sin soporte Modo Cine para {token}")
+        mp4s = sorted((SITE / "assets" / "images").rglob("*.mp4"))
+        self.assertTrue(mp4s, "se esperaban animaciones .mp4 en _site/assets/images/")
+        for mp4 in mp4s:
+            data = mp4.read_bytes()
+            pos, atoms = 0, []
+            while pos + 8 <= len(data):
+                sz = int.from_bytes(data[pos:pos + 4], "big")
+                typ = data[pos + 4:pos + 8].decode("latin1")
+                if sz < 8:
+                    break
+                atoms.append(typ)
+                pos += sz
+            self.assertIn("moov", atoms, f"{mp4.name} sin átomo moov")
+            self.assertIn("mdat", atoms, f"{mp4.name} sin átomo mdat")
+            self.assertLess(
+                atoms.index("moov"),
+                atoms.index("mdat"),
+                f"{mp4.name} debe tener moov antes de mdat (+faststart) para arranque web/móvil",
+            )
         rules = css_rules_in_context(css())
         has_cinema_dialog = any(".lightbox--cinema" in sel for _, sel, _ in rules)
         self.assertTrue(has_cinema_dialog, "main.css sin reglas .lightbox--cinema")

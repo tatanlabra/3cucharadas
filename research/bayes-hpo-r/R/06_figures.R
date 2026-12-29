@@ -430,6 +430,17 @@ if (ANIM) {
     }
     av_encode_video(sort(list.files(tmp, full.names = TRUE)), output = file, framerate = fps,
                     vfilter = "format=yuv420p", codec = "libx264", verbose = FALSE)
+    # Normalizar a H.264 Main@L4.0, 24 fps y moov al inicio (+faststart) para compatibilidad web/móvil universal
+    if (nzchar(Sys.which("ffmpeg"))) {
+      web_tmp <- paste0(file, ".web.mp4")
+      rc <- system2("ffmpeg", c(
+        "-y", "-v", "error", "-i", file,
+        "-c:v", "libx264", "-profile:v", "main", "-level:v", "4.0",
+        "-pix_fmt", "yuv420p", "-r", "24", "-g", "48", "-crf", "22",
+        "-preset", "slow", "-movflags", "+faststart", "-an", web_tmp
+      ))
+      if (rc == 0L && file.exists(web_tmp)) file.rename(web_tmp, file)
+    }
     file.copy(poster_src, sub("\\.mp4$", "-poster.png", file), overwrite = TRUE)
     unlink(tmp, recursive = TRUE)
     cat("encoded", file, "\n")
