@@ -564,6 +564,11 @@
     devto_article_id: 5398930
     url_publicada: https://dev.to/tatanlabra/multi-agent-work-in-three-spoonfuls-part-v-autopoiesis-under-quotas-traceable-memory-and-pp2-temp-slug-2756330
     estado: borrador
+  - plataforma: linkedin
+    fecha: '2026-12-29'
+    url_publicada_en: https://lnkd.in/p/dk3j7n-z
+    estado: publicado
+    nota: 'Respuesta en inglés en hilo de comentarios propio (adaptación de funes + artículo EN + repo v3.2); declarado por el autor.'
 - slug: bayes-hiperparametros-r
   ref_interno: bayes-hiperparametros-r
   url_canonica: https://3cucharadas.cl/mlops/bayes-hiperparametros-r/

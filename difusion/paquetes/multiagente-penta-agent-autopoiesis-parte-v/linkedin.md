@@ -1,8 +1,21 @@
-# LinkedIn — Pack nativo (Prioridad 1 · español de Chile)
+# LinkedIn — Pack nativo (Prioridad 1 · español de Chile + respuesta EN)
 
-> Estado: **propuesta local** (esperando publicación canónica del borrador en `3cucharadas.cl`). No publicar enlaces al artículo hasta mover el borrador a `_posts/` y desplegar.
+> Estado canónico: **publicado y verificado** en `3cucharadas.cl`. Ninguna pieza de LinkedIn fue publicada automáticamente.
 
-## Adjunto principal recomendado (carrusel PDF nativo 4:5)
+## Respuesta a comentario propio en LinkedIn (EN · escueta · Prioridad 1a — hoy)
+
+Hilo objetivo: `https://lnkd.in/p/dk3j7n-z` (listo para copiar y pegar):
+
+> Quick follow-up: I ended up inspecting `funes` and adapting its core retrieval ideas into my own local harness rather than adopting it directly—keeping my privacy gates and adding 95% CI longitudinal tracking.
+>
+> Leaving the current audit and benchmarks here (plus the `v3.2` runnable companion), though only time and repeated runs will tell what real effects hold up:
+>
+> Write-up: https://3cucharadas.cl/en/ia/productividad/desarrollo/multiagente-penta-agent-autopoiesis-parte-v/?utm_source=linkedin&utm_medium=comment&utm_campaign=autopoiesis_parte_v
+> Repo (`v3.2`): https://github.com/tatanlabra/penta-agent
+
+---
+
+## Adjunto principal recomendado para el post nativo (carrusel PDF nativo 4:5 · espaciar 24 h tras `bayes-hiperparametros-r`)
 
 - **Carrusel editorial 5 láminas (vectorial, Fira Sans embebida, enlace UTM clickeable):**
   `linkedin/out/carrusel-linkedin.pdf` (verificado `passed: true`, inspección visual 5/5 en `linkedin/out/visual-review.json`).

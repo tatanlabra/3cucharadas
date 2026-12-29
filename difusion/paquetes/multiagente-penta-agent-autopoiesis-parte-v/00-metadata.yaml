@@ -1,7 +1,9 @@
 ref: multiagente-penta-agent-autopoiesis-parte-v
-estado_canonico: draft_ready_no_publicado
-draft_es: _posts/2026-12-27-multiagente-penta-agent-autopoiesis-parte-v.md
-draft_en: _posts/2026-12-27-multiagente-penta-agent-autopoiesis-parte-v-en.md
+estado_canonico: publicado_canonico_verificado
+publicado_canonico_en: "2026-12-28"
+pipeline_ci_verificado: "gitlab#516 (3257527234)"
+post_es: _posts/2026-12-27-multiagente-penta-agent-autopoiesis-parte-v.md
+post_en: _posts/2026-12-27-multiagente-penta-agent-autopoiesis-parte-v-en.md
 canonical_url_es_objetivo: https://3cucharadas.cl/ia/productividad/desarrollo/multiagente-penta-agent-autopoiesis-parte-v/
 canonical_url_en_objetivo: https://3cucharadas.cl/en/ia/productividad/desarrollo/multiagente-penta-agent-autopoiesis-parte-v/
 repo_companion_publico: https://github.com/tatanlabra/penta-agent
@@ -9,7 +11,7 @@ repo_companion_tag: v3.2
 tipo_pieza: bitacora_tecnica_con_resultados
 reclamo_central: "La autopoiesis en agentes no se instala y se cierra: es deriva continua forzada por cuotas finitas (Maturana/Varela, Luhmann y Ashby), con mapa trazable de memoria (Mem0 sin framework, Graphiti, Letta, funes y DuckDB en memoria sin archivo persistente sobre 183.157 filas en 3,3–3,8 s), alternativas 0-cuota medidas con IC 95 % (Capa 1: 11x) y migraciones a prueba (Rust en Capa 3 cayó de 3,12x en disco frío a 1,92x [1,78–2,24] en reposo caliente y el monitor lo marcó rollback_candidate), más 68 P0/P1 cerrados en código (y 9 P0 en diseño) por tres familias de IA."
 creado_en: "2026-12-27"
-actualizado_en: "2026-12-28"
+actualizado_en: "2026-12-29"
 visuales_difusion:
   og_webp: assets/images/heroes-v2/multiagente-penta-agent-autopoiesis-parte-v/og-1200x630.webp
   linkedin_carousel_pdf: difusion/paquetes/multiagente-penta-agent-autopoiesis-parte-v/linkedin/out/carrusel-linkedin.pdf
@@ -20,35 +22,45 @@ visuales_difusion:
   linkedin_slide_3_capa1_pareto_png: difusion/paquetes/multiagente-penta-agent-autopoiesis-parte-v/media/slide-03-capa1-pareto.png
   linkedin_slide_4_rust_tridente_png: difusion/paquetes/multiagente-penta-agent-autopoiesis-parte-v/media/slide-04-rust-y-tridente.png
 canales:
+  linkedin_comment_en:
+    prioridad: 1
+    idioma: en
+    hilo_objetivo: "https://lnkd.in/p/dk3j7n-z"
+    estado: publicado_declarado_por_autor
+    fecha: "2026-12-29"
+    utm: "?utm_source=linkedin&utm_medium=comment&utm_campaign=autopoiesis_parte_v"
   linkedin:
     prioridad: 1
     idioma: es-CL
     adjunto_principal: difusion/paquetes/multiagente-penta-agent-autopoiesis-parte-v/linkedin/out/carrusel-linkedin.pdf
-    estado: propuesta_local_pendiente_publicacion_canonica
+    estado: propuesta_local_espaciar_24h_tras_bayes
     utm: "?utm_source=linkedin&utm_medium=carousel&utm_campaign=autopoiesis_parte_v"
+  devto:
+    prioridad: 2
+    idioma: en
+    devto_article_id: 5398930
+    estado: borrador_remoto_creado_por_ci_pendiente_revision_humana
+    nota: "No duplicar: devto-syndication.yml creó borrador remoto #5398930 en _data/distribucion.yml."
   hn:
     prioridad: 2
     idioma: en
-    estado: propuesta_local_pendiente_publicacion_canonica
+    estado: propuesta_local_lista_envio_humano
     tipo_envio: envio_normal_no_show_hn
   twir:
     prioridad: 2
     idioma: en
-    estado: propuesta_local_pendiente_publicacion_canonica
+    estado: propuesta_local_lista_envio_humano
     archivo: twir.md
   medium:
     prioridad: 3
     idioma: en
-    estado: propuesta_local_pendiente_publicacion_canonica
-  devto:
-    prioridad: 3
-    idioma: en
-    estado: propuesta_local_pendiente_publicacion_canonica
+    estado: propuesta_local_ola_2
   reddit_localllama:
     prioridad: 4
     idioma: en
-    estado: propuesta_local_pendiente_publicacion_canonica
+    estado: bloqueado_pendiente_reglas_humanas
     reglas_pendientes_lectura_humana: true
   bluesky_mastodon_x:
-    prioridad: 4
-    estado: propuesta_local_pendiente_publicacion_canonica
+    prioridad: 3
+    estado: programado_systemd_2026-12-29T07:44:00-03:00
+    unit: difusion-autopoiesis-parte-v-0744.timer
