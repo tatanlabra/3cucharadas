@@ -428,6 +428,7 @@
       #DatosAbiertos y facet clickable); verificado vía API pública.'
       #DatosAbiertos y facet clickable); verificado vía API pública.'
       #DatosAbiertos y facet clickable); verificado vía API pública.'
+      #DatosAbiertos y facet clickable); verificado vía API pública.'
   - plataforma: x
     fecha: '2026-11-01'
     url_publicada: https://x.com/tatanlabra/status/2116991976646082665
@@ -568,7 +569,8 @@
     fecha: '2026-12-29'
     url_publicada_en: https://lnkd.in/p/dk3j7n-z
     estado: publicado
-    nota: 'Respuesta en inglés en hilo de comentarios propio (adaptación de funes + artículo EN + repo v3.2); declarado por el autor.'
+    nota: Respuesta en inglés en hilo de comentarios propio (adaptación de funes +
+      artículo EN + repo v3.2); declarado por el autor.
 - slug: bayes-hiperparametros-r
   ref_interno: bayes-hiperparametros-r
   url_canonica: https://3cucharadas.cl/mlops/bayes-hiperparametros-r/
@@ -589,11 +591,10 @@
     url_publicada_en: https://bsky.app/profile/labra.bsky.social/post/3n5reyse2s72c
     estado: publicado
     nota: Hilo bilingüe (raíz ES + autorrespuesta EN) con tarjeta OG y facets DID/hashtag
-      (@latinrconf.bsky.social, @posit.co, @rpodcast.bsky.social); verificado vía API
-      pública.
+      (@latinrconf.bsky.social, @posit.co, @rpodcast.bsky.social); verificado vía
+      API pública.
   - plataforma: rweekly
     fecha: '2026-12-28'
     url_publicada_en: https://github.com/rweekly/rweekly.org/pull/2245
     estado: pendiente
-    nota: PR #2245 abierto en rweekly/rweekly.org (draft.md 2027-W01, Insights) y PR
-      #2246 para alta de feed-r.xml en rss_feeds.csv (https://github.com/rweekly/rweekly.org/pull/2246).
+    nota: PR
