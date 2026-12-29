@@ -260,16 +260,7 @@ hogares <- rsh[, .(tramo = first(TRAMO_CSE), n_pers = .N, ocupados = sum(TRABAJO
 
 ---
 
-## Límites y reproducibilidad
-
-Seis cautelas delimitan lo que este ejercicio permite afirmar:
-
-- **Un conjunto de datos, una familia de árboles y un presupuesto.** Los resultados de la carrera valen para este problema tabular de ~73.000 hogares con baja afinabilidad y 50 evaluaciones; en redes neuronales, pipelines condicionales o presupuestos distintos el orden entre afinadores puede invertirse.
-- **RMSE frente a ordenamiento ordinal.** Aunque en el corte de dos perillas ambos criterios tuvieron una correlación de Spearman de −0,986, no repetí la carrera completa optimizando directamente la tau-b.
-- **Depuración previa del pipeline y validación temporal.** Ambos exámenes se ejecutaron una vez durante la depuración técnica inicial del pipeline antes de fijar la corrida definitiva, y la muestra de junio de 2026 puede compartir hogares con diciembre de 2025. Además, el Ministerio agrupó categorías raras por privacidad y eligió diciembre como la mejor de 1.000 extracciones (MDSF 2026[^mdsf2026]).
-- **Partición fresca frente a validación anidada.** El control H5 usa una segunda partición única del entrenamiento y no reemplaza una validación cruzada anidada completa.
-- **Interpretabilidad predictiva, no causalidad.** Tanto TreeSHAP como LIME explican la mecánica del modelo ajustado sobre variables correlacionadas; no estiman impactos causales de la escolaridad, el género o la vivienda sobre el ingreso real.
-- **Aproximación indirecta frente a clasificación administrativa real.** Dejar fuera del cupo fijo a cerca de 239 de cada 1.000 hogares del tramo 40 en diciembre —ilustrado por el Caso C— recuerda por qué la literatura de PMT (Brown, Ravallion y van de Walle 2018[^brown2018]) advierte contra usar proxies observables como sustituto de registros administrativos de ingreso.
+## Reproducibilidad
 
 Todo el experimento es reproducible desde el directorio [`research/bayes-hpo-r`](https://github.com/tatanlabra/3cucharadas/tree/main/research/bayes-hpo-r): `R/01_data.R` descarga directamente desde BIDAT los CSV oficiales de [diciembre de 2025](https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/df71a718-d849-4c2b-8cb5-c69585b44a58/resource/15ba35ba-356c-4089-aac1-cf936bd3632e/download/rsh_bidat_20251201_cor_reg171032.csv) y [junio de 2026](https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/f78246ba-c9ae-42a7-b4c0-94c36b41738e/resource/adef244d-efcd-48fc-859e-6167e3571f9b/download/rsh_muestra_junio2026_reg170842.csv) (junto al [diccionario actualizado](https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/df71a718-d849-4c2b-8cb5-c69585b44a58/resource/bd0c4817-8fd3-43be-9d9e-388c7be99bda/download/diccionario_rsh_muestra_actualizada.csv)) y comprueba sus sumas SHA-256; `run_all.sh` ejecuta el pipeline completo de punta a punta —modelos base, corte bidimensional, carrera de afinadores, análisis, TreeSHAP/LIME y generación de las siete figuras, videos HD 1080p y portada determinista sin píxeles de IA—. Las versiones exactas del entorno quedan fijadas en `environment.yml` y `conda-lock.txt` (R 4.5.3, tune 2.1.0, GauPro 0.2.18, LightGBM 4.7.0, glmnet y mlr3mbo 0.3.3).
 {: .text-justify}

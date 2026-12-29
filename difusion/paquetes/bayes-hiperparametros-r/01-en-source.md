@@ -36,6 +36,6 @@ Refitting all 50 winners on the full training set and scoring them on December 2
 
 ## Limits and an Open Invitation
 
-This benchmark covers one ~73,000-household tabular dataset, one gradient-boosted tree family with low tunability, and a 50-trial budget; both test waves were checked once during initial pipeline debugging before the final run, June 2026 may partially overlap December 2025, fresh-split checks do not replace full nested CV, and neither TreeSHAP nor LIME identifies causal effects.
+This benchmark covers one 73,259-household training tabular dataset, one gradient-boosted tree family with low tunability, and a 50-trial budget; both test waves were checked once during initial pipeline debugging before the final run, June 2026 may partially overlap December 2025, fresh-split checks do not replace full nested CV, and neither TreeSHAP nor LIME identifies causal effects.
 
 Bayesian optimisation remains the right tool when fits are slow, valleys are narrow, and evaluations run sequentially; when fits take seconds and cores are free, a Latin hypercube gets you to the same out-of-sample floor without sequential overhead. I invite readers to take the reproducible protocol in [`research/bayes-hpo-r`](https://github.com/tatanlabra/3cucharadas/tree/main/research/bayes-hpo-r) and test it on their own datasets to keep building empirical evidence on where Bayes truly pulls ahead.

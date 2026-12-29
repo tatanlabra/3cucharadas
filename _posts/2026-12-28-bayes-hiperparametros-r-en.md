@@ -502,16 +502,7 @@ hh <- rsh[, .(tramo = first(TRAMO_CSE), n_pers = .N, employed = sum(TRABAJO == 1
 
 ---
 
-## Limits and reproducibility
-
-Six boundaries define what this experiment can and cannot claim:
-
-- **One dataset, one tree family, one budget.** Tuning conclusions apply to this ~73,000-household tabular problem with low tunability and 50 evaluations; deep networks, conditional pipelines, or different budgets can reverse the ranking.
-- **RMSE versus ordinal ranking.** Although RMSE and tau-b correlated at Spearman −0.986 on the two-knob slice, I did not run the full six-knob race directly on tau-b.
-- **Prior debugging check and temporal validation.** Both evaluation sets were scored once during initial pipeline debugging before locking the final run, and June 2026 may partially overlap December 2025 households. The Ministry also collapsed rare categories for privacy and chose December as the best of 1,000 draws (MDSF 2026[^mdsf2026]).
-- **Fresh partition versus nested CV.** H5 uses a single additional partition of training data rather than full nested cross-validation.
-- **Predictive interpretability, not causality.** TreeSHAP and LIME decompose the fitted model across correlated observables; they do not identify causal effects of schooling, gender, or housing on true income.
-- **Indirect proxy versus administrative classification.** Omitting roughly 239 bracket-40 households per 1,000 under fixed coverage in December—vividly illustrated by Case C—underscores why the PMT literature (Brown, Ravallion, and van de Walle 2018[^brown2018]) warns against treating observable proxies as substitutes for administrative income records.
+## Reproducibility
 
 Everything is reproducible from [`research/bayes-hpo-r`](https://github.com/tatanlabra/3cucharadas/tree/main/research/bayes-hpo-r): `R/01_data.R` fetches the official BIDAT CSV files directly for [December 2025](https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/df71a718-d849-4c2b-8cb5-c69585b44a58/resource/15ba35ba-356c-4089-aac1-cf936bd3632e/download/rsh_bidat_20251201_cor_reg171032.csv) and [June 2026](https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/f78246ba-c9ae-42a7-b4c0-94c36b41738e/resource/adef244d-efcd-48fc-859e-6167e3571f9b/download/rsh_muestra_junio2026_reg170842.csv) (alongside the [updated official codebook](https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/df71a718-d849-4c2b-8cb5-c69585b44a58/resource/bd0c4817-8fd3-43be-9d9e-388c7be99bda/download/diccionario_rsh_muestra_actualizada.csv)) and checks SHA-256 sums; `run_all.sh` executes the full end-to-end pipeline—baselines, two-dimensional slice, full tuner race, analysis, exact TreeSHAP and tabular LIME, and rendering of all seven figures, 1080p videos, and the deterministic zero-AI-pixel hero. Exact package versions are pinned in `environment.yml` and `conda-lock.txt` (R 4.5.3, tune 2.1.0, GauPro 0.2.18, LightGBM 4.7.0, glmnet, and mlr3mbo 0.3.3).
 {: .text-justify}
