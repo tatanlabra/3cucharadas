@@ -245,7 +245,7 @@ píxel). Para subir de resolución una portada que ya existe, ampliar gana a reg
 ## Enlaces
 
 - Plantilla del prompt: `penta-agent/skills/publicacion-externa/references/notebooklm-podcast.md`
-- Mapa de difusión: `docs/flujo-difusion.md`
+- Mapa de difusión: `difusion/docs/flujo-difusion.md` (solo local)
 - Custodia de binarios: `docs/gobernanza-repositorio.md`
 - Purga de caché: `docs/purga-cache-cloudflare.md`
 - Portadas y su manifiesto: `~/.local/state/3cucharadas/source-masters/podcast-portada/`

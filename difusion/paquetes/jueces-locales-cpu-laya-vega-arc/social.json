@@ -1,4 +1,0 @@
-{
-  "es": "En 3 cucharadas puse a prueba en mi i7-8550U un comité 2-de-3 de clasificadores locales (Laya, VegaML y Arc Decide) frente a un cross-encoder NLI (DeBERTa-v3-small en ONNX INT8): cuándo votar mejora una decisión y cuándo solo la paraliza en CPU. #IA",
-  "en": "In 3 spoonfuls, I benchmarked a 2-of-3 committee of local classifiers (Laya, VegaML, and Arc Decide) against an NLI cross-encoder (DeBERTa-v3-small in ONNX INT8) on my i7-8550U CPU: when voting improves a decision and when it only paralyzes it. #AI"
-}

@@ -21,8 +21,8 @@ tracked_forbidden_patterns:
   - ".jekyll-cache/**"
   - ".sass-cache/**"
   - "assets/data/catastro_sii/local/**"
-  - "difusion/state/**"
-  - "difusion/**/*.pdf"
+  # Difusión es solo local desde el 2026-12-29: ningún archivo suyo se versiona aquí.
+  - "difusion/**"
   # El sitio dejo de alojar capsulas de audio el 2026-09-15: se publican como
   # episodios de podcast. Volver a versionar un binario de audio debe exigir
   # editar este contrato, no colarse en un commit distraido.
@@ -56,14 +56,6 @@ owned_large_files:
     owner: editorial-fronteras-chile
     role: figura-cartografica-qgis-240dpi-tema-oscuro-en
     retention: conservar-mientras-el-post-fronteras-chile-la-enlace
-  difusion/paquetes/costos-cierre-escolar-trayectorias/linkedin/assets/hero.png:
-    owner: editorial-tesis-post3
-    role: portada-derivada-del-hero-canonico-para-pdf-nativo
-    retention: conservar-con-source-lock-y-recibos-mientras-el-carrusel-se-distribuya
-  difusion/paquetes/cierre-escolar-educacion-superior-causal-ml/linkedin/assets/hero.png:
-    owner: editorial-tesis-post4
-    role: portada-derivada-del-hero-canonico-para-pdf-nativo
-    retention: conservar-con-source-lock-y-recibos-mientras-el-carrusel-se-distribuya
   assets/data/tesis-scientific-reset/post4-public-projection.json:
     owner: editorial-tesis-post4
     role: proyeccion-publica-agregada-para-verificar-resultados-y-cobertura
@@ -269,3 +261,5 @@ falsified_by:
     observation: "Observado rojo el 2026-09-06: orphan.bin de 12 bytes superó el umbral fixture de 10 sin dueño; el proceso salió 1. El fixture equivalente con owned.bin declarado salió 0."
   - test: nested_worktree
     observation: "Observado rojo el 2026-09-06: activos/prueba/.git produjo nested_git_metadata y forbidden_worktree_root con salida 1; el fixture limpio salió 0."
+  - test: difusion_versionada
+    observation: "Observado rojo el 2026-12-29: con difusion/ todavía en el índice, el patrón difusion/** dio tracked_generated_path y salida 1; retirada del índice, el mismo comando salió 0."

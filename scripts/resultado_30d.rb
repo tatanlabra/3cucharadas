@@ -7,7 +7,7 @@
 #
 # El campo estaba en cada publicacion y SIEMPRE vacio. No era un dato pendiente
 # de llegar: nadie lo escribia y nadie lo leia --buscado en todo el repositorio el
-# 2026-09-05, solo aparecia aqui y en `docs/distribucion.md`, que lo describe--.
+# 2026-09-05, solo aparecia aqui y en `difusion/docs/distribucion.md`, que lo describe--.
 # Un campo asi miente por omision el dia que alguien lea el null como «no hubo
 # alcance» en vez de «no se midio nunca».
 #

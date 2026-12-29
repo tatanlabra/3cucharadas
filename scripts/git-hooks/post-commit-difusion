@@ -60,7 +60,7 @@ while IFS= read -r ref; do
     # hook también nombra la comunidad de Reddit y el canal manual que corresponden.
     printf '%s\n' "$salida" | grep -E -- '— (listo|pendiente-verificar):' || true
     printf 'difusion: después del despliegue, ejecutar scripts/post_push_difusion.sh %s (simulacro por defecto).\n' "$ref"
-    printf 'difusion: runbook y recuperación: docs/flujo-difusion.md#runbook-reproducible-para-un-lanzamiento-social\n'
+    printf 'difusion: runbook y recuperación: difusion/docs/flujo-difusion.md#runbook-reproducible-para-un-lanzamiento-social\n'
   else
     printf 'difusion: no se pudo resolver destinos para %s (%s)\n' \
       "$ref" "$(printf '%s' "$salida" | tail -1)"

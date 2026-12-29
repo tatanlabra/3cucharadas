@@ -1,4 +1,0 @@
-{
-  "es": "En la parte IV de Multiagentes en 3 cucharadas muestro por qué un LLM aislado carece de re-entry y resistencia interna, y cómo armé en penta-agent un circuito de autopoiesis con memoria híbrida en 70 ms y un banco determinista en Harness2 sin llamadas a modelo. #IA",
-  "en": "In Part IV of Multi-agent work in three spoonfuls, I show why a standalone LLM lacks re-entry and internal resistance, and how I built a governed autopoiesis loop in penta-agent with 70 ms hybrid memory and a deterministic Harness2 testbed with zero model calls. #AI"
-}

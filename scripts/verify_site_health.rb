@@ -58,10 +58,17 @@ begin
   run.call('whitespace', %w[git diff --check])
   run.call('governance', %w[ruby scripts/verify_repo_governance.rb --strict])
   run.call('visual-assets', %w[ruby scripts/verify_visual_assets.rb --strict])
-  run.call('diffusion-coherence', %w[ruby scripts/verify_difusion_coherente.rb --all-declared] + ['--root', root])
-  run.call('diffusion-coherence-legacy', %w[ruby scripts/verify_difusion_coherente.rb multiagente-penta-agent-memoria-gobernada-poc] + ['--root', root])
-  run.call('thesis-historical-diffusion', %w[python3 scripts/verify_thesis_historical_diffusion.py], { 'PYTHONDONTWRITEBYTECODE' => '1' })
-  run.call('test-thesis-historical-diffusion', %w[python3 -m unittest discover -s tests -p test_verify_thesis_historical_diffusion.py], { 'PYTHONDONTWRITEBYTECODE' => '1' })
+  # difusion/ es solo local (no se versiona): en un clon limpio o en CI no hay piezas que contrastar.
+  if Dir.exist?(File.join(root, 'difusion/paquetes'))
+    run.call('diffusion-coherence', %w[ruby scripts/verify_difusion_coherente.rb --all-declared] + ['--root', root])
+    run.call('diffusion-coherence-legacy', %w[ruby scripts/verify_difusion_coherente.rb multiagente-penta-agent-memoria-gobernada-poc] + ['--root', root])
+    run.call('thesis-historical-diffusion', %w[python3 scripts/verify_thesis_historical_diffusion.py], { 'PYTHONDONTWRITEBYTECODE' => '1' })
+    run.call('test-thesis-historical-diffusion', %w[python3 -m unittest discover -s tests -p test_verify_thesis_historical_diffusion.py], { 'PYTHONDONTWRITEBYTECODE' => '1' })
+  else
+    %w[diffusion-coherence diffusion-coherence-legacy thesis-historical-diffusion test-thesis-historical-diffusion].each do |id|
+      record.call(id, 'NO_APLICA', 'difusion/ es solo local y no existe en este clon')
+    end
+  end
   run.call('distribution-policy', %w[ruby scripts/verify_distribution_done.rb --policy-only])
   %w[verify_difusion_coherente verify_visual_assets_mobile site_health polyglot_doctor math_keyboard jekyll_to_devto verify_distribution_done reconciliar_distribucion verify_repo_governance devto_draft_policy devto_noop ai_disclosure series_title_convention].each do |test|
     run.call("test-#{test}", ['ruby', "tests/test_#{test}.rb"])

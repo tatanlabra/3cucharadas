@@ -36,6 +36,8 @@ conserva como espejo público, respaldo y redirector de la URL histórica
 `https://tatanlabra.github.io/3cucharadas/`, no como hosting productivo del
 contenido principal.
 
+La carpeta `difusion/` es solo local: no se versiona en este repositorio público.
+
 Para revisar mensajes de difusión antes de publicarlos, ejecutar
 `scripts/difusion-review-url.sh`. El comando levanta o reutiliza el visor local,
 detecta el último borrador disponible en `difusion/state/drafts` e imprime una

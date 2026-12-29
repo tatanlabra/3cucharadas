@@ -71,8 +71,17 @@ class SiteHealthTest < Minitest::Test
     end
   end
 
-  def test_source_profile_runs_declared_and_legacy_diffusion_scopes
+  # difusion/ es solo local: se prueba con y sin la carpeta sobre una raíz propia,
+  # para que el resultado no dependa de la máquina.
+  def source_checks(with_difusion:)
     Dir.mktmpdir do |dir|
+      site = File.join(dir, 'site')
+      FileUtils.mkdir_p(site)
+      Dir.children(ROOT).each do |entry|
+        next if entry == 'difusion'
+        File.symlink(File.join(ROOT, entry), File.join(site, entry))
+      end
+      FileUtils.mkdir_p(File.join(site, 'difusion/paquetes')) if with_difusion
       stub = <<~'SH'
         #!/bin/sh
         exit 0
@@ -85,13 +94,27 @@ class SiteHealthTest < Minitest::Test
       report = File.join(dir, 'report.json')
       env = { 'PATH' => "#{dir}:/usr/bin:/bin" }
       output, status = Open3.capture2e(env, RbConfig.ruby, File.join(ROOT, 'scripts/verify_site_health.rb'),
-                                      '--profile', 'source', '--root', ROOT, '--report', report)
+                                      '--profile', 'source', '--root', site, '--report', report)
       assert status.success?, output
-      checks = JSON.parse(File.read(report)).fetch('checks').to_h { |check| [check.fetch('id'), check] }
-      assert_equal ['ruby', 'scripts/verify_difusion_coherente.rb', '--all-declared', '--root', ROOT],
+      yield JSON.parse(File.read(report)).fetch('checks').to_h { |check| [check.fetch('id'), check] }, site
+    end
+  end
+
+  def test_source_profile_marks_diffusion_as_not_applicable_without_local_folder
+    source_checks(with_difusion: false) do |checks, _site|
+      %w[diffusion-coherence diffusion-coherence-legacy thesis-historical-diffusion test-thesis-historical-diffusion].each do |id|
+        assert_equal 'NO_APLICA', checks.fetch(id).fetch('status')
+      end
+      assert_equal 'PASS', checks.fetch('distribution-policy').fetch('status')
+    end
+  end
+
+  def test_source_profile_runs_declared_and_legacy_diffusion_scopes
+    source_checks(with_difusion: true) do |checks, site|
+      assert_equal ['ruby', 'scripts/verify_difusion_coherente.rb', '--all-declared', '--root', site],
                    checks.fetch('diffusion-coherence').fetch('command')
       assert_equal ['ruby', 'scripts/verify_difusion_coherente.rb',
-                    'multiagente-penta-agent-memoria-gobernada-poc', '--root', ROOT],
+                    'multiagente-penta-agent-memoria-gobernada-poc', '--root', site],
                    checks.fetch('diffusion-coherence-legacy').fetch('command')
       assert_equal ['python3', 'scripts/verify_thesis_historical_diffusion.py'],
                    checks.fetch('thesis-historical-diffusion').fetch('command')
