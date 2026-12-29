@@ -164,6 +164,35 @@ if Dir.exist?(microsite_dir)
   abort "Catastro SII Brecha exceeds #{catastro_max_bytes} bytes: #{microsite_bytes}" if microsite_bytes > catastro_max_bytes
 end
 
+fronteras_dir = File.join(site_dir, "fronteras-explorador")
+if Dir.exist?(fronteras_dir)
+  %w[index.html data/explorer.json data/explorer.en.json data/current-communes.pmtiles fonts/FiraSans-Regular-sub.woff2].each do |relative|
+    abort "Fronteras explorer asset is missing: #{relative}" unless File.file?(File.join(fronteras_dir, relative))
+  end
+  explorer_html = File.read(File.join(fronteras_dir, "index.html"))
+  referenced_bundles = explorer_html.scan(/(?:src|href)="\.?\/?(assets\/[^"?#]+)"/).flatten.uniq
+  abort "Fronteras explorer index.html declares no Vite bundles" if referenced_bundles.empty?
+  referenced_bundles.each do |bundle_rel|
+    abort "Fronteras explorer Vite bundle missing: #{bundle_rel}" unless File.file?(File.join(fronteras_dir, bundle_rel))
+  end
+  abort "Fronteras explorer was localized under /en" if Dir.exist?(File.join(site_dir, "en", "fronteras-explorador"))
+  pmtiles_count = Dir.glob(File.join(fronteras_dir, "data", "**", "*.pmtiles")).length
+  abort "Fronteras explorer PMTiles inventory drifted: #{pmtiles_count}" unless pmtiles_count == 79
+end
+
+%w[
+  _drafts/2026-11-14-fronteras-chile.md
+  _drafts/2026-11-14-fronteras-chile-en.md
+].each do |draft_rel|
+  draft_path = File.join(source_root, draft_rel)
+  next unless File.file?(draft_path)
+
+  head = File.read(draft_path)[/\A---\s*\n(.*?)\n---/m, 1] || ""
+  if head.match?(/^data_provenance:\s*simulated\s*$/) && !head.match?(/^published:\s*false\s*$/)
+    abort "Simulated draft must enforce published: false (INV-NO-PUBLISH-SIM): #{draft_rel}"
+  end
+end
+
 avaluo_math_documents = {
   "datos/python/territorio/avaluo-vulnerabilidad-unidad-vecinal/index.html" => {
     post: "_posts/2026-07-26-avaluo-vulnerabilidad-unidad-vecinal.md",

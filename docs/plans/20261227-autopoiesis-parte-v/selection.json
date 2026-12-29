@@ -1,0 +1,20 @@
+{
+  "multiagente-penta-agent-autopoiesis-parte-v": {
+    "visual_id": "multiagente-penta-agent-autopoiesis-parte-v",
+    "source": "docs/plans/20261227-autopoiesis-parte-v/evidence/images/sources/hero-parte-v-source.png",
+    "ai_generated": true,
+    "provenance_status": "generated_this_revision",
+    "tool": "ImageGen de OpenAI mediante Codex",
+    "provider": "OpenAI",
+    "interface": "Codex",
+    "og_centering": [0.70, 0.5],
+    "note": {
+      "es": "Ilustración conceptual; no representa la arquitectura técnica ni resultados experimentales medidos.",
+      "en": "Conceptual illustration; it does not represent the technical architecture or measured experimental results."
+    },
+    "alt": {
+      "es": "Tres prismas ópticos dispuestos en triángulo que inspeccionan dos anillos concéntricos de memoria —cian interior y violeta exterior— mientras un haz verde cruza una compuerta calibrada y una chispa defectuosa magenta es desviada antes de cerrar el circuito.",
+      "en": "Three optical prisms arranged in a triangle inspecting two concentric glass memory rings—cyan inside and violet outside—as a green beam clears a calibrated gate while a defective magenta spark is deflected before closing the loop."
+    }
+  }
+}

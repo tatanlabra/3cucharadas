@@ -1,0 +1,19 @@
+{
+  "vaciamiento-escolar-reconversion-cuidados": {
+    "source": "/home/ende/Descargas/programaciones/.worktrees/3cucharadas-imagenes-candidatas/vaciamiento-openai-01.png",
+    "visual_id": "vaciamiento-escolar-reconversion-cuidados",
+    "ai_generated": true,
+    "provenance_status": "generated_this_revision",
+    "tool": "ImageGen de OpenAI mediante Codex",
+    "provider": "OpenAI",
+    "interface": "Codex",
+    "alt": {
+      "es": "Ilustración conceptual nocturna de una escuela pública bajo la cordillera cuyos espacios se conectan en tres halos cálidos: aula activa, sala cuna comunitaria y centro de día accesible para personas mayores.",
+      "en": "Conceptual night-time illustration of a public school beneath the Andes whose spaces connect into three warm hubs: an active classroom, a community nursery, and an accessible day-care center for older adults."
+    },
+    "note": {
+      "es": "Ilustración conceptual generada con ImageGen de OpenAI mediante Codex; no representa un establecimiento real ni metros cuadrados medidos.",
+      "en": "Conceptual illustration generated with OpenAI ImageGen through Codex; it does not depict a real school or measured floor area."
+    }
+  }
+}
