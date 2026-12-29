@@ -563,3 +563,25 @@
     devto_article_id: 5398930
     url_publicada: https://dev.to/tatanlabra/multi-agent-work-in-three-spoonfuls-part-v-autopoiesis-under-quotas-traceable-memory-and-pp2-temp-slug-2756330
     estado: borrador
+- slug: bayes-hiperparametros-r
+  ref_interno: bayes-hiperparametros-r
+  url_canonica: https://3cucharadas.cl/mlops/bayes-hiperparametros-r/
+  titulo_usado: 'Hiperparámetros con Bayes en 3 cucharadas (II): qué pasa al correr
+    cinco afinadores en R'
+  publicaciones:
+  - plataforma: mastodon
+    fecha: '2026-12-28'
+    url_publicada: https://mastodon.social/@asiole/117866728488502742
+    url_publicada_en: https://mastodon.social/@asiole/117866728549266982
+    estado: publicado
+    nota: Hilo bilingüe (raíz ES + autorrespuesta EN) con fig1-race PNG y alt-text,
+      menciones @Posit@fosstodon.org y @rpodcast@podcastindex.social; verificado vía
+      API pública.
+  - plataforma: bluesky
+    fecha: '2026-12-28'
+    url_publicada: https://bsky.app/profile/labra.bsky.social/post/3n5reyqqdc627
+    url_publicada_en: https://bsky.app/profile/labra.bsky.social/post/3n5reyse2s72c
+    estado: publicado
+    nota: Hilo bilingüe (raíz ES + autorrespuesta EN) con tarjeta OG y facets DID/hashtag
+      (@latinrconf.bsky.social, @posit.co, @rpodcast.bsky.social); verificado vía API
+      pública.

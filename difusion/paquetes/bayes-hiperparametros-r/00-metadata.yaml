@@ -8,7 +8,7 @@ canonico_en: "https://3cucharadas.cl/en/mlops/bayes-hiperparametros-r/"
 feed_r: "https://3cucharadas.cl/feed-r.xml"
 repo: "https://github.com/tatanlabra/3cucharadas/tree/main/research/bayes-hpo-r"
 fecha_preparacion: "2026-12-28"
-estado_post: "borrador_local_en_revision"
+estado_post: "publicado_verificado"
 utm_campaign: "bayes_hpo_r"
 seo_valor: "alto_en_es_medio_en_en"
 regla_sindicacion: "En español no se republica texto completo (proteger cola larga RSH/CSE/BIDAT); en inglés se preparan piezas diferenciadas con desfase sugerido de 7-10 días tras publicación canónica y canonical_url explícita."
@@ -28,10 +28,15 @@ canales:
     utm: "?utm_source=linkedin&utm_medium=carousel&utm_campaign=bayes_hpo_r"
     cadencia_sugerida: "D+1"
   social_corto:
-    estado: "propuesta_local"
+    estado: "publicado_verificado_mastodon_bluesky"
     archivo: "social-corto.md"
     redes: [bluesky, mastodon, x]
-    cadencia_sugerida: "D+1"
+    urls_verificadas:
+      mastodon_es: "https://mastodon.social/@asiole/117866728488502742"
+      mastodon_en: "https://mastodon.social/@asiole/117866728549266982"
+      bluesky_es: "https://bsky.app/profile/labra.bsky.social/post/3n5reyqqdc627"
+      bluesky_en: "https://bsky.app/profile/labra.bsky.social/post/3n5reyse2s72c"
+    cadencia_sugerida: "D+0 Mastodon y Bluesky publicados y verificados; X pendiente manual"
   hn:
     estado: "propuesta_local"
     archivo: "hn.txt"
