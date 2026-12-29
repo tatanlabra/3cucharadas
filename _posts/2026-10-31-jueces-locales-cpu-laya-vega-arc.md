@@ -503,6 +503,12 @@ header:
     white-space: nowrap !important;
   }
 
+  /* Los identificadores largos se parten: sin esto ensanchan la tarjeta a 320 px. */
+  .page__content .duel-card code {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
   /* Justificado editorial en párrafos y listas narrativas (excluyendo tarjetas y figuras) */
   .page__content > p,
   .page__content > ul > li,
