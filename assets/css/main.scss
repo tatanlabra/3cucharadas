@@ -3673,6 +3673,8 @@ html[data-theme="academic-night"] .ai-disclosure a { color: #a8ccff; }
     .page__title { max-width: 24ch; font-size: 1.85rem; }
   }
 }
+/* hero-movil-fundido (2026-12-29): intermedio entre el fondo velado y la imagen apilada.
+   La imagen va arriba en 2:1, se funde con el fondo y el título monta su borde inferior. */
 @media (max-width: 767px) {
   .page__hero--overlay.page__hero--editorial {
     min-height: 0;
@@ -3688,7 +3690,7 @@ html[data-theme="academic-night"] .ai-disclosure a { color: #a8ccff; }
       z-index: 0;
       display: block;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 2 / 1;
       overflow: hidden;
       background: #090b18;
     }
@@ -3701,6 +3703,13 @@ html[data-theme="academic-night"] .ai-disclosure a { color: #a8ccff; }
       object-position: center center !important;
     }
 
+    .page__hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 11, 24, 0) 45%, rgba(9, 11, 24, 0.72) 78%, #090b18 100%);
+    }
+
     .page__hero-shade {
       display: none;
     }
@@ -3708,14 +3717,14 @@ html[data-theme="academic-night"] .ai-disclosure a { color: #a8ccff; }
     .wrapper {
       position: relative;
       z-index: 1;
-      padding-top: 1.15rem;
+      margin-top: -2.6rem;
+      padding-top: 0;
     }
 
     .page__title {
       max-width: 100%;
       font-size: 1.5rem;
       line-height: 1.2;
-      text-shadow: none;
     }
 
     .page__hero-caption {
