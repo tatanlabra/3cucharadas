@@ -36,12 +36,12 @@ resolver el digest vigente:
 TOKEN=$(curl -fsSL "https://auth.docker.io/token?service=registry.docker.io&scope=repository:library/ruby:pull" | jq -r .token)
 curl -fsSL -o /dev/null -D - -H "Authorization: Bearer $TOKEN" \
   -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json" \
-  https://registry-1.docker.io/v2/library/ruby/manifests/3.3 | grep -i docker-content-digest
+  https://registry-1.docker.io/v2/library/ruby/manifests/3.4 | grep -i docker-content-digest
 ```
 
 Reemplazar el digest en la línea `image:` y volver a correr el pipeline.
 
-**Reversión total** (`image: ruby:3.3`): se vuelve a aceptar que el mismo commit
+**Reversión total** (`image: ruby:3.4`): se vuelve a aceptar que el mismo commit
 construya con una base distinta cada semana. El build deja de ser reproducible.
 
 ## 2. `.gitlab-ci.yml` — Node por tarball verificado

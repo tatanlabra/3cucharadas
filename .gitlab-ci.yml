@@ -8,12 +8,12 @@
 # ese proveedor —o de la ruta hasta él— inyectaba código arbitrario en `public/`
 # sin dejar rastro en el repositorio.
 #
-# `ruby:3.3` es una etiqueta flotante: el mismo commit construía con una imagen
+# `ruby:3.4` es una etiqueta flotante: el mismo commit construía con una imagen
 # distinta cada semana. Fijar el digest hace el build reproducible y convierte
 # cualquier cambio de base en un cambio versionado y revisable. El costo es que
 # el digest hay que refrescarlo a mano cuando se quieran los parches de Debian
 # o de Ruby (ver docs/security/threat-model.md).
-image: ruby:3.3@sha256:81c61dc8558e6df057cb389cca2b511134427b4b0391c71b0d4d71460776890d
+image: ruby:3.4@sha256:91a3d72825fc895c2dc4a3216a5c354e67a6989ae1d009229bb6904d25ac9bf0
 
 variables:
   JEKYLL_ENV: "production"
@@ -21,14 +21,14 @@ variables:
   BUNDLE_DEPLOYMENT: "true"
   GIT_DEPTH: "50"   # mitiga rate limits y acelera fetch
   # Debe seguir a `.nvmrc` y a `engines.node` de package.json. Los SHA256 son los
-  # publicados por nodejs.org en https://nodejs.org/dist/v26.12.1/SHASUMS256.txt
+  # publicados por nodejs.org en https://nodejs.org/dist/v26.15.1/SHASUMS256.txt
   # y se copian aquí a propósito: verificar contra el SHASUMS256.txt descargado en
   # el mismo momento no prueba nada, porque quien pueda alterar el tarball también
   # puede alterar la lista. El valor fijado en el repositorio es el que sí es
   # revisable en un diff.
-  NODE_VERSION: "26.12.1"
-  NODE_SHA256_X64: "6170b2d474e1c626f43cff3adc118df9fe3b573258a4fc3d850c8dbc6b079bbd"
-  NODE_SHA256_ARM64: "42aa04922591ee5d4dbc7740d452621acf28508239daa512f5ee8c47ee224fdb"
+  NODE_VERSION: "26.15.1"
+  NODE_SHA256_X64: "382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae"
+  NODE_SHA256_ARM64: "47740c479c839dec174bfffccda8207540211c4d33031759fa168472f2fa6420"
 
 cache:
   paths:

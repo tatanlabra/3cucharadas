@@ -33,7 +33,7 @@
 # POR QUE REXML Y NO NOKOGIRI
 #
 # Nokogiri no es dependencia del proyecto: cero coincidencias en Gemfile.lock, y
-# anadirla obliga a tocar el lockfile y a compilar nativo sobre el ruby:3.3 fijado
+# anadirla obliga a tocar el lockfile y a compilar nativo sobre el ruby:3.4 fijado
 # por digest en CI. REXML es stdlib y ya se usa para parsear en
 # scripts/verify_site_artifact.rb:294-304. Comprobado el 2026-09-05: parsea las 63
 # tablas del sitio construido sin un solo fallo.

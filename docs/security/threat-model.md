@@ -48,7 +48,7 @@ se puede auditar después del hecho.
 
 Corrección aplicada:
 
-- Imagen base fijada por digest: `ruby:3.3@sha256:81c61dc…`.
+- Imagen base fijada por digest: `ruby:3.4@sha256:91a3d72…`.
 - Node instalado desde el tarball oficial de `nodejs.org` y verificado contra un
   SHA256 **declarado en `.gitlab-ci.yml`**, no descargado junto al archivo. Esa
   distinción es el punto: verificar contra el `SHASUMS256.txt` bajado en el mismo

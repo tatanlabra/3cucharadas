@@ -150,7 +150,7 @@ echo "Purga aceptada por la API."
 #     lo propaga y la asignacion MATA el script --con la purga ya gastada y sin verificar--
 #     sin imprimir nada. Pasa de verdad cuando la respuesta es chunked, un 304 o una pagina
 #     de error, que son justo los casos en los que hay que mirar.
-# (2) `rg` no existe en la imagen ruby:3.3; `grep` esta en cualquier parte.
+# (2) `rg` no existe en la imagen ruby:3.4; `grep` esta en cualquier parte.
 echo "Verificando en el borde..."
 sleep 5
 bad=0

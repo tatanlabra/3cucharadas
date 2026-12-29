@@ -1,8 +1,8 @@
 version: 1
 runtime:
-  node: "26.12.1"
+  node: "26.15.1"
   bundler: "4.0.3"
-  ruby_matrix: ["3.3", "3.4"]
+  ruby_matrix: ["3.4"]
 invariants:
   - Preserve original refs, working changes, approvals and canonical data.
   - Gates fail closed; missing evidence or tooling is inconclusive, never pass.
