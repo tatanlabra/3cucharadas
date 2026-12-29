@@ -426,6 +426,7 @@
       origen https://lnkd.in/p/dDN3D8NP; se registra la URL resuelta sin parámetros
       de rastreo.
       #DatosAbiertos y facet clickable); verificado vía API pública.'
+      #DatosAbiertos y facet clickable); verificado vía API pública.'
   - plataforma: x
     fecha: '2026-11-01'
     url_publicada: https://x.com/tatanlabra/status/2116991976646082665
@@ -551,3 +552,14 @@
     estado: publicado
     nota: Distribuido por el feed RSS de Spotify for Creators; URL canónica del programa
       verificada HTTP 200.
+- slug: multiagente-penta-agent-autopoiesis-parte-v
+  ref_interno: multiagente-penta-agent-autopoiesis-parte-v
+  url_canonica: https://3cucharadas.cl/en/ia/productividad/desarrollo/multiagente-penta-agent-autopoiesis-parte-v/
+  titulo_usado: 'Multi-agent work in three spoonfuls (part V): autopoiesis under quotas,
+    traceable memory, and migrations on trial'
+  publicaciones:
+  - plataforma: devto
+    fecha: '2026-12-29'
+    devto_article_id: 5398930
+    url_publicada: https://dev.to/tatanlabra/multi-agent-work-in-three-spoonfuls-part-v-autopoiesis-under-quotas-traceable-memory-and-pp2-temp-slug-2756330
+    estado: borrador
