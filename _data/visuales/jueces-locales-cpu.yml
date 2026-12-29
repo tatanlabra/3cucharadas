@@ -192,3 +192,11 @@ piezas:
   alt:
     es: Derivado ráster WebP móvil para DEV.to del diagrama D2 del colapso secuencial del panel de 3 jueces locales en CPU.
     en: Mobile WebP raster derivative for DEV.to of the D2 diagram of the sequential collapse of the 3-judge local CPU panel.
+- id: "xkcd-2236"
+  rol: "figura"
+  archivo: "assets/images/jueces-locales-cpu/xkcd-2236-is-it-christmas-667x628.png"
+  ancho: 667
+  alto: 628
+  estado: "publicable"
+  origen: "manual"
+  alt: {"es": "Viñeta de xkcd. Un cartel dice \"NO*\" y, debajo, \"*99,73 % de acierto\". Al pie: \"xkcd.com presenta un nuevo servicio '¿Es Navidad?' para competir con isitchristmas.com\".", "en": "xkcd comic. A sign reads \"NO*\" and, below, \"*99.73% accurate\". Caption: \"xkcd.com presents a new 'Is it Christmas' service to compete with isitchristmas.com.\""}

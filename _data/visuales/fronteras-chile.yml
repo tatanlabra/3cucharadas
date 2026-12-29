@@ -364,3 +364,11 @@ piezas:
   alt:
     es: Derivado ráster WebP para DEV.to de la Figura 5 (casos de quiebre entre UV contiguas La Florida–La Pintana y La Serena–Coquimbo, tema oscuro).
     en: WebP raster derivative for DEV.to of Figure 5 (contiguous Neighborhood Unit border jumps La Florida–La Pintana and La Serena–Coquimbo, dark theme).
+- id: "xkcd-1902"
+  rol: "figura"
+  archivo: "assets/images/fronteras-chile/xkcd-1902-state-borders-1480x1067.png"
+  ancho: 1480
+  alto: 1067
+  estado: "publicable"
+  origen: "manual"
+  alt: {"es": "Viñeta de xkcd. Mapa de Estados Unidos con correcciones en rojo a los límites estatales: \"Alinear a la cuadrícula\", \"Limpiar\", \"Enderezar para corregir errores de medición\", \"Entregar a Canadá\", \"¡Buena curva! Conservar\". Al pie: \"Dio miedo cuando los diseñadores gráficos tomaron el control del país, pero resultó que solo querían arreglar algunas cosas de los límites estatales que siempre les habían molestado\".", "en": "xkcd comic. Map of the United States with red corrections to the state borders: \"Align to grid\", \"Clean up\", \"Straighten to fix survey errors\", \"Give to Canada\", \"Good curve! Keep.\" Caption: \"It was scary when the graphic designers seized control of the country, but it turned out they just wanted to fix some things about the state borders that had always bothered them.\""}
