@@ -508,6 +508,10 @@ header:
     white-space: normal !important;
     overflow-wrap: anywhere;
   }
+  @media (max-width: 640px) {
+    .page__content .score-metric__head { white-space: normal; }
+    .page__content .score-metric__head strong { white-space: nowrap; }
+  }
 
   /* Justificado editorial en párrafos y listas narrativas (excluyendo tarjetas y figuras) */
   .page__content > p,
