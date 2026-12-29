@@ -1933,7 +1933,7 @@ async function initStandalone(root: HTMLElement): Promise<void> {
     style: resolved.style,
     bounds: CHILE_CONTINENTAL_BOUNDS,
     fitBoundsOptions: { padding: 28 },
-    minZoom: 3.1,
+    minZoom: 2, // con 3.1, en un mapa de 390 px de alto Arica y Magallanes quedaban fuera
     maxZoom: 16.5,
     preserveDrawingBuffer: true,
     locale: lang === "es" ? MAPLIBRE_LOCALE_ES : undefined,

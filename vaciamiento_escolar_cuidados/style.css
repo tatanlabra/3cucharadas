@@ -1325,7 +1325,10 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   .hero { padding-top: 24px; }
   .status-chip { display: none; }
   .card { padding: 16px; }
-  .map-canvas-shell { min-height: 390px; }
+  /* El rótulo va sobre el mapa, no encima: tapaba La Serena. */
+  .map-canvas-shell { min-height: 0; }
+  .map-canvas { position: relative; inset: auto; height: 460px; }
+  .vc-map-hud { position: static; max-width: none; border-width: 0 0 1px; border-radius: 0; }
   .preset-reset { margin-left: 0; }
 }
 

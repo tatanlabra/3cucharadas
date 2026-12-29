@@ -27,21 +27,29 @@
     document.head.appendChild(node);
   }
 
-  function buildIndex() {
-    if (typeof window.lunr !== "function" || typeof window.store === "undefined") {
-      return false;
+  // Un artículo por vez y devolviendo el control cada 12 ms: indexarlos de una vez
+  // congelaba la página al abrir el buscador (1,2 a 2,1 s en un teléfono lento).
+  // Mismos campos y pipeline que `lunr(fn)` sin el trimmer.
+  function buildIndex(onDone) {
+    var lunr = window.lunr;
+    if (typeof lunr !== "function" || typeof window.store === "undefined") {
+      onDone(false);
+      return;
     }
-    idx = window.lunr(function () {
-      this.field("title");
-      this.field("excerpt");
-      this.field("categories");
-      this.field("tags");
-      this.ref("id");
-      this.pipeline.remove(window.lunr.trimmer);
+    var builder = new lunr.Builder();
+    builder.pipeline.add(lunr.stopWordFilter, lunr.stemmer);
+    builder.searchPipeline.add(lunr.stemmer);
+    ["title", "excerpt", "categories", "tags"].forEach(function (name) { builder.field(name); });
+    builder.ref("id");
 
-      for (var item in window.store) {
-        if (!Object.prototype.hasOwnProperty.call(window.store, item)) continue;
-        this.add({
+    var items = Object.keys(window.store);
+    var next = 0;
+    function step() {
+      var start = performance.now();
+      while (next < items.length && performance.now() - start < 12) {
+        var item = items[next];
+        next += 1;
+        builder.add({
           title: window.store[item].title,
           excerpt: window.store[item].excerpt,
           categories: window.store[item].categories,
@@ -49,8 +57,16 @@
           id: item
         });
       }
-    });
-    return true;
+      if (next < items.length) {
+        window.setTimeout(step, 0);
+        return;
+      }
+      window.setTimeout(function () {
+        idx = builder.build();
+        onDone(true);
+      }, 0);
+    }
+    step();
   }
 
   function flushCallbacks() {
@@ -67,9 +83,14 @@
     }
     if (loadState === "loading") return;
 
-    if (buildIndex()) {
-      loadState = "ready";
+    var finish = function (ok) {
+      loadState = ok ? "ready" : "error";
       flushCallbacks();
+    };
+
+    if (typeof window.lunr === "function" && typeof window.store !== "undefined") {
+      loadState = "loading";
+      buildIndex(finish);
       return;
     }
 
@@ -87,13 +108,11 @@
 
     var loadStore = function () {
       if (typeof window.store !== "undefined") {
-        loadState = buildIndex() ? "ready" : "error";
-        flushCallbacks();
+        buildIndex(finish);
         return;
       }
       loadScript(storeSrc, function () {
-        loadState = buildIndex() ? "ready" : "error";
-        flushCallbacks();
+        buildIndex(finish);
       }, onFail);
     };
 
