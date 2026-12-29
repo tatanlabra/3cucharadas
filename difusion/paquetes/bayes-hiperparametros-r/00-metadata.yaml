@@ -14,13 +14,17 @@ seo_valor: "alto_en_es_medio_en_en"
 regla_sindicacion: "En español no se republica texto completo (proteger cola larga RSH/CSE/BIDAT); en inglés se preparan piezas diferenciadas con desfase sugerido de 7-10 días tras publicación canónica y canonical_url explícita."
 canales:
   r_weekly:
-    estado: "propuesta_local"
+    estado: "pr_abierto"
     archivo: "outreach-r-aggregators.md"
-    cadencia_sugerida: "D+0 tras deploy verificado HTTP 200"
+    pr_draft: "https://github.com/rweekly/rweekly.org/pull/2245"
+    pr_feed: "https://github.com/rweekly/rweekly.org/pull/2246"
+    fecha_envio: "2026-12-28"
+    nota: "PR #2245 en draft.md (2027-W01, Insights) y PR #2246 en rss_feeds.csv; pendientes de revisión editorial de R Weekly."
   r_bloggers:
-    estado: "propuesta_local"
+    estado: "en_espera_segundo_post_puro_r"
     archivo: "outreach-r-aggregators.md"
-    cadencia_sugerida: "D+0 tras verificar feed-r.xml HTTP 200 con content:encoded"
+    formulario: "https://docs.google.com/forms/d/e/1FAIpQLSeRbedx1kA00z6DgpVmZhG_3N_5wyNYq4sfTb2JsegTF8MDWg/viewform"
+    nota: "Pospuesto tras auditar el formulario oficial: exige feed SOLO con posts sobre R/código R y 2+ posts; hoy el 2.º ítem de feed-r.xml (fronteras-chile-en) no tiene código R en el cuerpo y usa SVG."
   linkedin_carrusel:
     estado: "propuesta_local"
     archivo: "linkedin/out/carrusel-linkedin.pdf"
