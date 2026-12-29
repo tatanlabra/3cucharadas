@@ -7,6 +7,9 @@ gem "jekyll", "~> 4.4"              # 4.4.1 a enero 2025
 # evita que un build limpio dependa de que la gema exista por accidente fuera
 # del bundle o de una caché Jekyll previa.
 gem "stringex", "~> 1.5"
+# Liquid 4 la carga sin declararla y en Ruby 3.4 ya no viene por defecto. Llegaba
+# de rebote por google-protobuf, que desde 4.37 no la trae.
+gem "bigdecimal", ">= 3.1", "< 5"
 gem "webrick", "~> 1.9", group: :development  # necesario para `jekyll serve` en Ruby 3+
 
 # Tema
