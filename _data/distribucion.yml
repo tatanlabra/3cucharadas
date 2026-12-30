@@ -571,6 +571,20 @@
     estado: publicado
     nota: Respuesta en inglés en hilo de comentarios propio (adaptación de funes +
       artículo EN + repo v3.2); declarado por el autor.
+  - plataforma: mastodon
+    fecha: '2026-12-30'
+    url_publicada: https://mastodon.social/@asiole/117875800009163751
+    url_publicada_en: https://mastodon.social/@asiole/117875800166164653
+    estado: publicado
+    nota: Hilo bilingüe (raíz ES + autorrespuesta EN) con fig2 Rust/Tridente y alt-text,
+      mención @simon@simonwillison.net y hashtags CamelCase; verificado vía API pública.
+  - plataforma: bluesky
+    fecha: '2026-12-30'
+    url_publicada: https://bsky.app/profile/labra.bsky.social/post/3n5vfw4muhd2k
+    url_publicada_en: https://bsky.app/profile/labra.bsky.social/post/3n5vfw6guzy2g
+    estado: publicado
+    nota: Hilo bilingüe (raíz ES + autorrespuesta EN) con tarjeta OG y facets DID/hashtag
+      (@duckdb.org, @qdrant.bsky.social, @rust-lang.org); verificado vía API pública.
 - slug: bayes-hiperparametros-r
   ref_interno: bayes-hiperparametros-r
   url_canonica: https://3cucharadas.cl/mlops/bayes-hiperparametros-r/
@@ -597,4 +611,10 @@
     fecha: '2026-12-28'
     url_publicada_en: https://github.com/rweekly/rweekly.org/pull/2245
     estado: pendiente
-    nota: PR
+    nota: 'PR #2245 abierto en rweekly/rweekly.org (draft.md 2027-W01, Insights) y
+      PR #2246 para alta de feed-r.xml en rss_feeds.csv.'
+  - plataforma: linkedin
+    fecha: '2026-12-30'
+    url_publicada: https://www.linkedin.com/posts/cristianlabra_rstats-estadistica-cienciadedatos-share-7544028743267438592-jtbn/
+    estado: publicado
+    nota: 'Publicación nativa ES (solo texto + menciones a centros de estudio PUC/UChile/USACH/CENIA/IMFD/ISCI/CEP/Espacio Público/GobLab UAI + enlace BIDAT y artículo); página pública verificada HTTP 200 con autor en el slug.'
