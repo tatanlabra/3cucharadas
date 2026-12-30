@@ -167,7 +167,8 @@ exclude:
   - "*.sublime-workspace"
   - vendor
   - public          # dir de salida de GitLab Pages; nunca tratarlo como fuente
-  - research/replica-tesis # metadatos y caché privados de revisión; no se sirven
+  - research/replica-tesis # metadatos y caché privados de revisión; no se sirven (gate C1)
+  - research        # paquetes de replicación enlazados a GitHub; no servir en /research ni /en/research
   - docs/contracts/evidence # recibos científicos para gates; no son contenido público
   # Una copia anidada del propio sitio no debe servirse jamas: Jekyll la compila
   # como contenido y sus plantillas arrastran referencias a assets que no existen

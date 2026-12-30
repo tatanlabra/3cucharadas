@@ -56,7 +56,7 @@ def main():
         report["jobs"] = [{key: row[key] for key in ("id", "name", "status", "web_url")} for row in jobs]
         if pipeline["status"] != "success":
             report["failures"].append("Pipeline is not successful")
-        for required in ("build_site", "pages"):
+        for required in ("pages",):
             if not any(row["name"] == required and row["status"] == "success" for row in jobs):
                 report["failures"].append(f"Missing successful {required} job")
         assets = set()

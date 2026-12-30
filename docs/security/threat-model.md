@@ -14,14 +14,14 @@ publicación. La configuración de Cloudflare y de NIC Chile se documenta en
 ```
 commit en main
    └─ push a origin (dos URLs: GitLab + GitHub)
-        ├─ GitLab CI  → build_site → jekyll build -d public → job pages → 3cucharadas.cl
+        ├─ GitLab CI  → job pages → jekyll build -d public → 3cucharadas.cl
         │                  ↑ aquí entra TODO lo externo: imagen base, Node, gemas,
         │                    paquetes npm y los feeds RSS de terceros
         └─ GitHub      → espejo público + redirector estático (gh-pages-redirect)
                            ↑ no toca el contenido de 3cucharadas.cl
 ```
 
-Todo lo que se ejecute dentro de `build_site` puede escribir en `public/`. Esa es
+Todo lo que se ejecute dentro del job `pages` puede escribir en `public/`. Esa es
 la frontera de confianza real.
 
 ---

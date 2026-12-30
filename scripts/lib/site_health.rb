@@ -34,9 +34,20 @@ module SiteHealth
     errors << 'node engines drift' unless package.dig('engines', 'node') == wanted
     errors << 'node lock engines drift' unless lock.dig('packages', '', 'engines', 'node') == wanted
     errors << 'bundler lock drift' unless gem_lock.match?(/BUNDLED WITH\s+#{Regexp.escape(expected.fetch('bundler'))}\s*\z/)
-    install = ci.fetch('build_site').fetch('script').grep(String).find { |cmd| cmd.start_with?('gem install bundler') }
+    install = ci.fetch('pages').fetch('script').grep(String).find { |cmd| cmd.start_with?('gem install bundler') }
     errors << 'bundler CI drift' unless install == "gem install bundler -v #{expected.fetch('bundler')} -N"
     errors
+  end
+
+  def self.release_pipeline_status(pipelines, jobs)
+    urls = pipelines.map { |p| p['web_url'] }.compact.join(', ')
+    return ['PASS', urls] if jobs.any? { |job| job['name'] == 'pages' && job['status'] == 'success' }
+
+    if jobs.any? { |job| job['name'] == 'validate_meta' && job['status'] == 'success' }
+      return ['FAIL', "SHA only ran validate_meta (metadata-only commit; no Pages deployment): #{urls}"]
+    end
+
+    ['FAIL', urls]
   end
 
   def self.validate_workflows(root)

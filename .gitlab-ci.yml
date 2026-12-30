@@ -31,22 +31,89 @@ variables:
   NODE_SHA256_ARM64: "47740c479c839dec174bfffccda8207540211c4d33031759fa168472f2fa6420"
 
 cache:
+  key:
+    files:
+      - Gemfile.lock
   paths:
     - vendor/bundle
 
 stages:
   - build
-  - deploy
   - audit
 
-build_site:
+# Rutas que afectan el artefacto publicado `public/` o los gates de construcción.
+# Cubierto por test de completitud en tests/test_site_health.rb para impedir que
+# una carpeta o archivo nuevo de `_data/` quede omitido por accidente.
+.site_changes: &site_changes
+  - assets/**/*
+  - _posts/**/*
+  - _drafts/**/*
+  - _pages/**/*
+  - _includes/**/*
+  - _layouts/**/*
+  - _sass/**/*
+  - _plugins/**/*
+  - _config.yml
+  - index.html
+  - favicon.ico
+  - robots.txt
+  - feed*.xml
+  - catastro_sii_brecha/**/*
+  - catastro_sii_brechas/**/*
+  - vaciamiento_escolar_cuidados/**/*
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - .nvmrc
+  - tsconfig*.json
+  - vite*.ts
+  - vitest*.ts
+  - .gitlab-ci.yml
+  - scripts/**/*
+  - tests/**/*
+  - _data/authors.yml
+  - _data/brand.yml
+  - _data/feed-topics.yml
+  - _data/feedly_news.json
+  - _data/image_variants.json
+  - _data/navigation.yml
+  - _data/referencias_enlaces.yml
+  - _data/seo_titles.yml
+  - _data/tesis_reset_figures.json
+  - _data/thesis_*.yml
+  - _data/ui-text.yml
+  - _data/visuales/**/*
+
+pages:
   stage: build
+  interruptible: true
   script:
     - ruby -v
     - apt-get update -y
     # `xz-utils` lo necesita `tar -J` para el tarball oficial de Node;
     # `python3-jsonschema` y `python3-referencing` los usa el validador DTCG 2025.10.
     - apt-get install -y --no-install-recommends ca-certificates curl python3 python3-jsonschema python3-pip python3-referencing python3-venv xz-utils
+    # Bundler + gemas cacheadas (~1 s) antes de `verify_site_health` porque
+    # `test_polyglot_doctor.rb` invoca `bundle exec jekyll doctor`.
+    - gem install bundler -v 4.0.3 -N
+    - bundle install
+    # Fail-fast en push/web: corre sobre el árbol fuente antes de Node/Vite/RSS/Jekyll.
+    # Si un post referencia una imagen inexistente, una pieza no publicable o rompe
+    # contratos de fuente, falla en ~20 s y no tras el build completo. En schedule
+    # (cron diario RSS) el árbol fuente no cambió respecto al último push.
+    - |
+      set -eu
+      if [ "${CI_PIPELINE_SOURCE:-}" != "schedule" ]; then
+        # La custodia de la edición anterior requiere su commit aun en clones
+        # superficiales. Obtener solo ese objeto histórico si queda fuera de GIT_DEPTH.
+        if ! git cat-file -e f45d34f355636a41b1ac514c8115517b0b394d0d^{commit}; then
+          git fetch --no-tags --depth=1 origin f45d34f355636a41b1ac514c8115517b0b394d0d
+        fi
+        ruby scripts/verify_site_health.rb --profile source --report /tmp/site-health-source/report.json
+      else
+        echo "SKIP verify_site_health --profile source (schedule: unchanged source)"
+      fi
     # Node desde el binario oficial de nodejs.org, verificado contra el SHA256
     # fijado arriba. Se elige el tarball —y no un repositorio APT de terceros—
     # porque es el único camino en que la integridad de lo que se ejecuta queda
@@ -71,38 +138,28 @@ build_site:
     - node --version
     - npm --version
     - npm ci
-    - npm run check:catastro
-    - npm run test:catastro
+    # En schedule el código TS/JS no cambió; los 5 builds Vite sí son obligatorios
+    # porque `assets/dist/` no está versionado en Git.
+    - |
+      set -eu
+      if [ "${CI_PIPELINE_SOURCE:-}" != "schedule" ]; then
+        npm run check:catastro
+        npm run test:catastro
+        npm run test:thesis-post5-map
+        npm run check:memoria-gobernada
+        npm run test:memoria-gobernada
+      else
+        echo "SKIP JS typechecks/unit tests (schedule: unchanged source)"
+      fi
     - npm run build:catastro
     - npm run build:thesis-post2-map
-    - npm run test:thesis-post5-map
     - npm run build:thesis-post5-map
     - npm run build:fronteras-charts
-    - npm run check:memoria-gobernada
-    - npm run test:memoria-gobernada
     - npm run build:memoria-gobernada
     - npm run check:memoria-gobernada:assets
     - python3 -m venv .venv
     - .venv/bin/pip install feedparser
     - .venv/bin/python scripts/fetch_news.py
-    - gem install bundler -v 4.0.3 -N
-    - bundle install
-    # Corre sobre el árbol fuente, antes de construir: si un post referencia una
-    # imagen inexistente o una pieza no publicable, falla acá y no tras el build.
-    # Tambien sobre el arbol fuente: comprueba que ninguna pieza de difusion cite
-    # una cifra que el post ya no contiene. Existe porque el 2026-09-05 el autor
-    # reescribio el post III y el carrusel, el copy y los mensajes de las dos
-    # redes siguieron citando metricas que el articulo enlazado habia perdido.
-    # Nadie lo habria notado: el paquete no se construye desde el post.
-    # El mismo transformador que usa GitHub debe aceptar el post II de la serie
-    # multiagente y rechazar Liquid Jekyll residual antes de tocar la API DEV.to.
-    # La custodia de la edición anterior requiere su commit aun en clones
-    # superficiales. Obtener solo ese objeto histórico si queda fuera de GIT_DEPTH.
-    - |
-      if ! git cat-file -e f45d34f355636a41b1ac514c8115517b0b394d0d^{commit}; then
-        git fetch --no-tags --depth=1 origin f45d34f355636a41b1ac514c8115517b0b394d0d
-      fi
-    - ruby scripts/verify_site_health.rb --profile source --report /tmp/site-health-source/report.json
     - bundle exec jekyll build -d public
     - ruby scripts/verify_site_artifact.rb public
     # Referencias y citas (2026-10-31): cada entrada científica enlaza su DOI, su
@@ -122,40 +179,71 @@ build_site:
     # JSON-LD, saltos H1-H4 y dimensiones intrínsecas de imágenes.
     - python3 tests/test_seo_contract.py public
     - ruby scripts/verify_distribution_readiness.rb public
-    - bundle exec jekyll build --future -d .future-check
-    - ruby scripts/verify_site_artifact.rb .future-check
-    - bundle exec jekyll build --drafts --future -d .draft-math-check
-    - VERIFY_MATH_DRAFTS=1 ruby scripts/verify_site_artifact.rb .draft-math-check
+    # Builds extra condicionales (fail-closed): en schedule no cambia el fuente; en
+    # push/web solo corren cuando existen posts con fecha futura o borradores
+    # publicables sin `published: false`.
+    - |
+      set -eu
+      if [ "${CI_PIPELINE_SOURCE:-}" = "schedule" ]; then
+        echo "SKIP .future-check and .draft-math-check (schedule: unchanged source)"
+      else
+        future_mode="$(ruby scripts/ci_detect_extra_builds.rb --check future)"
+        if [ "$future_mode" = "RUN" ]; then
+          bundle exec jekyll build --future -d .future-check
+          ruby scripts/verify_site_artifact.rb .future-check
+        else
+          echo "SKIP .future-check (0 future posts)"
+        fi
+        drafts_mode="$(ruby scripts/ci_detect_extra_builds.rb --check drafts)"
+        if [ "$drafts_mode" = "RUN" ]; then
+          bundle exec jekyll build --drafts --future -d .draft-math-check
+          VERIFY_MATH_DRAFTS=1 ruby scripts/verify_site_artifact.rb .draft-math-check
+        else
+          echo "SKIP .draft-math-check (0 publishable drafts)"
+        fi
+      fi
   artifacts:
     paths:
       - public
-    # Una semana era de sobra: el unico consumidor de este artefacto es el job
-    # `pages`, que corre minutos despues por `dependencies`. Medido el
-    # 2026-09-16: cada copia pesa 81 MiB y el proyecto acumulaba 5.001 MiB en
-    # artefactos, 19 veces lo que pesa el repositorio. Un dia deja margen para
-    # reintentar `pages` el mismo dia sin reconstruir.
+    # El sitio publicado NO depende de este artefacto tras el despliegue de Pages:
+    # GitLab guarda el despliegue aparte (comprobado 2026-09-16). Un dia deja
+    # margen para inspeccionar el artefacto sin duplicar 149 MB entre dos jobs.
     expire_in: 1 day
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
     - if: '$CI_COMMIT_BRANCH == "main"'
+      changes: *site_changes
 
-pages:
-  stage: deploy
-  dependencies: [build_site]
+# Validación liviana (~20 s) para commits en `main` que solo tocan metadatos sin
+# impacto en el HTML publicado (ej. `_data/distribucion.yml`, `docs/`, `.github/`).
+validate_meta:
+  stage: build
+  interruptible: true
+  cache: []
   script:
-    - echo "Publishing to GitLab Pages…"
-  artifacts:
-    paths:
-      - public
-    # Sin `expire_in` heredaba el default de la instancia, 30 dias, y duplicaba
-    # los 81 MiB de build_site en cada pipeline. El sitio NO depende de este
-    # artefacto: GitLab guarda el despliegue aparte. Comprobado el 2026-09-16 —
-    # la API devuelve un unico `deployment` activo y hay jobs `pages` con su
-    # artefacto ya expirado mientras el sitio sigue sirviendose.
-    expire_in: 1 day
+    - ruby -v
+    - ruby scripts/verify_distribution_done.rb --policy-only
+    - ruby tests/test_verify_distribution_done.rb
+    - ruby tests/test_reconciliar_distribucion.rb
+    - ruby tests/test_site_health.rb
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web"'
+      when: never
     - if: '$CI_COMMIT_BRANCH == "main"'
+      changes: *site_changes
+      when: never
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - _data/distribucion.yml
+        - docs/**/*
+        - .github/**/*
+        - README.md
+        - LICENSE
+        - SECURITY.md
+        - DESIGN.md
+        - research/**/*
+      when: on_success
 
 # La auditoría corre después de Pages. Hace visible la deuda histórica en
 # pipelines programados sin convertirla en una condición previa para servir un
@@ -192,6 +280,7 @@ pages:
 distribution_audit:
   stage: audit
   dependencies: []
+  cache: []
   script:
     - ruby scripts/verify_distribution_done.rb --ventana 30
   rules:
@@ -206,6 +295,7 @@ distribution_audit:
 distribution_audit_full:
   stage: audit
   dependencies: []
+  cache: []
   script:
     - ruby scripts/verify_distribution_done.rb --strict
   rules:

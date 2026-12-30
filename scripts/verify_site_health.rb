@@ -2,6 +2,7 @@
 # frozen_string_literal: true
 require 'optparse'
 require 'open3'
+require 'etc'
 require 'tmpdir'
 require 'fileutils'
 require 'digest'
@@ -36,6 +37,56 @@ rescue Errno::ENOENT => error
   record.call(id, 'NO_CONCLUYENTE', error.message)
   false
 end
+run_parallel = lambda do |tasks|
+  default_jobs = [[Etc.nprocessors, 4].min, 2].max
+  workers = Integer(ENV.fetch('SITE_HEALTH_JOBS', default_jobs.to_s)).clamp(1, 8)
+  if workers == 1 || tasks.length <= 1
+    tasks.each do |task|
+      if task[:skip_detail]
+        record.call(task[:id], 'NO_APLICA', task[:skip_detail])
+      else
+        run.call(task[:id], task[:command], task[:env] || {})
+      end
+    end
+  else
+    queue = Queue.new
+    tasks.each_with_index { |task, idx| queue << [idx, task] }
+    results = Array.new(tasks.length)
+    threads = Array.new([workers, tasks.length].min) do
+      Thread.new do
+        loop do
+          idx, task = begin
+            queue.pop(true)
+          rescue ThreadError
+            break
+          end
+          if task[:skip_detail]
+            results[idx] = { id: task[:id], status: 'NO_APLICA', detail: task[:skip_detail] }
+            next
+          end
+          begin
+            output, status = Open3.capture2e(task[:env] || {}, *task[:command], chdir: root)
+            log = File.join(log_dir, "#{task[:id]}.log")
+            File.write(log, output)
+            results[idx] = { id: task[:id], status: status.success? ? 'PASS' : 'FAIL',
+                             command: task[:command], exit_code: status.exitstatus, log: log }
+          rescue Errno::ENOENT => error
+            results[idx] = { id: task[:id], status: 'NO_CONCLUYENTE', detail: error.message }
+          end
+        end
+      end
+    end
+    threads.each(&:join)
+    results.each do |entry|
+      checks << entry
+      if entry.key?(:exit_code)
+        puts "#{entry[:status]} #{entry[:id]} (#{entry[:exit_code]})"
+      else
+        puts "#{entry[:status]} #{entry[:id]}: #{entry[:detail]}"
+      end
+    end
+  end
+end
 get_json = lambda do |url|
   uri = URI(url)
   response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 25) { |http| http.get(uri.request_uri) }
@@ -54,37 +105,44 @@ begin
   end
   errors = SiteHealth.runtime_violations(root, contract)
   record.call('runtime-declarations', errors.empty? ? 'PASS' : 'FAIL', errors.empty? ? 'Node/Bundler declarations agree' : errors.join('; '))
-  run.call('git-integrity', %w[git fsck --full --no-dangling])
-  run.call('whitespace', %w[git diff --check])
-  run.call('governance', %w[ruby scripts/verify_repo_governance.rb --strict])
-  run.call('visual-assets', %w[ruby scripts/verify_visual_assets.rb --strict])
+  source_tasks = [
+    { id: 'git-integrity', command: %w[git fsck --full --no-dangling] },
+    { id: 'whitespace', command: %w[git diff --check] },
+    { id: 'governance', command: %w[ruby scripts/verify_repo_governance.rb --strict] },
+    { id: 'visual-assets', command: %w[ruby scripts/verify_visual_assets.rb --strict] }
+  ]
   # difusion/ es solo local (no se versiona): en un clon limpio o en CI no hay piezas que contrastar.
   if Dir.exist?(File.join(root, 'difusion/paquetes'))
-    run.call('diffusion-coherence', %w[ruby scripts/verify_difusion_coherente.rb --all-declared] + ['--root', root])
-    run.call('diffusion-coherence-legacy', %w[ruby scripts/verify_difusion_coherente.rb multiagente-penta-agent-memoria-gobernada-poc] + ['--root', root])
-    run.call('thesis-historical-diffusion', %w[python3 scripts/verify_thesis_historical_diffusion.py], { 'PYTHONDONTWRITEBYTECODE' => '1' })
-    run.call('test-thesis-historical-diffusion', %w[python3 -m unittest discover -s tests -p test_verify_thesis_historical_diffusion.py], { 'PYTHONDONTWRITEBYTECODE' => '1' })
+    source_tasks.concat([
+      { id: 'diffusion-coherence', command: %w[ruby scripts/verify_difusion_coherente.rb --all-declared] + ['--root', root] },
+      { id: 'diffusion-coherence-legacy', command: %w[ruby scripts/verify_difusion_coherente.rb multiagente-penta-agent-memoria-gobernada-poc] + ['--root', root] },
+      { id: 'thesis-historical-diffusion', command: %w[python3 scripts/verify_thesis_historical_diffusion.py], env: { 'PYTHONDONTWRITEBYTECODE' => '1' } },
+      { id: 'test-thesis-historical-diffusion', command: %w[python3 -m unittest discover -s tests -p test_verify_thesis_historical_diffusion.py], env: { 'PYTHONDONTWRITEBYTECODE' => '1' } }
+    ])
   else
     %w[diffusion-coherence diffusion-coherence-legacy thesis-historical-diffusion test-thesis-historical-diffusion].each do |id|
-      record.call(id, 'NO_APLICA', 'difusion/ es solo local y no existe en este clon')
+      source_tasks << { id: id, skip_detail: 'difusion/ es solo local y no existe en este clon' }
     end
   end
-  run.call('distribution-policy', %w[ruby scripts/verify_distribution_done.rb --policy-only])
-  %w[verify_difusion_coherente verify_visual_assets_mobile site_health polyglot_doctor math_keyboard jekyll_to_devto verify_distribution_done reconciliar_distribucion verify_repo_governance devto_draft_policy devto_noop ai_disclosure series_title_convention].each do |test|
-    run.call("test-#{test}", ['ruby', "tests/test_#{test}.rb"])
+  source_tasks << { id: 'distribution-policy', command: %w[ruby scripts/verify_distribution_done.rb --policy-only] }
+  %w[verify_difusion_coherente verify_visual_assets_mobile site_health polyglot_doctor math_keyboard jekyll_to_devto verify_distribution_done reconciliar_distribucion verify_repo_governance devto_draft_policy devto_noop ai_disclosure series_title_convention ci_detect_extra_builds].each do |test|
+    source_tasks << { id: "test-#{test}", command: ['ruby', "tests/test_#{test}.rb"] }
   end
-  run.call('test-notification', %w[python3 -m unittest tests/test_notify_telegram_publication.py], { 'PYTHONDONTWRITEBYTECODE' => '1' })
-  run.call('test-accessible-regions', %w[python3 -m unittest discover -s tests/catastro_sii -p test_accessible_regions.py], { 'PYTHONDONTWRITEBYTECODE' => '1' })
-  run.call('test-static-contrast', %w[python3 -m unittest discover -s tests/catastro_sii -p test_static_contrast.py], { 'PYTHONDONTWRITEBYTECODE' => '1' })
-  run.call('test-graph-contrast', %w[python3 -m unittest tests/test_graph_contrast.py], { 'PYTHONDONTWRITEBYTECODE' => '1' })
-  run.call('post3-visual-tokens', %w[python3 scripts/build_post3_visual_tokens.py --check], { 'PYTHONDONTWRITEBYTECODE' => '1' })
-  run.call('test-post3-visual-tokens', %w[python3 -m unittest tests/test_post3_visual_tokens.py], { 'PYTHONDONTWRITEBYTECODE' => '1' })
-  run.call('post3-scientific-editorial', %w[ruby scripts/verify_thesis_post3.rb])
-  run.call('test-post3-scientific-editorial', %w[ruby tests/test_verify_thesis_post3.rb])
-  run.call('test-post3-browser-contract', %w[ruby tests/test_verify_thesis_post3_browser.rb])
-  run.call('post4-scientific-editorial', %w[ruby scripts/verify_thesis_post4.rb])
-  run.call('test-post4-scientific-editorial', %w[ruby tests/test_verify_thesis_post4.rb])
-  run.call('test-post4-browser-contract', %w[ruby tests/test_verify_thesis_post4_browser.rb])
+  source_tasks.concat([
+    { id: 'test-notification', command: %w[python3 -m unittest tests/test_notify_telegram_publication.py], env: { 'PYTHONDONTWRITEBYTECODE' => '1' } },
+    { id: 'test-accessible-regions', command: %w[python3 -m unittest discover -s tests/catastro_sii -p test_accessible_regions.py], env: { 'PYTHONDONTWRITEBYTECODE' => '1' } },
+    { id: 'test-static-contrast', command: %w[python3 -m unittest discover -s tests/catastro_sii -p test_static_contrast.py], env: { 'PYTHONDONTWRITEBYTECODE' => '1' } },
+    { id: 'test-graph-contrast', command: %w[python3 -m unittest tests/test_graph_contrast.py], env: { 'PYTHONDONTWRITEBYTECODE' => '1' } },
+    { id: 'post3-visual-tokens', command: %w[python3 scripts/build_post3_visual_tokens.py --check], env: { 'PYTHONDONTWRITEBYTECODE' => '1' } },
+    { id: 'test-post3-visual-tokens', command: %w[python3 -m unittest tests/test_post3_visual_tokens.py], env: { 'PYTHONDONTWRITEBYTECODE' => '1' } },
+    { id: 'post3-scientific-editorial', command: %w[ruby scripts/verify_thesis_post3.rb] },
+    { id: 'test-post3-scientific-editorial', command: %w[ruby tests/test_verify_thesis_post3.rb] },
+    { id: 'test-post3-browser-contract', command: %w[ruby tests/test_verify_thesis_post3_browser.rb] },
+    { id: 'post4-scientific-editorial', command: %w[ruby scripts/verify_thesis_post4.rb] },
+    { id: 'test-post4-scientific-editorial', command: %w[ruby tests/test_verify_thesis_post4.rb] },
+    { id: 'test-post4-browser-contract', command: %w[ruby tests/test_verify_thesis_post4_browser.rb] }
+  ])
+  run_parallel.call(source_tasks)
 
   unless options[:profile] == 'source'
     version, status = Open3.capture2e('node', '--version')
@@ -133,8 +191,8 @@ begin
     pipelines = get_json.call("https://gitlab.com/api/v4/projects/57339918/pipelines?sha=#{sha}&ref=main&per_page=20")
     success = pipelines.select { |p| p['sha'] == sha && p['status'] == 'success' }
     jobs = success.flat_map { |p| get_json.call("https://gitlab.com/api/v4/projects/57339918/pipelines/#{p.fetch('id')}/jobs?per_page=100") }
-    valid = %w[build_site pages].all? { |name| jobs.any? { |job| job['name'] == name && job['status'] == 'success' } }
-    record.call('gitlab-release', valid ? 'PASS' : 'FAIL', success.map { |p| p['web_url'] }.join(', '))
+    release_status, release_detail = SiteHealth.release_pipeline_status(success, jobs)
+    record.call('gitlab-release', release_status, release_detail)
     ['/', '/en/', '/feed.xml', '/feed-julia.xml', '/catastro_sii_brecha/'].each_with_index do |path, index|
       run.call("public-http-#{index}", ['curl', '--fail', '--silent', '--show-error', '--max-time', '25', '--output', File.join(log_dir, "public-#{index}.html"), "https://3cucharadas.cl#{path}"])
     end

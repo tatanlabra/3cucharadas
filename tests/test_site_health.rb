@@ -126,4 +126,108 @@ class SiteHealthTest < Minitest::Test
                    checks.fetch('test-post4-browser-contract').fetch('command')
     end
   end
+
+  def test_release_pipeline_status_requires_pages_and_explains_validate_meta
+    pipelines = [{ 'web_url' => 'https://gitlab.com/tatanlabra/3cucharadas/-/pipelines/1' }]
+    assert_equal ['PASS', pipelines.first['web_url']],
+                 SiteHealth.release_pipeline_status(pipelines, [{ 'name' => 'pages', 'status' => 'success' }])
+
+    meta_status, meta_detail = SiteHealth.release_pipeline_status(
+      pipelines, [{ 'name' => 'validate_meta', 'status' => 'success' }]
+    )
+    assert_equal 'FAIL', meta_status
+    assert_includes meta_detail, 'validate_meta'
+    assert_includes meta_detail, 'no Pages deployment'
+
+    fail_status, _ = SiteHealth.release_pipeline_status(
+      pipelines, [{ 'name' => 'pages', 'status' => 'failed' }]
+    )
+    assert_equal 'FAIL', fail_status
+  end
+
+  def test_source_profile_parallel_matches_sequential_and_fails_closed
+    Dir.mktmpdir do |dir|
+      site = File.join(dir, 'site')
+      FileUtils.mkdir_p(site)
+      Dir.children(ROOT).each do |entry|
+        next if entry == 'difusion'
+        File.symlink(File.join(ROOT, entry), File.join(site, entry))
+      end
+      stub = "#!/bin/sh\nexit 0\n"
+      %w[git ruby python3].each do |name|
+        path = File.join(dir, name)
+        File.write(path, stub)
+        FileUtils.chmod(0o755, path)
+      end
+
+      report_seq = File.join(dir, 'seq.json')
+      report_par = File.join(dir, 'par.json')
+      out1, st1 = Open3.capture2e({ 'PATH' => "#{dir}:/usr/bin:/bin", 'SITE_HEALTH_JOBS' => '1' },
+                                  RbConfig.ruby, File.join(ROOT, 'scripts/verify_site_health.rb'),
+                                  '--profile', 'source', '--root', site, '--report', report_seq)
+      out4, st4 = Open3.capture2e({ 'PATH' => "#{dir}:/usr/bin:/bin", 'SITE_HEALTH_JOBS' => '4' },
+                                  RbConfig.ruby, File.join(ROOT, 'scripts/verify_site_health.rb'),
+                                  '--profile', 'source', '--root', site, '--report', report_par)
+      assert st1.success?, out1
+      assert st4.success?, out4
+
+      seq = JSON.parse(File.read(report_seq)).fetch('checks').map { |c| [c['id'], c['status']] }
+      par = JSON.parse(File.read(report_par)).fetch('checks').map { |c| [c['id'], c['status']] }
+      assert_equal seq, par
+
+      # Fail-closed in parallel mode: inject a failure in one ruby test
+      fail_ruby = <<~'SH'
+        #!/bin/sh
+        case "$*" in
+          *test_ai_disclosure.rb*) exit 1 ;;
+          *) exit 0 ;;
+        esac
+      SH
+      File.write(File.join(dir, 'ruby'), fail_ruby)
+      FileUtils.chmod(0o755, File.join(dir, 'ruby'))
+      report_fail = File.join(dir, 'fail.json')
+      _out_f, st_f = Open3.capture2e({ 'PATH' => "#{dir}:/usr/bin:/bin", 'SITE_HEALTH_JOBS' => '4' },
+                                     RbConfig.ruby, File.join(ROOT, 'scripts/verify_site_health.rb'),
+                                     '--profile', 'source', '--root', site, '--report', report_fail)
+      refute st_f.success?, 'Parallel verify_site_health must fail closed when a subcheck fails'
+      fail_report = JSON.parse(File.read(report_fail))
+      assert_equal 'FAIL', fail_report.fetch('status')
+      failed_ids = fail_report.fetch('checks').select { |c| c['status'] == 'FAIL' }.map { |c| c['id'] }
+      assert_equal ['test-ai_disclosure'], failed_ids
+    end
+  end
+
+  def test_gitlab_ci_site_changes_covers_all_tracked_paths_and_excludes_distribucion_only
+    ci = YAML.safe_load_file(File.join(ROOT, '.gitlab-ci.yml'), aliases: true)
+    site_patterns = ci.fetch('.site_changes')
+    assert_operator site_patterns.length, :<=, 50, 'GitLab rules:changes supports max 50 patterns per rule'
+
+    match_any = lambda do |rel|
+      site_patterns.any? do |pattern|
+        if pattern.end_with?('/**/*')
+          rel.start_with?(pattern.delete_suffix('/**/*') + '/')
+        else
+          File.fnmatch?(pattern, rel, File::FNM_PATHNAME | File::FNM_DOTMATCH)
+        end
+      end
+    end
+
+    refute match_any.call('_data/distribucion.yml'), '_data/distribucion.yml must route to validate_meta, not pages'
+    assert match_any.call('_posts/2026-12-30-ejemplo.md')
+    assert match_any.call('_data/navigation.yml')
+    assert match_any.call('_data/visuales/ejemplo.yml')
+
+    non_site_top_level = %w[
+      .agent .editorconfig .env.example .gitattributes .github .gitignore .gitleaks.toml .gitleaksignore
+      DESIGN.md LICENSE README.md SECURITY.md _headers _obsoleto _vendor-src
+      deploy docs font_NF.sh reports research systemd tools
+    ]
+    tracked, status = Open3.capture2('git', 'ls-files', '-z', chdir: ROOT)
+    assert status.success?
+    unclassified = tracked.split("\0").reject do |rel|
+      top = rel.split('/', 2).first
+      rel == '_data/distribucion.yml' || match_any.call(rel) || non_site_top_level.include?(top)
+    end
+    assert_empty unclassified, "Unclassified tracked files would silently bypass pages CI: #{unclassified.first(10).join(', ')}"
+  end
 end
