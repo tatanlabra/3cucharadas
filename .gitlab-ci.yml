@@ -98,27 +98,13 @@ pages:
     # `test_polyglot_doctor.rb` invoca `bundle exec jekyll doctor`.
     - gem install bundler -v 4.0.3 -N
     - bundle install
-    # Fail-fast en push/web: corre sobre el árbol fuente antes de Node/Vite/RSS/Jekyll.
-    # Si un post referencia una imagen inexistente, una pieza no publicable o rompe
-    # contratos de fuente, falla en ~20 s y no tras el build completo. En schedule
-    # (cron diario RSS) el árbol fuente no cambió respecto al último push.
-    - |
-      set -eu
-      if [ "${CI_PIPELINE_SOURCE:-}" != "schedule" ]; then
-        # La custodia de la edición anterior requiere su commit aun en clones
-        # superficiales. Obtener solo ese objeto histórico si queda fuera de GIT_DEPTH.
-        if ! git cat-file -e f45d34f355636a41b1ac514c8115517b0b394d0d^{commit}; then
-          git fetch --no-tags --depth=1 origin f45d34f355636a41b1ac514c8115517b0b394d0d
-        fi
-        ruby scripts/verify_site_health.rb --profile source --report /tmp/site-health-source/report.json
-      else
-        echo "SKIP verify_site_health --profile source (schedule: unchanged source)"
-      fi
     # Node desde el binario oficial de nodejs.org, verificado contra el SHA256
     # fijado arriba. Se elige el tarball —y no un repositorio APT de terceros—
     # porque es el único camino en que la integridad de lo que se ejecuta queda
     # anclada a un valor versionado en este repositorio: si el archivo remoto
     # cambia, `sha256sum -c` falla y el job se detiene antes de construir nada.
+    # Se instala antes de `verify_site_health` (~3 s) porque los tests de contrato
+    # de navegador (`test-post3/4-browser-contract`) invocan `node`.
     - |
       set -eu
       case "$(dpkg --print-architecture)" in
@@ -137,6 +123,22 @@ pages:
       rm -f "/tmp/${node_tarball}"
     - node --version
     - npm --version
+    # Fail-fast en push/web: corre sobre el árbol fuente antes de npm ci/Vite/RSS/Jekyll.
+    # Si un post referencia una imagen inexistente, una pieza no publicable o rompe
+    # contratos de fuente, falla temprano y no tras el build completo. En schedule
+    # (cron diario RSS) el árbol fuente no cambió respecto al último push.
+    - |
+      set -eu
+      if [ "${CI_PIPELINE_SOURCE:-}" != "schedule" ]; then
+        # La custodia de la edición anterior requiere su commit aun en clones
+        # superficiales. Obtener solo ese objeto histórico si queda fuera de GIT_DEPTH.
+        if ! git cat-file -e f45d34f355636a41b1ac514c8115517b0b394d0d^{commit}; then
+          git fetch --no-tags --depth=1 origin f45d34f355636a41b1ac514c8115517b0b394d0d
+        fi
+        ruby scripts/verify_site_health.rb --profile source --report /tmp/site-health-source/report.json
+      else
+        echo "SKIP verify_site_health --profile source (schedule: unchanged source)"
+      fi
     - npm ci
     # En schedule el código TS/JS no cambió; los 5 builds Vite sí son obligatorios
     # porque `assets/dist/` no está versionado en Git.
